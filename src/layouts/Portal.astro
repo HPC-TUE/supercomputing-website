@@ -1,0 +1,36 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/portal.css';
+import Header from '../components/Header.astro';
+import TelemetryBar from '../components/TelemetryBar.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title: string; description?: string; image?: string }
+const { title, description = 'TU/e Supercomputing Center — consulting, training and computing power for research and innovation.', image } = Astro.props;
+const fullTitle = title === 'Home' ? 'TU/e Supercomputing Center' : `${title} · TU/e Supercomputing Center`;
+const og = image ? new URL(image, Astro.site) : undefined;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {og && <meta property="og:image" content={og} />}
+    <link rel="icon" href="/favicon.ico" />
+    <ClientRouter />
+  </head>
+  <body class="min-h-dvh">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-tue focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+    <TelemetryBar />
+    <Header />
+    <main id="main" transition:animate="fade">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

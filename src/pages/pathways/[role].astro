@@ -1,0 +1,57 @@
+---
+import Portal from '../../layouts/Portal.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+
+export function getStaticPaths() {
+  const content = {
+  researchers: {
+    eyebrow: 'For academic researchers', title: 'From first job to European supercomputers',
+    lede: 'Whether you run your first simulation or train foundation models, we help you find the right platform, get access and make your code faster.',
+    steps: [
+      { icon: 'server-network', title: 'Pick a platform', text: 'Compare Umbrella, Spike-1, Snellius and EuroHPC.', href: '/platforms/', cta: 'Compare platforms' },
+      { icon: 'account-tie-voice', title: 'Get access', text: 'Request an Umbrella account, or apply for Spike-1 with an intake.', href: '/docs/umbrella/steps/request/', cta: 'Request an account' },
+      { icon: 'speedometer', title: 'Optimize and scale', text: 'Profiling, code optimization and help applying for national and European compute.', href: '/about/#contact', cta: 'Talk to an expert' },
+    ],
+  },
+  industry: {
+    eyebrow: 'For industry & SMEs', title: 'Work with the Supercomputing Center',
+    lede: 'We take on assignments from external research institutions and industry — from consultancy on compute infrastructure to training for your engineers.',
+    steps: [
+      { icon: 'account-tie-voice', title: 'Consultancy', text: 'Advice on compute infrastructure, code optimization and scaling up your workloads.', href: '/about/#contact', cta: 'Contact us' },
+      { icon: 'chip', title: 'Dedicated AI compute', text: 'Companies can access dedicated AI computing power through Supercomputing Brabant, hosted and operated at TU/e.', href: 'https://www.supercomputingbrabant.nl', cta: 'Supercomputing Brabant ↗' },
+      { icon: 'school', title: 'Training', text: 'HPC Schools and workshops are open to professionals from academia and industry.', href: '/training/', cta: 'See training' },
+    ],
+  },
+  students: {
+    eyebrow: 'For students', title: 'Learn HPC, compute for your thesis',
+    lede: 'Hands-on HPC Schools, step-by-step guides and compute on the Umbrella cluster with your TU/e account.',
+    steps: [
+      { icon: 'school', title: 'Join the HPC School', text: 'Two weeks of primers, workshops and keynotes, twice a year — free for students.', href: '/training/', cta: 'HPC School' },
+      { icon: 'laptop', title: 'Get started on Umbrella', text: 'Ask your supervisor, request an account and run your first job in Open OnDemand.', href: '/docs/umbrella/steps/request/', cta: 'Getting started' },
+      { icon: 'tools', title: 'Find your software', text: 'Hundreds of modules, EESSI and how-to guides for MATLAB, Python, COMSOL and more.', href: '/docs/umbrella/software/', cta: 'Available software' },
+    ],
+  },
+  };
+  return Object.entries(content).map(([role, page]) => ({ params: { role }, props: { page } }));
+}
+
+type Step = { icon: string; title: string; text: string; href: string; cta: string };
+const { page } = Astro.props as { page: { eyebrow: string; title: string; lede: string; steps: Step[] } };
+---
+<Portal title={page.eyebrow} description={page.lede}>
+  <PageHero eyebrow={page.eyebrow} title={page.title} lede={page.lede} />
+  <section class="container-x mt-16">
+    <ol class="grid gap-4 md:grid-cols-3">
+      {page.steps.map((s, i) => (
+        <li class="glass relative flex flex-col p-7">
+          <span class="absolute right-6 top-5 font-display text-5xl text-white/[0.06]">{i + 1}</span>
+          <span class="inline-flex size-12 items-center justify-center rounded-2xl bg-tue/15 text-tue-soft"><Icon name={s.icon} class="size-6" /></span>
+          <h2 class="mt-5 text-xl">{s.title}</h2>
+          <p class="mt-2 text-white/65">{s.text}</p>
+          <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="mt-auto pt-6 font-bold text-tue-soft hover:underline">{s.cta} →</a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Portal>

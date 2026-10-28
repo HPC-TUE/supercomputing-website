@@ -1,0 +1,23 @@
+---
+import { postUrl, fmtDate, typeLabel, type Post } from '../lib/news';
+interface Props { post: Post; size?: 'lg' | 'md' }
+const { post, size = 'md' } = Astro.props;
+const d = post.data;
+const when = d.type === 'news' ? fmtDate(d.date)
+  : d.start ? fmtDate(d.start, { day: 'numeric', month: 'short', year: 'numeric' }) + (d.end && fmtDate(d.end) !== fmtDate(d.start) ? ` – ${fmtDate(d.end, { day: 'numeric', month: 'short' })}` : '') : fmtDate(d.date);
+const tone = { news: 'text-cyan', event: 'text-tue-soft', maintenance: 'text-amber' }[d.type];
+---
+<a href={postUrl(post)} class="glass glass-hover group flex h-full flex-col overflow-hidden">
+  <div class:list={['relative overflow-hidden bg-ink-3', size === 'lg' ? 'aspect-[16/9]' : 'aspect-[16/8]']}>
+    {d.image
+      ? <img src={d.image} alt="" loading="lazy" class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" transition:name={`post-image-${post.id}`} />
+      : <div class="grid-bg size-full" />}
+    <span class:list={['absolute left-3 top-3 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] font-bold uppercase tracking-wider backdrop-blur', tone]}>{typeLabel[d.type]}</span>
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <span class="font-mono text-xs text-white/45">{when}</span>
+    <h3 class:list={['mt-2 font-display text-white line-clamp-2', size === 'lg' ? 'text-2xl' : 'text-lg']}>{d.title}</h3>
+    {d.summary && <p class="mt-2 line-clamp-3 text-sm text-white/60">{d.summary}</p>}
+    <span class="mt-auto pt-4 text-sm font-bold text-tue-soft">Read more →</span>
+  </div>
+</a>

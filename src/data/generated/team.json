@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Richard Zoontjens",
+    "role": "Lead, Supercomputing Center",
+    "photo": "/assets/images/people/r.j.zoontjens.png",
+    "linkedin": "https://www.linkedin.com/in/richardzoontjens/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Han Verbiesen",
+    "role": "Service Manager",
+    "photo": "/assets/images/people/j.h.m.verbiesen.png",
+    "linkedin": "https://www.linkedin.com/in/han-verbiesen-b637435/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Remco Fugers",
+    "role": "Operational Manager",
+    "photo": "/assets/images/people/r.fugers.png",
+    "linkedin": "https://www.linkedin.com/in/remcofugers/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Gérson Chepuck Fernandes",
+    "role": "HPC Simulation Specialist",
+    "photo": "/assets/images/people/g.t.chepuck.fernandes.jpg",
+    "linkedin": "https://www.linkedin.com/in/gersonfernandes/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Alain van Hoof",
+    "role": "HPC Consultant",
+    "photo": "/assets/images/people/a.van.hoof.webp",
+    "linkedin": "https://www.linkedin.com/in/alainvanhoof/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Guus Bertens",
+    "role": "Supercomputing Expert",
+    "photo": "/assets/images/people/a.c.m.bertens.jpg",
+    "linkedin": "https://www.linkedin.com/in/guus-bertens/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Amin Livani",
+    "role": "HPC Application Support Engineer",
+    "photo": "/assets/images/people/a.livani.png",
+    "linkedin": "https://www.linkedin.com/in/amin-livani-753a07114/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Hengjian Zhang",
+    "role": "Machine Learning Engineer",
+    "photo": "/assets/images/people/h.zhang.jpg",
+    "linkedin": "https://www.linkedin.com/in/hengjianzhang/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Bram van Berlo",
+    "role": "Machine Learning Engineer",
+    "photo": "/assets/images/people/b.van.berlo.png",
+    "linkedin": "https://www.linkedin.com/in/bram-van-berlo-71833b66/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Nick Brummans",
+    "role": "Product Owner AI",
+    "photo": "/assets/images/people/n.brummans.png",
+    "linkedin": "https://www.linkedin.com/in/nick-brummans-5a308830a/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Siddharth Ganjoo",
+    "role": "Machine Learning Engineer",
+    "photo": "/assets/images/people/s.ganjoo.jpg",
+    "linkedin": "https://www.linkedin.com/in/siddharthganjoo/",
+    "group": "Supercomputing Brabant"
+  }
+]

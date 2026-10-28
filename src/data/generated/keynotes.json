@@ -1,0 +1,147 @@
+[
+  {
+    "edition": "Autumn School 2026",
+    "speakers": [
+      {
+        "name": "NXP (Eduardo Stuchi)",
+        "url": "https://www.nxp.com",
+        "image": "/assets/images/sponsor/nxp.png",
+        "logo": true,
+        "talk": "",
+        "date": "October 7, 2026"
+      },
+      {
+        "name": "Anna Kashkanova",
+        "url": "https://www.tue.nl/en/research/researchers/anna-kashkanova",
+        "image": "/assets/images/people/a.kashkanova.jpeg",
+        "logo": false,
+        "talk": "",
+        "date": "October 8, 2026"
+      }
+    ]
+  },
+  {
+    "edition": "Autumn School 2025",
+    "speakers": [
+      {
+        "name": "Giulia Finotello",
+        "url": "https://www.tue.nl/en/research/researchers/giulia-finotello",
+        "image": "/assets/images/people/g.finotello.png",
+        "logo": false,
+        "talk": "A numerical framework for gas atomization of molten metal",
+        "date": "November 17, 2025"
+      },
+      {
+        "name": "Mikhail Padalko (Philips)",
+        "url": "",
+        "image": "/assets/images/logo/philips.svg",
+        "logo": true,
+        "talk": "HPC for Medical AI at Philips",
+        "date": "November 20, 2025"
+      },
+      {
+        "name": "Solar Team Eindhoven",
+        "url": "https://www.solarteameindhoven.nl",
+        "image": "/assets/images/logo/solarteameindhoven.png",
+        "logo": true,
+        "talk": "HPC for Solar Car Development",
+        "date": "November 21, 2025"
+      }
+    ]
+  },
+  {
+    "edition": "Spring School 2025",
+    "speakers": [
+      {
+        "name": "Vlado Menkovski",
+        "url": "https://www.tue.nl/en/research/researchers/vlado-menkovski/",
+        "image": "/assets/images/people/v.menkovski.png",
+        "logo": false,
+        "talk": "Generative modelling for data-driven simulation",
+        "date": "April 9, 2025"
+      },
+      {
+        "name": "Evert van Vliet (ASML)",
+        "url": "",
+        "image": "/assets/images/logo/asml.svg",
+        "logo": true,
+        "talk": "Computational work at ASML",
+        "date": "April 10, 2025"
+      },
+      {
+        "name": "URE",
+        "url": "https://www.universityracing.nl/",
+        "image": "/assets/images/logo/universityracing-wall.png",
+        "logo": true,
+        "talk": "University Racing Eindhoven",
+        "date": "April 11, 2025"
+      }
+    ]
+  },
+  {
+    "edition": "Autumn School 2024",
+    "speakers": [
+      {
+        "name": "Frederico Toschi",
+        "url": "https://www.tue.nl/en/research/researchers/federico-toschi/",
+        "image": "/assets/images/people/f.toschi.png",
+        "logo": false,
+        "talk": "How do dense emulsions flow?",
+        "date": "November 4, 2024"
+      },
+      {
+        "name": "Shuxia Tao",
+        "url": "https://www.tue.nl/en/research/researchers/shuxia-tao/",
+        "image": "/assets/images/people/s.x.tao.png",
+        "logo": false,
+        "talk": "Modelling of halide perovskites: defects and chirality",
+        "date": "November 5, 2024"
+      },
+      {
+        "name": "Joaquin Vanschoren",
+        "url": "https://www.tue.nl/en/research/researchers/joaquin-vanschoren/",
+        "image": "/assets/images/people/j.vanschoren.png",
+        "logo": false,
+        "talk": "",
+        "date": "November 7, 2024"
+      }
+    ]
+  },
+  {
+    "edition": "Spring School 2024",
+    "speakers": [
+      {
+        "name": "Josefine Proll",
+        "url": "https://www.tue.nl/en/research/researchers/josefine-proll/",
+        "image": "/assets/images/people/j.proll.png",
+        "logo": false,
+        "talk": "HPC for advancing fusion energy - solving the turbulence problem",
+        "date": "April 15, 2024"
+      },
+      {
+        "name": "Ivo Filot",
+        "url": "https://www.tue.nl/en/research/researchers/ivo-filot/",
+        "image": "/assets/images/people/i.filot.png",
+        "logo": false,
+        "talk": "Multiscale modeling of heterogeneous catalysis",
+        "date": "April 16, 2024"
+      },
+      {
+        "name": "Cassio De Campos",
+        "url": "https://www.tue.nl/en/research/researchers/cassio-de-campos/",
+        "image": "/assets/images/people/c.campos.png",
+        "logo": false,
+        "talk": "Perspectives for Artificial Intelligence, Tractable Models, Sparse Models, and beyond",
+        "date": "April 17, 2024"
+      },
+      {
+        "name": "Yali Tang",
+        "url": "https://www.tue.nl/en/research/researchers/yali-tang/",
+        "image": "/assets/images/people/y.tang.png",
+        "logo": false,
+        "talk": "HPC for energy transition - Storage",
+        "date": "April 18, 2024"
+      }
+    ]
+  }
+]

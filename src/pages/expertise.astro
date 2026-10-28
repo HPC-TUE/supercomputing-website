@@ -1,0 +1,37 @@
+---
+import Portal from '../layouts/Portal.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { expertise } from '../data/site';
+const iconFor = { server: 'server-network', brain: 'brain', cube: 'cube-scan', atom: 'atom' } as const;
+const links: Record<string, { label: string; href: string }[]> = {
+  hpc: [{ label: 'Find the right platform', href: '/platforms/' }, { label: 'Umbrella documentation', href: '/docs/umbrella/' }],
+  ai: [{ label: 'Spike-1', href: '/platforms/spike-1/' }, { label: 'Hosted LLMs', href: 'https://docs.spike.tue.nl/llm-hosting/' }],
+  simulation: [{ label: 'Available software', href: '/docs/umbrella/software/' }, { label: 'How-to guides', href: '/docs/umbrella/software/recipes/' }],
+  quantum: [{ label: 'HPC School', href: '/training/' }, { label: 'quantumeindhoven.nl', href: 'https://quantumeindhoven.nl' }],
+};
+---
+<Portal title="Expertise" description="HPC, AI and LLMs, simulation and quantum computing at the TU/e Supercomputing Center.">
+  <PageHero eyebrow="Expertise" title="What we work on"
+    lede="For each topic we offer advice, hands-on support, training and a route to the right compute infrastructure.">
+    <nav class="mt-8 flex flex-wrap gap-2" aria-label="Topics">
+      {expertise.map((e) => <a href={`#${e.id}`} class="chip px-3.5 py-1.5 text-sm hover:border-white/30 hover:text-white"><Icon name={iconFor[e.icon]} class="size-4" />{e.title}</a>)}
+    </nav>
+  </PageHero>
+  <div class="container-x mt-16 space-y-6">
+    {expertise.map((e, i) => (
+      <section id={e.id} class="glass grid scroll-mt-28 gap-8 p-8 md:grid-cols-[auto_1fr_16rem]">
+        <span class="inline-flex size-14 items-center justify-center rounded-2xl bg-tue/15 text-tue-soft"><Icon name={iconFor[e.icon]} class="size-7" /></span>
+        <div>
+          <span class="font-mono text-xs text-white/40">0{i + 1}</span>
+          <h2 class="mt-1 text-3xl">{e.title}</h2>
+          <p class="mt-3 text-white/70">{e.text}</p>
+          <ul class="mt-4 space-y-1.5 text-sm text-white/60">{e.points.map((p) => <li class="flex gap-2"><Icon name="check" class="size-4 shrink-0 text-signal" />{p}</li>)}</ul>
+        </div>
+        <ul class="space-y-2 self-end text-sm font-bold">
+          {links[e.id].map((l) => <li><a href={l.href} class="flex items-center justify-between rounded-xl border border-white/10 px-4 py-3 text-white/85 hover:border-white/30 hover:text-white">{l.label}<span class="text-tue-soft">→</span></a></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Portal>

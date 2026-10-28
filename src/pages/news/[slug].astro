@@ -1,0 +1,114 @@
+---
+import { render } from 'astro:content';
+import Portal from '../../layouts/Portal.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import Icon from '../../components/Icon.astro';
+import { allPosts, fmtDate, typeLabel, type Post } from '../../lib/news';
+import { authors } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const d = post.data;
+const { Content } = await render(post);
+const people = d.speakers.map((id) => ({ id, ...(authors as Record<string, any>)[id] })).filter((p) => p.name);
+const sponsors = d.sponsors.map((id) => (authors as Record<string, any>)[id]).filter(Boolean);
+const related = (await allPosts((p) => p.id !== post.id && p.data.type === d.type)).slice(0, 3);
+const time = (x: Date) => fmtDate(x, { hour: '2-digit', minute: '2-digit' });
+const tone = { news: 'text-cyan', event: 'text-tue-soft', maintenance: 'text-amber' }[d.type];
+---
+<Portal title={d.title} description={d.summary} image={`/og/${post.id}.png`}>
+  <article>
+    <header class="relative isolate overflow-hidden border-b border-line">
+      <div class="grid-bg absolute inset-0 -z-10"></div>
+      <div class="container-x grid gap-10 py-16 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div>
+          <a href="/news/" class="text-sm font-bold text-white/55 hover:text-white">← Newsroom</a>
+          <p class:list={['mt-6 font-mono text-xs uppercase tracking-[0.2em]', tone]}>{typeLabel[d.type]} · {fmtDate(d.date)}</p>
+          <h1 class="mt-3 text-4xl sm:text-5xl">{d.title}</h1>
+          {d.source && <p class="mt-4 text-sm text-white/55">Source: <a class="font-bold text-tue-soft hover:underline" href={d.source.url} target="_blank" rel="noopener">{d.source.title}</a></p>}
+        </div>
+        {d.image && <img src={d.image} alt="" class="w-full rounded-[var(--radius-card)] border border-line object-cover" transition:name={`post-image-${post.id}`} />}
+      </div>
+    </header>
+
+    <div class="container-x mt-12 grid gap-10 lg:grid-cols-[1fr_20rem]">
+      <div class="prose-scc max-w-3xl"><Content /></div>
+
+      {(d.start || d.location || d.registration || people.length > 0) && (
+        <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+          <div class="glass space-y-3 p-5 text-sm">
+            {d.start && <p class="flex gap-2"><Icon name="calendar-blank-outline" class="size-4 mt-0.5 shrink-0 text-tue-soft" />
+              <span>{fmtDate(d.start, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}<br /><span class="text-white/55">{time(d.start)}{d.end && ` – ${d.end.toDateString() === d.start.toDateString() ? time(d.end) : fmtDate(d.end, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`}</span></span></p>}
+            {d.location && <p class="flex gap-2"><Icon name="map-marker-outline" class="size-4 mt-0.5 shrink-0 text-tue-soft" />{d.location}</p>}
+            {d.price !== undefined && <p class="flex gap-2"><Icon name="check" class="size-4 mt-0.5 shrink-0 text-tue-soft" />{d.price === 0 ? 'Free' : `€ ${d.price}`}</p>}
+            {d.registration && d.end && (
+              <a href={d.registration.url} target="_blank" rel="noopener" class="btn-primary w-full justify-center" data-ends={d.end.toISOString()} data-registration>
+                {d.registration.title} ↗
+              </a>
+            )}
+          </div>
+          {people.length > 0 && (
+            <div class="glass p-5">
+              <p class="eyebrow mb-4">Speakers</p>
+              <ul class="space-y-3">{people.map((s) => (
+                <li class="flex items-center gap-3">
+                  {s.avatar && <img src={s.avatar} alt="" class="size-10 rounded-full object-cover" loading="lazy" />}
+                  <span><span class="block font-bold text-white">{s.name}</span><span class="block text-xs text-white/55 line-clamp-1">{s.description}</span></span>
+                </li>))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      )}
+    </div>
+
+    {d.schedule.length > 0 && (
+      <section class="container-x mt-16">
+        <p class="eyebrow">Programme</p>
+        <ol class="mt-6 space-y-3">
+          {d.schedule.map((s) => (
+            <li class="glass grid gap-2 p-5 sm:grid-cols-[10rem_1fr]">
+              <span class="font-mono text-sm text-white/55">{s.start && fmtDate(s.start, { weekday: 'short', day: 'numeric', month: 'short' })}<br />{s.start && time(s.start)}{s.end && `–${time(s.end)}`}</span>
+              <div>
+                <h3 class="text-lg">{s.title}</h3>
+                {s.description && <p class="mt-1 text-sm text-white/60">{s.description}</p>}
+                {s.schedule && <ul class="mt-3 space-y-1 border-l border-white/10 pl-4 text-sm text-white/70">{s.schedule.map((x) => <li><span class="font-mono text-white/45">{x.start && time(x.start)}</span> {x.title}</li>)}</ul>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {sponsors.length > 0 && (
+      <section class="container-x mt-16">
+        <p class="eyebrow">Made possible by</p>
+        <div class="mt-6 flex flex-wrap gap-4">
+          {sponsors.map((s: any) => <a href={s.url} target="_blank" rel="noopener" title={s.name} class="rounded-xl bg-white px-4 py-3"><img src={s.avatar} alt={s.name} class="h-8 w-auto object-contain" loading="lazy" /></a>)}
+        </div>
+      </section>
+    )}
+  </article>
+
+  {related.length > 0 && (
+    <section class="container-x mt-24">
+      <h2 class="section-title">More {typeLabel[d.type].toLowerCase()}</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">{related.map((p) => <NewsCard post={p} />)}</div>
+    </section>
+  )}
+</Portal>
+
+<script>
+  // Registration closes on the visitor's clock, so the button disappears even if the site was not rebuilt.
+  function hideExpired() {
+    document.querySelectorAll<HTMLElement>('[data-registration]').forEach((el) => {
+      if (new Date(el.dataset.ends!) < new Date()) el.outerHTML = '<p class="text-white/55">Registration for this event has closed.</p>';
+    });
+  }
+  hideExpired();
+  document.addEventListener('astro:page-load', hideExpired);
+</script>

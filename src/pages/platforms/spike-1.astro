@@ -1,0 +1,22 @@
+---
+import { getEntry, render } from 'astro:content';
+import Portal from '../../layouts/Portal.astro';
+import PageHero from '../../components/PageHero.astro';
+import BentoGrid from '../../components/islands/BentoGrid.tsx';
+import { hardware } from '../../data/site';
+
+const page = await getEntry('pages', 'spike-1');
+const { Content } = await render(page!);
+const tiles = hardware.filter((t) => t.platform === 'Spike-1');
+---
+<Portal title="Spike-1" description="Spike-1: TU/e's NVIDIA DGX B200 platform for AI research.">
+  <PageHero eyebrow="Platforms · Spike-1" title="Spike-1 GPU Cluster"
+    lede="TU/e's NVIDIA DGX B200 platform for AI/ML workloads, large-scale deep learning and GPU-accelerated research.">
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="https://tue.topdesk.net/tas/public/ssp/content/serviceflow?unid=93e8b8b00471499593597171aaddaf34" target="_blank" rel="noopener" class="btn-primary">Apply for access ↗</a>
+      <a href="https://docs.spike.tue.nl" target="_blank" rel="noopener" class="btn-ghost">Spike-1 documentation ↗</a>
+    </div>
+  </PageHero>
+  <section class="container-x mt-14"><BentoGrid client:visible tiles={tiles} /></section>
+  <article class="container-x mt-16 max-w-3xl prose-scc"><Content /></article>
+</Portal>

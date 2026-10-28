@@ -1,0 +1,30 @@
+/* Starlight theme aligned with the portal design tokens (see src/styles/portal.css). */
+@font-face { font-family: "Lato"; src: url("/fonts/Lato-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("/fonts/Lato-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Roboto Mono"; src: url("/fonts/RobotoMono-Regular.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --sl-font: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: "Roboto Mono", ui-monospace, monospace;
+  --sl-color-accent-low: #3a0b0b;
+  --sl-color-accent: #c81919;
+  --sl-color-accent-high: #ffb3b3;
+  --sl-color-black: #0b0d10;
+  --sl-color-gray-6: #12161c;
+  --sl-color-gray-5: #1a2029;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fde3e3;
+  --sl-color-accent: #c81919;
+  --sl-color-accent-high: #6e0b0b;
+}
+h1, h2, h3, h4, .site-title { font-family: "Gilroy", var(--sl-font); letter-spacing: -0.01em; }
+
+/* Images migrated from MkDocs that were marked for one theme only */
+:root[data-theme='light'] img[src$='#only-dark'],
+:root[data-theme='dark'] img[src$='#only-light'] { display: none; }
+
+.sl-markdown-content img { border-radius: 0.6rem; }
+.sl-markdown-content details { border: 1px solid var(--sl-color-gray-5); border-radius: .6rem; padding: .6rem 1rem; }
+.sl-markdown-content summary { cursor: pointer; font-weight: 700; }

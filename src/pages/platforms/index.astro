@@ -1,0 +1,63 @@
+---
+import Portal from '../../layouts/Portal.astro';
+import PageHero from '../../components/PageHero.astro';
+import ArchitectureMap from '../../components/islands/ArchitectureMap.tsx';
+import Icon from '../../components/Icon.astro';
+import { platforms, architecture } from '../../data/site';
+
+const tagTone: Record<string, string> = { 'TU/e': 'bg-tue/20 text-tue-soft', National: 'bg-white/10 text-white/80', European: 'bg-white/10 text-white/80' };
+---
+<Portal title="Platforms" description="Compare the platforms the TU/e Supercomputing Center supports: Umbrella, Spike-1, Snellius and EuroHPC.">
+  <PageHero eyebrow="Platforms" title="From TU/e clusters to European supercomputers"
+    lede="Which platform fits depends on your workload, your data and who you are. Not sure? We advise on the best platform, help with access and paperwork, and help you move up when your research grows." />
+
+  <section class="container-x mt-16 grid gap-4 md:grid-cols-2">
+    {platforms.map((p) => (
+      <article class="glass glass-hover flex flex-col p-7">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="font-display text-2xl text-white">{p.name}</h2>
+          <span class:list={['rounded-full px-3 py-1 text-xs font-bold', tagTone[p.tag]]}>{p.tag}</span>
+        </div>
+        <p class="mt-3 text-white/70">{p.summary}</p>
+        <dl class="mt-6 grid gap-3 text-sm">
+          <div class="grid grid-cols-[6rem_1fr] gap-3"><dt class="font-bold text-white/45">For</dt><dd class="text-white/80">{p.who}</dd></div>
+          <div class="grid grid-cols-[6rem_1fr] gap-3"><dt class="font-bold text-white/45">Best for</dt><dd class="text-white/80">{p.best}</dd></div>
+          <div class="grid grid-cols-[6rem_1fr] gap-3"><dt class="font-bold text-white/45">Access</dt><dd><a class="font-bold text-tue-soft hover:underline" href={p.access.href}>{p.access.label}</a></dd></div>
+        </dl>
+        <a href={p.href} target={p.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="mt-auto pt-6 text-sm font-bold text-white hover:text-tue-soft">
+          {p.href.startsWith('http') ? 'Visit website ↗' : 'Learn more →'}
+        </a>
+      </article>
+    ))}
+  </section>
+
+  <section class="container-x mt-24">
+    <p class="eyebrow">System architecture</p>
+    <h2 class="section-title mt-3">How the TU/e platforms fit together</h2>
+    <p class="lede mt-3 max-w-2xl">Click any component to see its specifications — from the login nodes and Slurm on Umbrella to Run:ai and the DGX B200 nodes on Spike-1.</p>
+    <div class="mt-8"><ArchitectureMap client:visible arch={architecture} /></div>
+  </section>
+
+  <section id="quick-access" class="container-x mt-24 scroll-mt-28">
+    <p class="eyebrow">Already have access?</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="glass p-6">
+        <h3 class="flex items-center gap-2 text-lg"><Icon name="umbrella-outline" class="size-5 text-cyan" /> Umbrella</h3>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a class="btn-primary" href="https://hpc.tue.nl" target="_blank" rel="noopener">Open OnDemand ↗</a>
+          <a class="btn-ghost" href="/docs/umbrella/">Documentation</a>
+          <a class="btn-ghost" href="/docs/umbrella/kb/">Knowledge Base</a>
+        </div>
+        <p class="mt-3 text-xs text-white/45">hpc.tue.nl is reachable from the TU/e network or via VPN.</p>
+      </div>
+      <div class="glass p-6">
+        <h3 class="flex items-center gap-2 text-lg"><Icon name="chip" class="size-5 text-tue-soft" /> Spike-1</h3>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a class="btn-primary" href="https://spike.run.ai" target="_blank" rel="noopener">Run:ai ↗</a>
+          <a class="btn-ghost" href="https://docs.spike.tue.nl" target="_blank" rel="noopener">Documentation ↗</a>
+          <a class="btn-ghost" href="https://docs.spike.tue.nl/llm-hosting/" target="_blank" rel="noopener">Hosted LLMs ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Portal>

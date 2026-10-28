@@ -1,0 +1,11 @@
+---
+/** Inline Material Design icon from src/icons (same icon family as the original site). */
+interface Props { name: string; class?: string; label?: string }
+const { name, class: cls = 'size-5', label } = Astro.props;
+const icons = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const svg = icons[`../icons/${name}.svg`];
+if (!svg) throw new Error(`Unknown icon: ${name}`);
+const inner = svg.replace(/^<svg[^>]*>|<\/svg>$/g, '');
+---
+<svg class={cls} viewBox="0 0 24 24" fill="currentColor" role={label ? 'img' : undefined}
+  aria-hidden={label ? undefined : 'true'} aria-label={label} set:html={inner} />

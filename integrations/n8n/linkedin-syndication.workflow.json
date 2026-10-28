@@ -1,0 +1,69 @@
+{
+  "name": "SCC newsroom → LinkedIn",
+  "nodes": [
+    {
+      "parameters": { "httpMethod": "POST", "path": "scc-linkedin", "responseMode": "responseNode", "options": {} },
+      "name": "CMS publish webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "conditions": { "boolean": [ { "value1": "={{ $json.body.payload !== undefined }}", "value2": true } ] }
+      },
+      "name": "Has LinkedIn payload?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.linkedin.com/rest/posts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "linkedInOAuth2Api",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [
+          { "name": "LinkedIn-Version", "value": "202509" },
+          { "name": "X-Restli-Protocol-Version", "value": "2.0.0" }
+        ] },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body.payload) }}",
+        "options": { "response": { "response": { "fullResponse": true } } }
+      },
+      "name": "Post to LinkedIn",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [700, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, postUrl: 'https://www.linkedin.com/feed/update/' + $json.headers['x-restli-id'] + '/' } }}"
+      },
+      "name": "Return post link",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [940, 220]
+    },
+    {
+      "parameters": { "respondWith": "json", "responseBody": "={{ { ok: false, error: 'No LinkedIn payload in request' } }}", "options": { "responseCode": 400 } },
+      "name": "Reject",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [700, 400]
+    }
+  ],
+  "connections": {
+    "CMS publish webhook": { "main": [[ { "node": "Has LinkedIn payload?", "type": "main", "index": 0 } ]] },
+    "Has LinkedIn payload?": { "main": [
+      [ { "node": "Post to LinkedIn", "type": "main", "index": 0 } ],
+      [ { "node": "Reject", "type": "main", "index": 0 } ]
+    ] },
+    "Post to LinkedIn": { "main": [[ { "node": "Return post link", "type": "main", "index": 0 } ]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}

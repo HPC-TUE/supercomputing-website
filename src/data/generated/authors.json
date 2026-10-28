@@ -1,0 +1,248 @@
+{
+  "a.c.m.bertens": {
+    "name": "Guus Bertens",
+    "description": "Quantum Computing / Cluster Administrator",
+    "avatar": "/assets/images/people/a.c.m.bertens.jpg",
+    "url": ""
+  },
+  "j.h.m.verbiesen": {
+    "name": "Han Verbiesen",
+    "description": "Service Manager",
+    "avatar": "/assets/images/people/j.h.m.verbiesen.png",
+    "url": ""
+  },
+  "a.van.hoof": {
+    "name": "Alain van Hoof",
+    "description": "Cluster Administrator",
+    "avatar": "/assets/images/people/a.van.hoof.webp",
+    "url": ""
+  },
+  "h.zhang": {
+    "name": "Hengjian Zhang",
+    "description": "AI Application Support Engineer",
+    "avatar": "/assets/images/people/h.zhang.jpg",
+    "url": ""
+  },
+  "e.loomeijer": {
+    "name": "Emily Loomeijer",
+    "description": "Cluster Administrator",
+    "avatar": "/assets/images/people/e.loomeijer.webp",
+    "url": ""
+  },
+  "r.j.zoontjens": {
+    "name": "Richard Zoontjens",
+    "description": "Lead, Supercomputing Center",
+    "avatar": "/assets/images/people/r.j.zoontjens.png",
+    "url": ""
+  },
+  "f.van.der.sommen": {
+    "name": "Fons van der Sommen",
+    "description": "Associate Professor, Electrical Engineering (TU/e)",
+    "avatar": "/assets/images/people/f.van.der.sommen.jpg",
+    "url": "https://www.tue.nl/en/research/researchers/fons-van-der-sommen"
+  },
+  "r.kotian": {
+    "name": "Roshan Kotian",
+    "description": "ML/AI application specialist",
+    "avatar": "/assets/images/people/r.kotian.jfif",
+    "url": ""
+  },
+  "g.t.chepuck.fernandes": {
+    "name": "Gérson Fernandes",
+    "description": "HPC Simulations Specialist",
+    "avatar": "/assets/images/people/g.t.chepuck.fernandes.jpg",
+    "url": ""
+  },
+  "f.toschi": {
+    "name": "Frederico Toschi",
+    "description": "Federico Toschi is full professor at the departments of Applied Physics and of Mathematics and Computer Science at Eindhoven University of Technology (TU/e). His research focuses on the emerging complexity in challenging multi-scale problems at the crossroad between statistical physics, fluid mechanics, soft condensed matter and bio-physics. How do small-scale interactions and forces lead to large-scale complexity and chaos? How to analytically and numerically model complex flow problems? Federico’s research employs experimental, numerical and theoretical methods and covers -amongst others- fluid dynamics turbulence; lagrangian turbulence; thermal convection; complex fluids; soft condensed matter; active matter; crowd dynamics; scientific computing and Lattice Boltzmann methods.",
+    "avatar": "/assets/images/people/f.toschi.png",
+    "url": "https://www.tue.nl/en/research/researchers/federico-toschi/"
+  },
+  "s.x.tao": {
+    "name": "Shuxia Tao",
+    "description": "Shuxia Tao is an Associate Professor of Computational Materials Physics within the Department of Applied Physics at TU/e. Her research revolves around the development and application of atomistic and multiscale computational methodologies for the design of novel semiconducting materials for energy and optoelectronic applications. These materials and their applications inherently embody a highly interdisciplinary character, situated at the intersection of Chemistry, Physics, and Materials Science. Computational Materials Science serves as an invaluable tool for probing the intricate interplay between chemical and physical phenomena, thereby affording novel insights into the relationship between the atomistic characteristics of materials and their overall performance.",
+    "avatar": "/assets/images/people/s.x.tao.png",
+    "url": "https://www.tue.nl/en/research/researchers/shuxia-tao/"
+  },
+  "r.georgiev": {
+    "name": "Rumen Georgiev",
+    "description": "My name is Rumen Georgiev, an Application Engineer at COMSOL -- Zoetermeer, and I have been working on CFD, Chemical Reaction Engineering, and Cluster Computing problems for a bit over a year now. I did my Master's degree in Nanomaterials - Chemistry & Physics @ Utrecht University and my doctoral studies in microhydrodynamics @ TU Delft. It was at Delft where I got acquainted with COMSOL Multiphysics and started using it for high-performance computing.",
+    "avatar": "/assets/images/people/r.georgiev.png",
+    "url": "https://www.linkedin.com/in/rumen-georgiev-90a96789/"
+  },
+  "j.proll": {
+    "name": "Josefine Proll",
+    "description": "Josefine Proll is an Assistant Professor in the Department of Applied Physics at Eindhoven University of Technology (TU/e). Since secondary school, she has been passionate about solving the worlds energy problem. On learning about nuclear fusion and its potential to solve exactly that problem Josefine decided she wanted to work on making nuclear fusion a reality.",
+    "avatar": "/assets/images/people/j.proll.png",
+    "url": "https://www.tue.nl/en/research/researchers/josefine-proll/"
+  },
+  "i.filot": {
+    "name": "Ivo Filot",
+    "description": "Ivo Filot is a theoretical chemist. His research involves developing new computational techniques in multiscale modeling of catalytic reactions, in particular for the elucidation of the complex Fischer-Tropsch reaction mechanism, employing density functional theory and microkinetic modeling.",
+    "avatar": "/assets/images/people/i.filot.png",
+    "url": "https://www.tue.nl/en/research/researchers/ivo-filot/"
+  },
+  "c.campos": {
+    "name": "Cassio De Campos",
+    "description": "Cassio De Campos main research interests are reliable machine learning and robust artificial intelligence, focused on theoretical and foundational developments for learning and reasoning with graphical models such as Bayesian networks, (hidden) Markov models, Markov random fields, influence diagrams, Markov decision processes, sum-product networks, and their use in applications.",
+    "avatar": "/assets/images/people/c.campos.png",
+    "url": "https://www.tue.nl/en/research/researchers/cassio-de-campos/"
+  },
+  "y.tang": {
+    "name": "Yali Tang",
+    "description": "Yali Tang is an assistant professor at the Power and Flow group in the Department of Mechanical Engineering at Eindhoven University of Technology (TU/e). Her research expertise focuses on the fundamentals of multiphase flows using computational fluid dynamics modelling. An important research topic is the hydrodynamics, mass and heat transfer in fluid-particle systems such as in packed and fluidized beds, as well as bubble column reactors.",
+    "avatar": "/assets/images/people/y.tang.png",
+    "url": "https://www.tue.nl/en/research/researchers/yali-tang/"
+  },
+  "b.dobrzelecki": {
+    "name": "Bartek Dobrzelecki",
+    "description": "An experienced IT professional able to move fluently through the entire spectrum of challenges in software product delivery. Feeling equally at home developing product ideas with clients, architecting software solutions, leading teams, researching the state-of-the-art, bringing products into the market, and diving into implementation details.",
+    "avatar": "/assets/images/people/b.dobrzelecki.png",
+    "url": "https://www.linkedin.com/in/bardobrze/"
+  },
+  "j.vanschoren": {
+    "name": "Joaquin Vanschoren",
+    "description": "dr. ir. Joaquin Vanschoren is an Associate Professor of Machine Learning at the Eindhoven University of Technology (TU/e). He aims to deeply understand, explain, and democratize AI to build learning systems that help humanity. He and his team build AI systems that learn continually and assemble themselves to learn faster and better, much like the human brain. He founded OpenML, an open science platform for machine learning, started the NeurIPS Datasets and Benchmarks track to incentivize better training data and evaluations, and works with MLCommons on AI Safety, ML standards, and data-centric AI. He is always eager to collaborate with new people. Do reach out!",
+    "avatar": "/assets/images/people/j.vanschoren.png",
+    "url": "https://www.tue.nl/en/research/researchers/joaquin-vanschoren/"
+  },
+  "r.norris": {
+    "name": "Raymond Norris",
+    "description": "Raymond Norris is an Application Engineer Manager who has worked at MathWorks for over 30 years and leads a team of engineers to integrate MathWorks parallel tools with end-users' HPC cluster and cloud environments as well as gives talks and workshops focused on parallelization of MATLAB. Raymond holds a B.S. in computer science and applied mathematics from the University of Massachusetts Boston and an M.S. in software engineering from Brandeis.",
+    "avatar": "/assets/images/people/r.norris.png",
+    "url": "https://www.linkedin.com/in/raymondnorris/"
+  },
+  "surf.nl": {
+    "name": "SURF",
+    "description": "SURF is a cooperative association of Dutch educational and research institutions in which the members combine their strengths. Within SURF, we work together to acquire or develop the best possible digital services, and to encourage knowledge sharing through continuous innovation. The members are the owners of SURF.",
+    "avatar": "/assets/images/sponsor/surf.nl.svg",
+    "url": "https://www.surf.nl/"
+  },
+  "rescale.com": {
+    "name": "Rescale",
+    "description": "Rescale helps organizations across industries accelerate science and engineering breakthroughs by eliminating computing complexity. Rescale offers high-performance computing as-a-service to organizations through automation on a hybrid cloud control plane with security, architecture, and financial controls. Design Engineering magazine describes Rescale as \"...a good fit for manufacturers who need to run complex simulation and optimization jobs, but don't have the HPC hardware required.\"",
+    "avatar": "/assets/images/sponsor/rescale.com.svg",
+    "url": "https://www.rescale.com/"
+  },
+  "eurocc-netherlands.nl": {
+    "name": "EuroCC Netherlands",
+    "description": "EuroCC aims to build a European network of 33 national HPC competence centres to bridge the existing HPC skills gaps while promoting cooperation across Europe. The establishment of a European network of 33 national HPC competence centres (NCCs) is coordinated by the EuroCC project. This falls under The European High Performance Computing Joint Undertaking (EuroHPC JU) from the European Union.",
+    "avatar": "/assets/images/sponsor/eurocc-netherlands.nl.svg",
+    "url": "https://www.eurocc-netherlands.nl/"
+  },
+  "universityracing": {
+    "name": "University Racing Eindhoven",
+    "description": "University Racing Eindhoven (URE) is a student team of Eindhoven University of Technology. The team stands for technological innovation, teamwork and a passion for engineering. By competing in the Formula Student competition, the world's largest engineering design competition that takes place all over the world, we try to push ourselves and our cars to new limits! Using a combination of the engineering skills of all the members and some help from our dear partners, we are able to build a high-tech, innovative electric and autonomous Formula-style race-car every year. During the Formula Student events, the result of our hard work is put to the test. Determination to be the very best comes from a passion for engineering that lies deep within every one of our team members, resulting in something epic year after year. However, the events aren't only about winning, they are also a perfect place to share information with other teams and technological companies to develop new ideas.",
+    "avatar": "/assets/images/logo/universityracing.png",
+    "url": "https://www.universityracing.nl"
+  },
+  "evertvanvlietcfd": {
+    "name": "Evert van Vliet",
+    "description": "Experienced Engineer with a demonstrated history of working in the semiconductors industry. Skilled in Computational Fluid Dynamics, Management, STAR-CCM+, OpenFOAM, LBM .... Strong engineering professional with a Master's degree focused in Applied Physics from Delft University of Technology.",
+    "avatar": "/assets/images/people/evertvanvlietcfd.png",
+    "url": "https://www.linkedin.com/in/evertvanvlietcfd/"
+  },
+  "v.menkovski": {
+    "name": "Vlado Menkovski",
+    "description": "His research interests span from studying how Machine Learning approaches can benefit natural sciences to applications in high-tech industry settings. He was recently fortunate to be part of exciting collaborations focusing on the detection of miRNA in bioinformatics, quantification of turbulence intensity, and the detection of the state of plasma confinement in fusion in applied physics. He also works on enhancing the use of expert knowledge in building ML models.",
+    "avatar": "/assets/images/people/v.menkovski.png",
+    "url": "https://www.tue.nl/en/research/researchers/vlado-menkovski"
+  },
+  "n.sunami": {
+    "name": "Nami Sunami",
+    "description": "I am a Data Steward at Library and Information Services. I provide services for Chemical Engineering and Chemistry (Hub Helix), and Applied Physics & Science Education (Hub Flux).",
+    "avatar": "/assets/images/people/n.sunami.png",
+    "url": "https://www.tue.nl/en/research/researchers/nami-sunami"
+  },
+  "r.ozcelik": {
+    "name": "Rıza Özçelik",
+    "description": "I am Rıza! I am a lively Ph.D. candidate happy to be supervised by Francesca Grisoni 👩‍🔬 at the Molecular Machine Learning Group in Eindhoven University of Technology. I also hold high honor BSc. and MSc. degrees from the Dept. of Computer Engineering in Boğaziçi University, where I was lucky to work with Arzucan Özgür and Elif Özkırımlı👩‍🔬👩‍🔬.",
+    "avatar": "/assets/images/people/r.ozcelik.png",
+    "url": "https://rizaozcelik.github.io"
+  },
+  "g.finotello": {
+    "name": "Giulia Finotello",
+    "description": "Giulia Finotello is an assistant professor at the Power and Flow group in the Mechanical Engineering Department of Eindhoven University of Technology (TU/e). Her research focuses on the experimental and numerical investigations of multiphase flows. The research objectives of her group include the study of metal powder production and reactive particle-based processes. The production and deposition of metal particles through spray technologies (gas and ultrasonic atomization) is crucial for additive manufacturing. Furthermore, metal powder can be used as a C02-free energy carrier. Within the topic of the metal fuel cycle, Giulia focuses on designing and developing technologies for the regeneration of combusted powder.",
+    "avatar": "/assets/images/people/g.finotello.png",
+    "url": "https://www.tue.nl/en/research/researchers/giulia-finotello"
+  },
+  "solarteameindhoven": {
+    "name": "Solar Team Eindhoven",
+    "description": "Our mission: In a single hour, the amount of energy from the sun that strikes the Earth is more than the entire world consumes in a year. Our greatest energy source, the sun, is able to provide us ultimate freedom in a sustainable manner. We believe the solution for a sustainable future lies within the vehicles themselves.",
+    "avatar": "/assets/images/logo/solarteameindhoven.png",
+    "url": "https://www.solarteameindhoven.nl"
+  },
+  "m.padalko": {
+    "name": "Mikhail Padalko",
+    "description": "Data & AI Scientist at Philips",
+    "avatar": "/assets/images/people/m.padalko.png",
+    "url": "https://www.philips.com/"
+  },
+  "nvidia": {
+    "name": "Nvidia",
+    "description": "",
+    "avatar": "/assets/images/logo/nvidia.svg",
+    "url": "https://www.nvidia.com"
+  },
+  "nxp": {
+    "name": "NXP",
+    "description": "Together We Accelerate The Breakthroughs That Advance Our World. NXP builds solutions -- not just products -- that enhance the capabilities of people, organizations and the world at large. We are committed to keeping our customers ahead of the competition and helping them to prepare for change.",
+    "avatar": "/assets/images/sponsor/nxp.png",
+    "url": "https://www.nxp.com"
+  },
+  "a.kashkanova": {
+    "name": "Anna Kashkanova",
+    "description": "Anna Kashkanova is an assistant professor of Nanoparticle Metrology in the research cluster for Molecular Biosensing at the TU/e department of Applied Physics. Her research focuses on the development of advanced metrology tools to characterize complex biological and synthetic nanoparticles. Traditional analytical methods often rely on ensemble averages, which obscure the critical multiparametric heterogeneity found in populations of viruses, extracellular vesicles, and gene therapy vectors. Her lab builds platforms that measure multiple physical and chemical properties of every individual particle simultaneously to resolve this diversity.",
+    "avatar": "/assets/images/people/a.kashkanova.jpeg",
+    "url": "https://www.tue.nl/en/research/researchers/anna-kashkanova"
+  },
+  "a.knupfer": {
+    "name": "Andreas Knüpfer",
+    "description": "Dr. Andreas Knüpfer is Head of the Scientific Computing Core at CASUS (Center for Advanced Systems Understanding), Görlitz, Helmholtz-Zentrum Dresden-Rossendorf e.V. (HZDR).",
+    "avatar": "/assets/images/people/a.knupfer.webp",
+    "url": "https://www.casus.science/scientific-computing-core/"
+  },
+  "j.delpozomellado": {
+    "name": "Jesús J. del Pozo Mellado",
+    "description": "Jesús J. del Pozo Mellado works as a postdoc at the Coherence and Quantum Technology group in the Department of Applied Physics at Eindhoven University of Technology. He works on cutting-edge, full-stack quantum computing systems, encompassing quantum hardware, software, and algorithms. His expertise in statistical mechanics, precision measurements, and molecular spectroscopy uniquely position him to tackle the profound challenges posed by quantum computing.",
+    "avatar": "/assets/images/people/j.delpozomellado.jpg",
+    "url": "https://www.tue.nl/en/research/researchers/"
+  },
+  "a.torres": {
+    "name": "Ariana Torres",
+    "description": "Ariana Torres did her bachelor in Physics in Mexico, followed by an MSc in Physics and Material Science in a joint program between the ENS-Lyon and the University of Amsterdam. In 2016 she finished her PhD (cum laude) in the Computational Chemistry group at the University of Amsterdam, followed by a postdoc in Polymer Chemistry at the same university. She joined SURF to help with quantum computing projects and currently works on several quantum projects related to chemistry, quantum internet, and emulators, with different Dutch universities.",
+    "avatar": "/assets/images/people/a.torres.png",
+    "url": "https://www.surf.nl"
+  },
+  "m.moller": {
+    "name": "Matthias Möller",
+    "description": "Matthias Möller is an Associate Professor in the Department of Applied Mathematics, section Numerical Analysis, at TU Delft and the Scientific Director of the Delft Institute for Computational Science and Engineering. His research centers on the development of computational methods for numerical simulation and design optimization, working at the intersection of classical scientific computing and emerging hardware-accelerated paradigms, including quantum computing.",
+    "avatar": "/assets/images/people/m.moller.png",
+    "url": "https://www.tudelft.nl/staff/m.moller/"
+  },
+  "s.dolas": {
+    "name": "Sagar Dolas",
+    "description": "Sagar Dolas is Senior Advisor & Program Manager at SURF. He leads initiatives related to Advanced Computing and focuses on the future of applications and infrastructure for scientific research, with a background in high-performance computing and applied mathematics.",
+    "avatar": "/assets/images/people/s.dolas.jpg",
+    "url": "https://www.surf.nl"
+  },
+  "datalad": {
+    "name": "DataLad",
+    "description": "DataLad is a free and open source distributed data management system that keeps track of your data, creates structure, ensures reproducibility, supports collaboration, and integrates with widely used data infrastructure.",
+    "avatar": "/assets/images/sponsor/datalad.png",
+    "url": "https://www.datalad.org"
+  },
+  "eurohpc-ju": {
+    "name": "EuroHPC JU",
+    "description": "The European High Performance Computing Joint Undertaking (EuroHPC JU) pools European resources to develop top-of-the-range exascale supercomputers for processing big data, based on competitive European technology.",
+    "avatar": "/assets/images/sponsor/eurohpc-ju.png",
+    "url": "https://eurohpc-ju.europa.eu"
+  },
+  "sc-brabant": {
+    "name": "Supercomputing Brabant",
+    "description": "Supercomputing Brabant is a regional initiative connecting Brabant-based knowledge institutions, companies and researchers to supercomputing facilities and expertise.",
+    "avatar": "/assets/images/sponsor/sc-brabant.jpeg",
+    "url": "https://www.supercomputingbrabant.nl"
+  }
+}

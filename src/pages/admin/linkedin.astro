@@ -1,0 +1,66 @@
+---
+import Portal from '../../layouts/Portal.astro';
+import Icon from '../../components/Icon.astro';
+import { allPosts, fmtDate } from '../../lib/news';
+
+export const prerender = false;
+const articles = await allPosts((p) => p.data.type === 'news');
+const live = import.meta.env.LINKEDIN_LIVE === '1';
+---
+<Portal title="LinkedIn syndication" description="Share newsroom articles to LinkedIn.">
+  <section class="container-x py-14">
+    <p class="eyebrow">Newsroom tools</p>
+    <h1 class="mt-3 text-4xl">Share to LinkedIn</h1>
+    <p class="lede mt-3 max-w-3xl">Write the article and its LinkedIn text in the <a href="/keystatic/collection/articles" class="text-tue-soft underline">CMS</a>, switch on <em>Publish to LinkedIn</em>, then share it here with one click. Each share gets a branded preview card.</p>
+    <div class:list={['mt-6 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold', live ? 'bg-tue text-white' : 'bg-amber/15 text-amber']}>
+      <span class:list={['size-2 rounded-full', live ? 'bg-white' : 'bg-amber']}></span>
+      {live ? 'LIVE mode — posts will be published' : 'Dry-run mode — nothing is sent to LinkedIn'}
+    </div>
+
+    <ul class="mt-10 space-y-4">
+      {articles.map((p) => {
+        const li = p.data.linkedin ?? { publish: false, summary: '' };
+        const ready = li.publish && li.summary.trim().length > 0;
+        return (
+          <li class="glass grid gap-6 p-5 lg:grid-cols-[22rem_1fr]">
+            <img src={`/og/${p.id}.png`} alt={`LinkedIn preview card for ${p.data.title}`} class="w-full rounded-xl border border-line" loading="lazy" />
+            <div class="flex flex-col">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs text-white/45">{fmtDate(p.data.date)}</span>
+                <span class:list={['chip', li.publish ? 'text-signal' : '']}>{li.publish ? 'Publish to LinkedIn: on' : 'Publish to LinkedIn: off'}</span>
+                <span class="chip">{li.summary.length} / 3000 characters</span>
+              </div>
+              <h2 class="mt-2 text-xl">{p.data.title}</h2>
+              <p class="mt-2 whitespace-pre-line text-sm text-white/65">{li.summary || 'No LinkedIn text yet.'}</p>
+              <div class="mt-auto flex flex-wrap items-center gap-2 pt-4">
+                <a class="btn-ghost" href={`/keystatic/collection/articles/item/${p.id}`}><Icon name="pencil-outline" class="size-4" />Edit in CMS</a>
+                <a class="btn-ghost" href={`/news/${p.id}/`}>View article</a>
+                <button class:list={['btn-primary', !ready && 'pointer-events-none opacity-40']} data-share={p.id} disabled={!ready}>
+                  <Icon name="linkedin" class="size-4" />{live ? 'Share to LinkedIn' : 'Share to LinkedIn (dry run)'}
+                </button>
+              </div>
+              <pre class="mt-4 hidden max-h-80 overflow-auto rounded-xl bg-ink-2 p-4 text-xs text-white/70" data-result={p.id}></pre>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</Portal>
+
+<script>
+  function wire() {
+    document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
+      if (btn.dataset.wired) return; btn.dataset.wired = '1';
+      btn.addEventListener('click', async () => {
+        const slug = btn.dataset.share!;
+        const out = document.querySelector<HTMLElement>(`[data-result="${slug}"]`)!;
+        btn.disabled = true; out.classList.remove('hidden'); out.textContent = 'Preparing…';
+        const r = await fetch('/api/syndicate-linkedin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ slug }) });
+        out.textContent = JSON.stringify(await r.json(), null, 2);
+        btn.disabled = false;
+      });
+    });
+  }
+  wire(); document.addEventListener('astro:page-load', wire);
+</script>

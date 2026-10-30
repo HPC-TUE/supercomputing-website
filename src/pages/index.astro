@@ -16,7 +16,7 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
   <link slot="head" rel="preload" as="image" href="/img/hero-desktop.webp" media="(min-width: 56rem)" fetchpriority="high" />
   <link slot="head" rel="preload" as="image" href="/img/hero-phone.webp" media="(max-width: 55.99rem)" fetchpriority="high" />
 
-  <section class="relative -mt-15 flex h-[78svh] min-h-[28rem] items-end overflow-hidden md:-mt-20 md:h-svh md:max-h-[58rem]">
+  <section class="relative -mt-15 flex h-[78svh] min-h-[28rem] items-center overflow-hidden md:-mt-20 md:h-svh md:max-h-[58rem]">
     <picture>
       <source media="(min-width: 56rem)" srcset="/img/hero-desktop.webp" width="2000" height="1250" />
       <img src="/img/hero-phone.webp" width="900" height="1150" alt="" fetchpriority="high" class="hero-img absolute inset-0 size-full object-cover object-top opacity-70" />
@@ -24,17 +24,13 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
     <div class="absolute inset-0 bg-[linear-gradient(to_top,var(--color-base)_2%,rgb(11_13_16/.35)_55%,rgb(11_13_16/.75)),radial-gradient(ellipse_70%_60%_at_10%_100%,rgb(200_25_25/.4),transparent_70%)]"></div>
     <div class="grid-bg absolute inset-0 [mask-image:linear-gradient(to_top,#000,transparent_85%)]"></div>
     <Interconnect />
-    <h1 class="container-x relative pb-10 text-[3.6rem] leading-[0.98] md:pb-20 md:text-[clamp(5rem,10vw,9.5rem)]">Compute to<br /><span class="hero-word">Compete</span></h1>
+    <h1 class="container-x relative pt-[12svh] text-center text-[3.6rem] leading-[0.98] md:text-[clamp(5rem,10vw,9.5rem)]">Compute to<br /><span class="hero-word">Compete</span></h1>
   </section>
 
-  <section class="container-x reveal mt-10 md:mt-20">
-    <div class="max-w-4xl">
-      <p class="font-display text-[1.45rem] leading-snug text-white md:text-[1.85rem] md:leading-[1.25]">Computation has become an integral part of scientific research. Many computations can be performed on your laptop or workstation, but more and more, large-scale computational work requires professional methods, tools and equipment.</p>
-      <p class="mt-5 hidden max-w-2xl text-mute md:block">At the TU/e Supercomputing Center (SCC) we help you run large computations quickly and easily. We help you with consulting, hands-on support and dispatch to appropriate infrastructures. This may be advice on what infrastructure suits you best, hands-on help with optimizing your code, finding the right compute infrastructure for your workload, or even simply getting bureaucratic or financial hurdles out of the way.</p>
-      <details class="mt-3 md:hidden">
-        <summary class="cursor-pointer text-sm font-bold text-hot">Read more</summary>
-        <p class="mt-2 text-mute">At the TU/e Supercomputing Center (SCC) we help you run large computations quickly and easily. We help you with consulting, hands-on support and dispatch to appropriate infrastructures. This may be advice on what infrastructure suits you best, hands-on help with optimizing your code, finding the right compute infrastructure for your workload, or even simply getting bureaucratic or financial hurdles out of the way.</p>
-      </details>
+  <section class="container-x reveal mt-10 text-center md:mt-20">
+    <div class="mx-auto max-w-3xl">
+      <p class="font-display text-[1.6rem] leading-snug text-balance text-white md:text-[2.25rem] md:leading-[1.2]">When your research outgrows your laptop, we help you scale.</p>
+      <p class="mx-auto mt-4 max-w-2xl text-balance text-mute">Expert advice, hands-on help with your code and access to the right infrastructure. We clear the paperwork too.</p>
     </div>
   </section>
 
@@ -49,7 +45,7 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
   </section>
 
   <section class="container-x section reveal">
-    <h2 class="section-title">How we can help</h2>
+    <h2 class="section-title text-center">How we can help</h2>
     <ul class="mt-5 divide-y divide-line border-y border-line md:mt-8">
       {help.map((c) => (
         <li><a href={c.href} class="group flex items-center gap-3 py-3.5 md:grid md:grid-cols-[3rem_1fr_1.6fr_2rem] md:gap-6 md:py-6">
@@ -61,7 +57,7 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
       ))}
     </ul>
 
-    <h3 class="mt-10 text-lg md:mt-14 md:text-2xl">For TU/e researchers and students</h3>
+    <h3 class="mt-10 text-center text-lg md:mt-14 md:text-2xl">For TU/e researchers and students</h3>
     <ul class="mt-3 grid gap-2.5 md:mt-5 md:grid-cols-2 md:gap-4">
       {tueCards.map((c) => (
         <li><a href={c.href} class="card card-link flex h-full items-center gap-3 p-3.5 md:flex-col md:items-start md:p-7">
@@ -73,12 +69,12 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
         </a></li>
       ))}
     </ul>
-    <p class="mt-5 text-sm font-bold"><a class="text-hot" href="/platforms/">Compare all platforms →</a></p>
+    <p class="mt-5 text-center text-sm font-bold"><a class="text-hot" href="/platforms/">Compare all platforms →</a></p>
   </section>
 
   <section class="container-x section reveal">
-    <h2 id="find-the-right-platform" class="section-title">Find the right platform</h2>
-    <p class="mt-4 max-w-3xl text-mute">Research computing scales in steps. Start where your work fits today, and move up when you outgrow it. We help you choose the right step and get access, from your own workstation to European supercomputers.</p>
+    <h2 id="find-the-right-platform" class="section-title text-center">Find the right platform</h2>
+    <p class="mx-auto mt-4 max-w-3xl text-center text-mute">Start where your work fits today. Move up when you outgrow it.</p>
 
     <ol class="mt-6 flex flex-col-reverse gap-2 md:mt-10 md:grid md:grid-cols-5 md:gap-3">
       {steps.map((s, i) => (
@@ -92,8 +88,8 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
       ))}
     </ol>
 
-    <p class="mt-6 max-w-3xl text-mute md:mt-8">At TU/e, researchers can test and develop on <a class="text-hot underline" href="/documentation/">Umbrella</a> and <a class="text-hot underline" href="/spike-1/">Spike-1</a>, then scale up to <a class="text-hot underline" href="https://www.surf.nl/en/services/snellius-the-national-supercomputer" target="_blank" rel="noopener">Snellius</a> at SURF or to <a class="text-hot underline" href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noopener">EuroHPC</a> systems such as LUMI and Leonardo when your research needs it.</p>
-    <p class="mt-3 max-w-3xl text-mute"><strong class="text-white">With you at every step:</strong> {sccTools.join(', ').toLowerCase()}.</p>
+    <p class="mx-auto mt-6 max-w-3xl text-center text-mute md:mt-8">Test on <a class="text-hot underline" href="/documentation/">Umbrella</a> and <a class="text-hot underline" href="/spike-1/">Spike-1</a>, then scale up to <a class="text-hot underline" href="https://www.surf.nl/en/services/snellius-the-national-supercomputer" target="_blank" rel="noopener">Snellius</a> or <a class="text-hot underline" href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noopener">EuroHPC</a>.</p>
+    <p class="mx-auto mt-3 max-w-3xl text-center text-mute"><strong class="text-white">With you at every step:</strong> {sccTools.join(', ').toLowerCase()}.</p>
   </section>
 
   <div class="section">
@@ -106,16 +102,16 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
   </div>
 
   <section class="container-x section reveal">
-    <div class="flex items-end justify-between gap-4">
+    <div class="text-center">
       <h2 class="section-title">In the media</h2>
-      <a href="/media/" class="text-sm font-bold text-hot">All coverage →</a>
+      <a href="/media/" class="mt-2 inline-block text-sm font-bold text-hot">All coverage →</a>
     </div>
     <div class="mt-5 grid gap-2 md:mt-7 md:grid-cols-3 md:gap-4">{featured.map((m) => <MediaItem item={m} />)}</div>
   </section>
 
   <section class="container-x section reveal">
-    <h2 class="section-title">Partners</h2>
-    <p class="mt-4 max-w-3xl text-mute">We work together with regional, national and European partners to give TU/e researchers access to the right compute, training and expertise. As a founding partner of <a class="text-hot underline" href="https://www.supercomputingbrabant.nl" target="_blank" rel="noopener">Supercomputing Brabant</a>, TU/e hosts and operates the dedicated NVIDIA Blackwell systems that give companies and organisations in the region access to AI computing power and expert support.</p>
+    <h2 class="section-title text-center">Partners</h2>
+    <p class="mx-auto mt-4 max-w-3xl text-center text-mute">Regional, national and European partners give TU/e researchers the right compute, training and expertise.</p>
     <div class="marquee mt-6 md:mt-8" id="partner-logos">
       <div class="marquee-track">
         {[false, true].map((copy) => (

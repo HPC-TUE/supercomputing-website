@@ -3,9 +3,9 @@
 interface Props { items: { slug: string; text: string }[] }
 const { items } = Astro.props;
 ---
-<nav aria-label="On this page" class="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto bg-paper px-4 py-2.5 [scrollbar-width:none] md:top-24 md:mx-0 md:block md:self-start md:bg-transparent md:p-0">
+<nav aria-label="On this page" class="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto bg-base px-4 py-2.5 [scrollbar-width:none] md:top-24 md:mx-0 md:block md:self-start md:bg-transparent md:p-0">
   <p class="eyebrow mb-3 hidden md:block">On this page</p>
   {items.map((h) => (
-    <a href={`#${h.slug}`} class="shrink-0 whitespace-nowrap rounded-full border border-line bg-white px-3 py-1.5 text-sm font-bold md:block md:whitespace-normal md:rounded-none md:border-0 md:border-l-2 md:bg-transparent md:px-3 md:py-1.5 md:font-normal md:text-mute md:hover:border-tue md:hover:text-ink">{h.text}</a>
+    <a href={`#${h.slug}`} class="shrink-0 whitespace-nowrap rounded-full border border-line bg-panel px-3 py-1.5 text-sm font-bold md:block md:whitespace-normal md:rounded-none md:border-0 md:border-l-2 md:bg-transparent md:px-3 md:py-1.5 md:font-normal md:text-mute md:hover:border-tue md:hover:text-fg">{h.text}</a>
   ))}
 </nav>

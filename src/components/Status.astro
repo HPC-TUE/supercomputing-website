@@ -7,6 +7,6 @@ const f = (d: Date) => fmtDate(d, { weekday: 'short', day: 'numeric', month: 'sh
 ---
 <p class:list={['card flex flex-wrap items-center gap-x-3 gap-y-0.5 border-l-4 px-4 py-2.5 text-sm', !next ? 'border-l-ok' : on ? 'border-l-tue' : 'border-l-warn']}>
   {next ? <><strong>{on ? 'Maintenance in progress' : 'Planned maintenance'}</strong>
-    <a class="text-tue underline" href={postUrl(next)}>{next.data.title}</a><span class="text-mute">{f(next.data.start!)} – {f(next.data.end!)}</span></>
-  : <><strong>No Umbrella maintenance scheduled</strong><span class="text-mute">Planned maintenance is announced here and in the <a class="text-tue underline" href="/blog/">News</a>.</span></>}
+    <a class="text-hot underline" href={postUrl(next)}>{next.data.title}</a><span class="text-mute">{f(next.data.start!)} – {f(next.data.end!)}</span></>
+  : <><strong>No Umbrella maintenance scheduled</strong><span class="text-mute">Planned maintenance is announced here and in the <a class="text-hot underline" href="/blog/">News</a>.</span></>}
 </p>

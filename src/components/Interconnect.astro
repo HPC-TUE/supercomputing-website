@@ -1,0 +1,34 @@
+---
+/** Desktop hero: signals travelling along the grid, like traffic on an interconnect. Skipped on phones and with reduced motion; stops when out of view. */
+---
+<canvas id="interconnect" aria-hidden="true" class="absolute inset-0 hidden size-full md:block"></canvas>
+<script is:inline>
+  (() => {
+    const c = document.getElementById('interconnect');
+    if (!matchMedia('(min-width:56rem)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const g = c.getContext('2d'), S = 56, dirs = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+    let w, h, on = true, raf;
+    const size = () => { w = c.width = c.offsetWidth; h = c.height = c.offsetHeight; };
+    const spawn = (p) => {
+      Object.assign(p, { x: Math.floor(Math.random() * (w / S)) * S, y: Math.floor(Math.random() * (h / S)) * S, d: dirs[Math.floor(Math.random() * 4)], v: 1.4 + Math.random() * 1.8, hot: Math.random() < 0.35 });
+      return p;
+    };
+    size(); addEventListener('resize', size);
+    const pulses = Array.from({ length: 16 }, () => spawn({}));
+    const tick = () => {
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.09)'; g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'lighter'; g.lineWidth = 1.5;
+      for (const p of pulses) {
+        g.strokeStyle = p.hot ? 'rgba(255,80,80,.9)' : 'rgba(255,255,255,.45)';
+        g.beginPath(); g.moveTo(p.x, p.y); p.x += p.d[0] * p.v; p.y += p.d[1] * p.v; g.lineTo(p.x, p.y); g.stroke();
+        const atNode = Math.abs(p.x % S) < p.v && Math.abs(p.y % S) < p.v;
+        if (atNode && Math.random() < 0.3) { p.x = Math.round(p.x / S) * S; p.y = Math.round(p.y / S) * S; p.d = dirs[(dirs.indexOf(p.d) + (Math.random() < 0.5 ? 1 : 3)) % 4]; }
+        if (p.x < 0 || p.y < 0 || p.x > w || p.y > h) spawn(p);
+      }
+      raf = on && !document.hidden ? requestAnimationFrame(tick) : null;
+    };
+    const wake = () => { if (on && !document.hidden && !raf) raf = requestAnimationFrame(tick); };
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; wake(); }).observe(c);
+    document.addEventListener('visibilitychange', wake);
+  })();
+</script>

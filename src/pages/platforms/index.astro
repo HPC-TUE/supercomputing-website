@@ -10,7 +10,7 @@ const ext = (h: string) => h.startsWith('http');
   <PageHead title="Platforms" lede="From TU/e clusters to European supercomputers" />
   <section class="container-x mt-5 md:mt-10">
     <Status />
-    <p class="mt-5 max-w-3xl text-mute">Which platform fits depends on your workload, your data and who you are. Not sure where your work fits? <a class="text-tue underline" href="/contact/">Get in touch</a>: we advise on the best platform, help with access and paperwork, and help you move up when your research grows.</p>
+    <p class="mt-5 max-w-3xl text-mute">Which platform fits depends on your workload, your data and who you are. Not sure where your work fits? <a class="text-hot underline" href="/contact/">Get in touch</a>: we advise on the best platform, help with access and paperwork, and help you move up when your research grows.</p>
   </section>
 
   <!-- Desktop: side-by-side comparison -->
@@ -24,7 +24,7 @@ const ext = (h: string) => h.startsWith('http');
             {platforms.map((p) => <td class="border-t border-line py-3 align-top">{(p as any)[k]}</td>)}</tr>
         ))}
         <tr><th class="border-t border-line py-3 align-top text-sm text-mute">Access</th>
-          {platforms.map((p) => <td class="border-t border-line py-3 align-top"><a class="text-tue underline" href={p.accessHref}>{p.access}</a></td>)}</tr>
+          {platforms.map((p) => <td class="border-t border-line py-3 align-top"><a class="text-hot underline" href={p.accessHref}>{p.access}</a></td>)}</tr>
         <tr><th></th>{platforms.map((p) => <td class="pt-3"><a href={p.href} target={ext(p.href) ? '_blank' : undefined} rel="noopener" class="btn-ghost">{p.cta} {ext(p.href) ? '↗' : '→'}</a></td>)}</tr>
       </tbody>
     </table>
@@ -35,7 +35,7 @@ const ext = (h: string) => h.startsWith('http');
     {platforms.map((p, i) => (
       <details name="platform" open={i === 0} class="card group">
         <summary class="flex cursor-pointer list-none items-center gap-3 p-3 [&::-webkit-details-marker]:hidden">
-          <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-ink text-white"><Icon name={p.icon} class="size-5.5" /></span>
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-raised text-white"><Icon name={p.icon} class="size-5.5" /></span>
           <span class="flex-1 font-display text-[1.05rem]">{p.name}</span><span class="tag">{p.tag}</span>
           <span class="text-mute transition-transform group-open:rotate-180">▾</span>
         </summary>
@@ -43,7 +43,7 @@ const ext = (h: string) => h.startsWith('http');
           <p>{p.summary}</p>
           <p><strong>For:</strong> {p.who}</p>
           <p><strong>Best for:</strong> {p.best}</p>
-          <p><strong>Access:</strong> <a class="text-tue underline" href={p.accessHref}>{p.access}</a></p>
+          <p><strong>Access:</strong> <a class="text-hot underline" href={p.accessHref}>{p.access}</a></p>
           <a href={p.href} target={ext(p.href) ? '_blank' : undefined} rel="noopener" class="btn-primary w-full justify-center">{p.cta} {ext(p.href) ? '↗' : '→'}</a>
         </div>
       </details>
@@ -57,7 +57,7 @@ const ext = (h: string) => h.startsWith('http');
         <div class="card p-4 md:p-6">
           <h3 class="text-lg">{q.name}</h3>
           <ul class="mt-2">
-            {q.links.map((l) => <li><a href={l.href} target={ext(l.href) ? '_blank' : undefined} rel="noopener" class="flex min-h-11 items-center justify-between border-t border-line font-bold text-tue first:border-0">{l.label}<span>{ext(l.href) ? '↗' : '→'}</span></a></li>)}
+            {q.links.map((l) => <li><a href={l.href} target={ext(l.href) ? '_blank' : undefined} rel="noopener" class="flex min-h-11 items-center justify-between border-t border-line font-bold text-hot first:border-0">{l.label}<span>{ext(l.href) ? '↗' : '→'}</span></a></li>)}
           </ul>
         </div>
       ))}

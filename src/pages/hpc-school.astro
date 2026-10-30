@@ -24,7 +24,7 @@ const past = events.filter((p) => !(p.data.end && p.data.end >= now));
     <h2 class="section-title">Past Keynotes & Speakers</h2>
     <div class="mt-5 space-y-2 md:mt-7 md:space-y-8">
       {(keynotes as any[]).map((k, i) => (
-        <details data-desktop-open open={i === 0} class="card group md:border-0 md:bg-transparent">
+        <details data-desktop-open open={i === 0} class="card group md:border-0 md:bg-transparent md:shadow-none">
           <summary class="flex cursor-pointer list-none items-center justify-between p-3 font-display text-[1.05rem] md:cursor-default md:p-0 md:text-xl [&::-webkit-details-marker]:hidden">
             {k.edition}<span class="text-mute transition-transform group-open:rotate-180 md:hidden">▾</span>
           </summary>
@@ -34,7 +34,7 @@ const past = events.filter((p) => !(p.data.end && p.data.end >= now));
               return (
                 <li class="flex items-center gap-3 border-b border-line p-3 last:border-0 md:card md:flex-col md:p-5 md:text-center">
                   {img && (s.logo
-                    ? <img src={img.src} alt="" loading="lazy" class="size-12 shrink-0 rounded object-contain md:h-20 md:w-32" />
+                    ? <img src={img.src} alt="" loading="lazy" class="size-12 shrink-0 rounded-lg bg-white object-contain p-1 md:h-20 md:w-32 md:p-2" />
                     : <img src={img.src} alt="" loading="lazy" class="size-12 shrink-0 rounded-full object-cover md:size-24" />)}
                   <span class="min-w-0">
                     <span class="block font-bold leading-snug">{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}</span>

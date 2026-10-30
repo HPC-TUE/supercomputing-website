@@ -34,8 +34,8 @@ await optimize('assets/images/maintenance.webp', 960);
 
 // Hero: wide crop for desktop, tall crop for phones.
 const home = path.join(PUB, 'assets/images/backdrops/home.png');
-await sharp(home).resize(2000, 760, { fit: 'cover', position: 'centre' }).webp({ quality: 66, effort: 5 }).toFile(path.join(OUT, 'hero-desktop.webp'));
-await sharp(home).resize(900, 760, { fit: 'cover', position: 'centre' }).webp({ quality: 62, effort: 5 }).toFile(path.join(OUT, 'hero-phone.webp'));
+await sharp(home).resize(2000, 1250, { fit: 'cover', position: 'top' }).webp({ quality: 66, effort: 5 }).toFile(path.join(OUT, 'hero-desktop.webp'));
+await sharp(home).resize(900, 1150, { fit: 'cover', position: 'top' }).webp({ quality: 62, effort: 5 }).toFile(path.join(OUT, 'hero-phone.webp'));
 await sharp(home).resize(2000, 420, { fit: 'cover', position: 'centre' }).webp({ quality: 56, effort: 5 }).toFile(path.join(OUT, 'band.webp'));
 
 fs.writeFileSync('src/data/generated/images.json', JSON.stringify(manifest));

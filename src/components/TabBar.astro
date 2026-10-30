@@ -11,10 +11,10 @@ const tabs = [
 ];
 const on = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
 ---
-<nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Main">
+<nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-base/90 backdrop-blur-lg pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Main">
   {tabs.map((t) => (
     <a href={t.href} aria-current={on(t.href) ? 'page' : undefined}
-      class:list={['flex h-14 flex-col items-center justify-center gap-0.5 text-[0.68rem] font-bold', on(t.href) ? 'text-tue' : 'text-mute']}>
+      class:list={['flex h-14 flex-col items-center justify-center gap-0.5 text-[0.68rem] font-bold', on(t.href) ? 'text-hot' : 'text-mute']}>
       <Icon name={t.icon} class="size-5.5" />{t.label}
     </a>
   ))}

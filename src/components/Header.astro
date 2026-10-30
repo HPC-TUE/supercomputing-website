@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 const path = Astro.url.pathname;
 const active = (i: (typeof nav)[number]) => path.startsWith(i.href) || i.children?.some((c) => path.startsWith(c.href));
 ---
-<header class="z-40 bg-ink text-white md:sticky md:top-0">
+<header class="relative z-40 text-white md:sticky md:top-0 md:border-b md:border-white/8 md:bg-base/70 md:backdrop-blur-xl">
   <div class="container-x flex h-13 items-center gap-8 md:h-16">
     <a href="/" class="flex items-center gap-3" aria-label="TU/e Supercomputing Center, home">
       <img src="/brand/logo.svg" alt="" width="44" height="22" class="h-5 w-auto md:h-6" />
@@ -20,7 +20,7 @@ const active = (i: (typeof nav)[number]) => path.startsWith(i.href) || i.childre
           </a>
           {i.children && (
             <div class="nav-drop">
-              {i.children.map((c) => <a href={c.href} class="block rounded px-3 py-2 text-sm font-bold hover:bg-soft">{c.label}</a>)}
+              {i.children.map((c) => <a href={c.href} class="block rounded px-3 py-2 text-sm font-bold hover:bg-raised">{c.label}</a>)}
             </div>
           )}
         </div>

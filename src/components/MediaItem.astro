@@ -6,8 +6,8 @@ const initials = m.outlet.split(/\s+/).length > 1 ? m.outlet.split(/\s+/).slice(
 ---
 <a href={m.url} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} class="card card-link flex h-full items-start gap-3 p-3 md:flex-col md:p-4">
   <span class="flex items-center gap-3">
-    {m.logo ? <img src={m.logo} alt="" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded object-contain" />
-      : <span class="flex size-10 shrink-0 items-center justify-center rounded bg-ink text-xs font-bold text-white">{initials}</span>}
+    {m.logo ? <img src={m.logo} alt="" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded bg-white object-contain p-0.5" />
+      : <span class="flex size-10 shrink-0 items-center justify-center rounded bg-raised text-xs font-bold text-white">{initials}</span>}
     <span class="hidden text-xs font-bold uppercase tracking-wide md:block">{m.outlet}</span>
   </span>
   <span class="min-w-0">

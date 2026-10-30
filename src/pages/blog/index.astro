@@ -8,11 +8,11 @@ const tabs = [['all', 'All'], ['news', 'News'], ['event', 'Events'], ['maintenan
 ---
 <Portal title="News" description="News, events and maintenance from the TU/e Supercomputing Center.">
   <PageHead title="News">
-    <p class="mt-2 text-sm font-bold"><a class="text-tue md:text-white md:underline" href="/media/">In the media →</a></p>
+    <p class="mt-2 text-sm font-bold"><a class="text-hot" href="/media/">In the media →</a></p>
   </PageHead>
   <div class="container-x">
-    <div role="group" aria-label="Filter" class="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto bg-paper px-4 py-2.5 [scrollbar-width:none] md:top-16 md:mx-0 md:px-0 md:py-4">
-      {tabs.map(([id, label], i) => <button data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-9 shrink-0 rounded-full border border-line bg-white px-4 text-sm font-bold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">{label}</button>)}
+    <div role="group" aria-label="Filter" class="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto bg-base px-4 py-2.5 [scrollbar-width:none] md:top-16 md:mx-0 md:px-0 md:py-4">
+      {tabs.map(([id, label], i) => <button data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-9 shrink-0 rounded-full border border-line bg-panel px-4 text-sm font-bold aria-pressed:border-tue aria-pressed:bg-tue aria-pressed:text-white">{label}</button>)}
     </div>
     <ul class="grid gap-2 md:grid-cols-3 md:gap-4" id="posts">
       {posts.map((p) => <li data-type={p.data.type}><NewsItem post={p} /></li>)}

@@ -18,6 +18,8 @@ export default defineConfig({
     keystatic(),
     starlight({
       title: 'Supercomputing Center',
+      // The docs open in the portal's dark theme; the theme switch still works.
+      head: [{ tag: 'script', content: "try { localStorage.getItem('starlight-theme') || localStorage.setItem('starlight-theme', 'dark'); } catch {}" }],
       logo: { src: './src/assets/brand/logo.svg', replacesTitle: false },
       favicon: '/favicon.ico',
       customCss: ['./src/styles/starlight.css'],

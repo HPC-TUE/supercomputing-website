@@ -11,6 +11,12 @@
   --sl-color-accent: #c81919;
   --sl-color-accent-high: #ffb3b3;
 }
+:root[data-theme='dark'] {
+  --sl-color-black: #0b0d10;
+  --sl-color-gray-6: #12161c;
+  --sl-color-gray-5: #1a2029;
+  --sl-color-accent-high: #ff9d9d;
+}
 :root[data-theme='light'] {
   --sl-color-accent-low: #fde3e3;
   --sl-color-accent: #c81919;
@@ -25,3 +31,6 @@ h1, h2, h3, h4, .site-title { font-family: "Gilroy", var(--sl-font); letter-spac
 .sl-markdown-content img { border-radius: 0.6rem; }
 .sl-markdown-content details { border: 1px solid var(--sl-color-gray-5); border-radius: .6rem; padding: .6rem 1rem; }
 .sl-markdown-content summary { cursor: pointer; font-weight: 700; }
+
+/* The black umbrella illustration stays visible on the dark theme */
+:root[data-theme='dark'] .sl-markdown-content img[src*='umbrella' i] { filter: invert(1); }

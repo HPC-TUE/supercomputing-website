@@ -3,77 +3,83 @@ import Portal from '../layouts/Portal.astro';
 import Icon from '../components/Icon.astro';
 import NewsItem from '../components/NewsItem.astro';
 import MediaItem from '../components/MediaItem.astro';
-import { stats, help, tueCards, steps, sccTools, partners, media } from '../data/site';
+import { help, tueCards, steps, sccTools, partners, media } from '../data/site';
 import { allPosts } from '../lib/news';
+import GpuRack from '../components/GpuRack.astro';
+import Interconnect from '../components/Interconnect.astro';
 import staircase from '../data/staircase.html?raw';
 
 const news = (await allPosts((p) => p.data.type !== 'maintenance')).slice(0, 6);
 const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
-const swipe = 'swipe md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:[&>*]:w-auto md:[&>*]:max-w-none';
 ---
 <Portal title="Home">
   <link slot="head" rel="preload" as="image" href="/img/hero-desktop.webp" media="(min-width: 56rem)" fetchpriority="high" />
   <link slot="head" rel="preload" as="image" href="/img/hero-phone.webp" media="(max-width: 55.99rem)" fetchpriority="high" />
 
-  <section class="relative grid h-[44svh] max-h-[34rem] min-h-64 place-items-center overflow-hidden bg-ink md:h-[46vh]">
+  <section class="relative -mt-13 flex h-[78svh] min-h-[28rem] items-end overflow-hidden md:-mt-16 md:h-svh md:max-h-[58rem]">
     <picture>
-      <source media="(min-width: 56rem)" srcset="/img/hero-desktop.webp" width="2000" height="760" />
-      <img src="/img/hero-phone.webp" width="900" height="760" alt="" fetchpriority="high" class="absolute inset-0 size-full object-cover opacity-55" />
+      <source media="(min-width: 56rem)" srcset="/img/hero-desktop.webp" width="2000" height="1250" />
+      <img src="/img/hero-phone.webp" width="900" height="1150" alt="" fetchpriority="high" class="hero-img absolute inset-0 size-full object-cover object-top opacity-70" />
     </picture>
-    <h1 class="relative px-4 text-center font-display text-4xl text-white md:text-6xl">Compute to Compete</h1>
+    <div class="absolute inset-0 bg-[linear-gradient(to_top,var(--color-base)_2%,rgb(11_13_16/.35)_55%,rgb(11_13_16/.75)),radial-gradient(ellipse_70%_60%_at_10%_100%,rgb(200_25_25/.4),transparent_70%)]"></div>
+    <div class="grid-bg absolute inset-0 [mask-image:linear-gradient(to_top,#000,transparent_85%)]"></div>
+    <Interconnect />
+    <h1 class="container-x relative pb-10 text-[3.6rem] leading-[0.98] md:pb-20 md:text-[clamp(5rem,10vw,9.5rem)]">Compute to<br /><span class="hero-word">Compete</span></h1>
   </section>
 
-  <section class="container-x mt-8 md:mt-14">
-    <div class="md:grid md:grid-cols-2 md:gap-12">
-      <div>
-        <h2 class="text-2xl md:text-3xl">TU/e Supercomputing Center</h2>
-        <p class="mt-3 text-lg leading-relaxed">Computation has become an integral part of scientific research. Many computations can be performed on your laptop or workstation, but more and more, large-scale computational work requires professional methods, tools and equipment.</p>
-      </div>
-      <p class="mt-3 hidden text-mute md:mt-11 md:block">At the TU/e Supercomputing Center (SCC) we help you run large computations quickly and easily. We help you with consulting, hands-on support and dispatch to appropriate infrastructures. This may be advice on what infrastructure suits you best, hands-on help with optimizing your code, finding the right compute infrastructure for your workload, or even simply getting bureaucratic or financial hurdles out of the way.</p>
-      <details class="mt-2 md:hidden">
-        <summary class="cursor-pointer text-sm font-bold text-tue">Read more</summary>
+  <section class="container-x reveal mt-10 md:mt-20 md:grid md:grid-cols-[1fr_2fr] md:gap-12">
+    <h2 class="eyebrow leading-relaxed md:pt-2">TU/e Supercomputing Center</h2>
+    <div class="mt-3 md:mt-0">
+      <p class="font-display text-[1.45rem] leading-snug text-white md:text-[1.85rem] md:leading-[1.25]">Computation has become an integral part of scientific research. Many computations can be performed on your laptop or workstation, but more and more, large-scale computational work requires professional methods, tools and equipment.</p>
+      <p class="mt-5 hidden max-w-2xl text-mute md:block">At the TU/e Supercomputing Center (SCC) we help you run large computations quickly and easily. We help you with consulting, hands-on support and dispatch to appropriate infrastructures. This may be advice on what infrastructure suits you best, hands-on help with optimizing your code, finding the right compute infrastructure for your workload, or even simply getting bureaucratic or financial hurdles out of the way.</p>
+      <details class="mt-3 md:hidden">
+        <summary class="cursor-pointer text-sm font-bold text-hot">Read more</summary>
         <p class="mt-2 text-mute">At the TU/e Supercomputing Center (SCC) we help you run large computations quickly and easily. We help you with consulting, hands-on support and dispatch to appropriate infrastructures. This may be advice on what infrastructure suits you best, hands-on help with optimizing your code, finding the right compute infrastructure for your workload, or even simply getting bureaucratic or financial hurdles out of the way.</p>
       </details>
     </div>
   </section>
 
-  <section class="mt-8 bg-ink text-white md:mt-14">
-    <ul class="container-x grid grid-cols-2 gap-x-4 gap-y-5 py-7 md:grid-cols-4 md:py-10">
-      {stats.map(([n, t]) => <li class="border-l-2 border-tue pl-3"><strong class="block font-display text-3xl md:text-5xl">{n}</strong><span class="mt-1 block text-sm text-white/70">{t}</span></li>)}
-    </ul>
+  <section class="container-x section reveal grid grid-cols-2 gap-2.5 md:grid-cols-12 md:grid-rows-2 md:gap-4">
+    <a href="/spike-1/" class="card card-link col-span-2 flex flex-col justify-between gap-5 p-5 md:col-span-6 md:row-span-2 md:p-8">
+      <div><strong class="block font-display text-6xl text-white md:text-8xl">32</strong><span class="mt-1 block text-mute">NVIDIA B200 GPUs on Spike-1</span></div>
+      <GpuRack />
+    </a>
+    <a href="/documentation/" class="card card-link p-4 md:col-span-3 md:p-6"><strong class="block font-display text-4xl text-white md:text-5xl">9</strong><span class="mt-1 block text-sm text-mute">departments and groups with compute in Umbrella</span></a>
+    <a href="/hpc-school/" class="card card-link p-4 md:col-span-3 md:p-6"><strong class="block font-display text-4xl text-white md:text-5xl">15+</strong><span class="mt-1 block text-sm text-mute">trainings and workshops since 2023</span></a>
+    <a href="/hpc-school/" class="card card-link col-span-2 flex items-center gap-4 p-4 md:col-span-6 md:p-6"><strong class="font-display text-4xl text-white md:text-5xl">2</strong><span class="text-sm text-mute">HPC Schools every year</span></a>
   </section>
 
-  <section class="container-x section">
+  <section class="container-x section reveal">
     <h2 class="section-title">How we can help</h2>
-    <ul class="mt-5 grid gap-2 md:mt-7 md:grid-cols-2 md:gap-4">
+    <ul class="mt-5 divide-y divide-line border-y border-line md:mt-8">
       {help.map((c) => (
-        <li><a href={c.href} class="card card-link flex h-full items-center gap-3 p-3 md:flex-col md:items-start md:p-6">
-          <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-tue/10 text-tue"><Icon name={c.icon} class="size-5.5" /></span>
-          <span class="flex-1 font-display text-[1.05rem] md:flex-none md:text-xl">{c.title}</span>
+        <li><a href={c.href} class="group flex items-center gap-3 py-3.5 md:grid md:grid-cols-[3rem_1fr_1.6fr_2rem] md:gap-6 md:py-6">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-tue/15 text-hot"><Icon name={c.icon} class="size-5.5" /></span>
+          <span class="flex-1 font-display text-[1.05rem] text-white transition-colors group-hover:text-hot md:text-2xl">{c.title}</span>
           <span class="hidden text-mute md:block">{c.text}</span>
-          <span class="hidden text-sm font-bold text-tue md:mt-auto md:block">{c.cta} →</span>
-          <Icon name="arrow-right" class="size-5 text-mute md:hidden" />
+          <Icon name="arrow-right" class="size-5 text-mute transition-transform group-hover:translate-x-1 group-hover:text-hot" />
         </a></li>
       ))}
     </ul>
 
-    <h3 class="mt-9 text-lg md:text-xl">For TU/e researchers and students</h3>
-    <ul class="mt-3 grid gap-2 md:grid-cols-2 md:gap-4">
+    <h3 class="mt-10 text-lg md:mt-14 md:text-2xl">For TU/e researchers and students</h3>
+    <ul class="mt-3 grid gap-2.5 md:mt-5 md:grid-cols-2 md:gap-4">
       {tueCards.map((c) => (
-        <li><a href={c.href} class="card card-link flex h-full items-center gap-3 p-3 md:flex-col md:items-start md:p-6">
-          <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-ink text-white"><Icon name={c.icon} class="size-5.5" /></span>
-          <span class="flex-1 font-display text-[1.05rem] md:flex-none md:text-xl">{c.title}</span>
+        <li><a href={c.href} class="card card-link flex h-full items-center gap-3 p-3.5 md:flex-col md:items-start md:p-7">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-raised text-white"><Icon name={c.icon} class="size-5.5" /></span>
+          <span class="flex-1 font-display text-[1.05rem] text-white md:flex-none md:text-2xl">{c.title}</span>
           <span class="hidden text-mute md:block">{c.text}</span>
-          <span class="hidden text-sm font-bold text-tue md:mt-auto md:block">{c.cta} →</span>
+          <span class="hidden text-sm font-bold text-hot md:mt-auto md:block">{c.cta} →</span>
           <Icon name="arrow-right" class="size-5 text-mute md:hidden" />
         </a></li>
       ))}
     </ul>
-    <p class="mt-4 text-sm font-bold"><a class="text-tue" href="/platforms/">Compare all platforms →</a></p>
+    <p class="mt-5 text-sm font-bold"><a class="text-hot" href="/platforms/">Compare all platforms →</a></p>
   </section>
 
-  <section class="section bg-soft py-9 md:py-14">
-    <div class="container-x">
+  <section class="section relative border-y border-line bg-panel py-10 md:py-20">
+    <div class="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]"></div>
+    <div class="container-x reveal relative">
       <h2 class="section-title">Find the right platform</h2>
       <p class="mt-4 max-w-3xl text-mute">Research computing scales in steps. Start where your work fits today, and move up when you outgrow it. We help you choose the right step and get access, from your own workstation to European supercomputers.</p>
 
@@ -82,8 +88,8 @@ const swipe = 'swipe md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible
       <!-- Phone: the same staircase as a readable vertical list -->
       <ol class="mt-5 space-y-1.5 md:hidden">
         {steps.map((s, i) => (
-          <li class:list={['rounded-md px-3 py-2.5', s.home ? 'border border-tue bg-tue/10' : i > 2 ? 'bg-ink text-white' : 'bg-white']} style={`margin-left:${(4 - i) * 0.9}rem`}>
-            <span class:list={['block text-[0.68rem] font-bold uppercase tracking-widest', s.home ? 'text-tue' : i > 2 ? 'text-white/60' : 'text-mute']}>{s.level}</span>
+          <li class:list={['rounded-md px-3 py-2.5', s.home ? 'border border-tue bg-tue/10' : i > 2 ? 'bg-raised text-white' : 'border border-line bg-base/60']} style={`margin-left:${(4 - i) * 0.9}rem`}>
+            <span class:list={['block text-[0.68rem] font-bold uppercase tracking-widest', s.home ? 'text-hot' : i > 2 ? 'text-white/60' : 'text-mute']}>{s.level}</span>
             <span class="font-bold">{s.name}</span>{s.systems && <span class:list={['block text-sm', i > 2 ? 'text-white/70' : 'text-mute']}>{s.systems}</span>}
           </li>
         )).reverse()}
@@ -93,31 +99,33 @@ const swipe = 'swipe md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible
         <p class="text-sm text-white/85">With you at every step: {sccTools.join(', ').toLowerCase()}.</p>
       </div>
 
-      <p class="mt-5 text-mute">At TU/e, researchers can test and develop on <a class="text-tue underline" href="/documentation/">Umbrella</a> and <a class="text-tue underline" href="/spike-1/">Spike-1</a>, then scale up to <a class="text-tue underline" href="https://www.surf.nl/en/services/snellius-the-national-supercomputer" target="_blank" rel="noopener">Snellius</a> at SURF or to <a class="text-tue underline" href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noopener">EuroHPC</a> systems such as LUMI and Leonardo when your research needs it.</p>
+      <p class="mt-5 text-mute">At TU/e, researchers can test and develop on <a class="text-hot underline" href="/documentation/">Umbrella</a> and <a class="text-hot underline" href="/spike-1/">Spike-1</a>, then scale up to <a class="text-hot underline" href="https://www.surf.nl/en/services/snellius-the-national-supercomputer" target="_blank" rel="noopener">Snellius</a> at SURF or to <a class="text-hot underline" href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noopener">EuroHPC</a> systems such as LUMI and Leonardo when your research needs it.</p>
     </div>
   </section>
 
-  <section class="container-x section">
+  <section class="container-x section reveal">
     <div class="flex items-end justify-between gap-4">
       <h2 class="section-title">Latest News & Events</h2>
-      <a href="/blog/" class="text-sm font-bold text-tue">All news →</a>
+      <a href="/blog/" class="text-sm font-bold text-hot">All news →</a>
     </div>
-    <div class:list={['mt-5 md:mt-7', swipe]}>{news.map((p) => <NewsItem post={p} card />)}</div>
+    <div class="swipe mt-5 md:mx-0 md:mt-8 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:[&>*]:w-auto md:[&>*]:max-w-none md:[&>*:first-child]:col-span-2 md:[&>*:first-child]:row-span-2">
+      {news.map((p, i) => <NewsItem post={p} card lead={i === 0} />)}
+    </div>
   </section>
 
-  <section class="container-x section">
+  <section class="container-x section reveal">
     <div class="flex items-end justify-between gap-4">
       <h2 class="section-title">In the media</h2>
-      <a href="/media/" class="text-sm font-bold text-tue">All coverage →</a>
+      <a href="/media/" class="text-sm font-bold text-hot">All coverage →</a>
     </div>
     <div class="mt-5 grid gap-2 md:mt-7 md:grid-cols-3 md:gap-4">{featured.map((m) => <MediaItem item={m} />)}</div>
   </section>
 
-  <section class="container-x section">
+  <section class="container-x section reveal">
     <h2 class="section-title">Partners</h2>
-    <p class="mt-4 max-w-3xl text-mute">We work together with regional, national and European partners to give TU/e researchers access to the right compute, training and expertise. As a founding partner of <a class="text-tue underline" href="https://www.supercomputingbrabant.nl" target="_blank" rel="noopener">Supercomputing Brabant</a>, TU/e hosts and operates the dedicated NVIDIA Blackwell systems that give companies and organisations in the region access to AI computing power and expert support.</p>
+    <p class="mt-4 max-w-3xl text-mute">We work together with regional, national and European partners to give TU/e researchers access to the right compute, training and expertise. As a founding partner of <a class="text-hot underline" href="https://www.supercomputingbrabant.nl" target="_blank" rel="noopener">Supercomputing Brabant</a>, TU/e hosts and operates the dedicated NVIDIA Blackwell systems that give companies and organisations in the region access to AI computing power and expert support.</p>
     <ul class="mt-6 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
-      {partners.map((p) => <li><a href={p.url} target="_blank" rel="noopener" title={p.name} class="card card-link flex h-24 items-center justify-center p-2.5"><img src={p.logo} alt={p.name} loading="lazy" class="max-h-full max-w-full object-contain" /></a></li>)}
+      {partners.map((p) => <li><a href={p.url} target="_blank" rel="noopener" title={p.name} class="logo-tile flex h-20 items-center justify-center p-3 md:h-24"><img src={p.logo} alt={p.name} loading="lazy" class="max-h-full max-w-full object-contain" /></a></li>)}
     </ul>
   </section>
 </Portal>

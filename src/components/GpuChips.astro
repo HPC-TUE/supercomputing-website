@@ -1,0 +1,67 @@
+---
+/** Every GPU model on Umbrella, one per slide. The specs are ordinary text in a native scroller; the 3D chip is an enhancement above it. */
+import { gpuSpecs, umbrellaGpus } from '../data/umbrella-gpus';
+const onUmbrella = (name: string) => {
+  const groups = umbrellaGpus.filter((g) => g.models[name]);
+  return { count: groups.reduce((a, g) => a + g.models[name], 0), groups: groups.map((g) => g.group).join(', ') };
+};
+---
+<div data-chips>
+  <slot name="title" />
+  <div class="chips relative mt-4">
+    <canvas class="absolute inset-0 size-full" aria-hidden="true"></canvas>
+    <button type="button" class="btn-ghost stage-load" data-load-3d hidden>Load 3D view</button>
+    <ol class="chip-row" tabindex="0" aria-label="GPU models on Umbrella, oldest first. Use the arrow keys to move between them.">
+      {gpuSpecs.map((s, i) => {
+        const u = onUmbrella(s.name);
+        return (
+          <li class="chip-slide" aria-label={`${i + 1} of ${gpuSpecs.length}`}>
+            <h3 class="text-2xl md:text-4xl">{s.name}</h3>
+            <p class="mt-1 text-mute">{s.year} · {s.arch} · {s.memory}</p>
+            <p class="text-sm text-mute">{u.count} on Umbrella, in {u.groups}</p>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+  <p class="mt-3 flex items-center justify-center gap-3">
+    <button type="button" class="seg" data-chip-prev disabled>Previous</button>
+    <span class="min-w-14 text-center text-sm tabular-nums text-mute" data-chip-count>1 / {gpuSpecs.length}</span>
+    <button type="button" class="seg" data-chip-next>Next</button>
+  </p>
+</div>
+
+<script>
+  import { quality } from '../lib/quality';
+  const root = document.querySelector<HTMLElement>('[data-chips]')!;
+  const row = root.querySelector<HTMLElement>('.chip-row')!, canvas = root.querySelector('canvas')!;
+  const prev = root.querySelector<HTMLButtonElement>('[data-chip-prev]')!, next = root.querySelector<HTMLButtonElement>('[data-chip-next]')!, count = root.querySelector<HTMLElement>('[data-chip-count]')!;
+  const total = row.children.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const at = () => Math.round(row.scrollLeft / row.clientWidth);
+  const go = (d: number) => row.scrollTo({ left: (at() + d) * row.clientWidth, behavior: still ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  row.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  row.addEventListener('scroll', () => {
+    const i = at();
+    count.textContent = `${i + 1} / ${total}`;
+    prev.disabled = i === 0; next.disabled = i === total - 1;
+  }, { passive: true });
+  const load = root.querySelector<HTMLButtonElement>('[data-load-3d]')!;
+  const start = async () => {
+    try {
+      const { mountChips } = await import('../lib/gpu-chips');
+      load.remove();
+      mountChips(canvas, row, { still });
+    } catch { canvas.hidden = true; }
+  };
+  if (quality().auto) new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    start();
+  }, { rootMargin: '0px' }).observe(root);
+  else { load.hidden = false; load.onclick = start; }
+</script>

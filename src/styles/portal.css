@@ -34,7 +34,7 @@
 @layer base {
   /* The glass for floating controls: one definition, so the accessibility settings below change it everywhere. */
   :root { color-scheme: dark; --glass: rgb(11 13 16 / .8); --glass-thick: rgb(18 22 28 / .78); --glass-blur: blur(24px) saturate(180%); --glass-edge: inset 0 1px 0 rgb(255 255 255 / .12); }
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; background: var(--color-base); }
+  html { scrollbar-color: var(--color-raised) var(--color-base); caret-color: var(--color-hot); -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; background: var(--color-base); }
   body { @apply bg-base text-fg font-sans antialiased; font-size: 1.0625rem; line-height: 1.6; }
   /* Tracking and leading tighten as type grows. */
   h1, h2, h3, h4 { @apply font-display font-bold text-white; }
@@ -122,7 +122,7 @@
   /* Home hero */
   .hero-img { animation: drift 28s ease-in-out infinite alternate; will-change: transform; }
   @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.09) translateX(-1%); } }
-  .hero-word { background: linear-gradient(95deg, #c81919, #ff6b6b 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-word { color: var(--color-hot); }
 
   /* News video: the highlighted line is the vertical centre of the footage, so that centre stays at 38% of the band at any width. */
   .news-band { container-type: size; }
@@ -145,6 +145,28 @@
     background: var(--glass-thick); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
   .nav-item:nth-last-child(-n+2) .nav-drop { left: auto; right: 0; transform-origin: top right; }
   .nav-item:hover .nav-drop, .nav-item:focus-within .nav-drop { @apply visible scale-100 opacity-100; }
+
+  /* 3D stages. Both reserve their height, so nothing jumps when a model arrives. */
+  .dgx { height: clamp(26rem, 74svh, 46rem); }
+  .dgx canvas { opacity: 0; transition: opacity .45s var(--ease-out); }
+  .dgx.ready canvas { opacity: 1; }
+  .dgx-pair { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 56rem) { .dgx-pair { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
+  .wall { height: clamp(18rem, 42vw, 32rem); }
+  .wall-tip { position: absolute; top: .75rem; left: .75rem; pointer-events: none; white-space: nowrap; border-radius: .5rem; padding: .25rem .6rem; font-size: .8125rem; font-weight: 700; color: var(--color-fg); background: var(--glass-thick); }
+  .seg { @apply min-h-11 rounded-xl border border-line px-3 text-sm font-bold text-mute transition-[background-color,color,border-color,scale] active:scale-[.97] active:duration-100; }
+  .seg:hover { color: var(--color-fg); }
+  .seg[aria-pressed="true"] { background: var(--color-fg); border-color: var(--color-fg); color: var(--color-base); }
+  /* Native sideways scroller over the canvas: touch, trackpad and keys all work, and text stays text. */
+  .chips { height: clamp(27rem, 66svh, 38rem); }
+  .chip-row { position: absolute; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: .5rem; text-align: center; }
+
+  /* On slow connections and weak devices, 3D waits for this button; the text around it works without it. */
+  .stage-load { position: absolute; top: 38%; left: 50%; z-index: 2; translate: -50% -50%; background: var(--color-base); }
+
+  .gpu-datacenter { background: #e02323; } .gpu-workstation { background: #f2f4f6; } .gpu-consumer { background: #b9a76c; }
 
   /* Partner logos: a CSS-only loop of two identical sets, so it stays smooth while the page is busy. */
   .marquee { overflow: hidden; padding-block: .25rem; mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); }

@@ -1,0 +1,60 @@
+---
+/** Umbrella's GPUs in 3D, with the same numbers as text for keyboards, screen readers and browsers without WebGL. */
+import { umbrellaGpus, gpuClasses, classLabels } from '../data/umbrella-gpus';
+const sum = (m: Record<string, number>) => Object.values(m).reduce((a, b) => a + b, 0);
+const total = umbrellaGpus.reduce((a, g) => a + sum(g.models), 0);
+const models = new Set(umbrellaGpus.flatMap((g) => Object.keys(g.models))).size;
+const data = umbrellaGpus.map((g) => ({ group: g.group, count: sum(g.models), models: Object.entries(g.models) }));
+---
+<div data-gpus>
+  <slot name="title" />
+  <div class="wall relative mt-6 md:mt-8">
+    <canvas class="size-full" role="img" aria-label={`Wall of ${total} GPU cards grouped by department. The same counts are listed below.`}></canvas>
+    <p class="wall-tip" hidden></p>
+    <button type="button" class="btn-ghost stage-load" data-load-3d hidden>Load 3D view</button>
+  </div>
+  <ul class="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-mute">
+    {Object.entries(classLabels).map(([k, v]) => <li class="flex items-center gap-2"><span class:list={['size-2.5 rounded-sm', `gpu-${k}`]}></span>{v}</li>)}
+  </ul>
+  <div class="mt-5 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter GPUs by group">
+    <button type="button" class="seg" aria-pressed="true" data-group="-1">All</button>
+    {data.map((g, i) => <button type="button" class="seg" aria-pressed="false" data-group={i}>{g.group} <span class="tabular-nums">{g.count}</span></button>)}
+  </div>
+  <div class="mx-auto mt-5 max-w-3xl text-center" aria-live="polite">
+    <p class="text-mute" data-gpu-list data-all={`${total} GPUs in ${models} models.`}>{total} GPUs in {models} models.</p>
+  </div>
+</div>
+
+<script define:vars={{ data }} is:inline>window.__gpus = data;</script>
+<script>
+  import { quality } from '../lib/quality';
+  const root = document.querySelector<HTMLElement>('[data-gpus]')!;
+  const canvas = root.querySelector('canvas')!, tip = root.querySelector<HTMLElement>('.wall-tip')!, list = root.querySelector<HTMLElement>('[data-gpu-list]')!;
+  const load = root.querySelector<HTMLButtonElement>('[data-load-3d]')!;
+  const data = (window as any).__gpus as { group: string; count: number; models: [string, number][] }[];
+  let wall: { select(group: number): void } | undefined, selected = -1;
+  root.querySelectorAll<HTMLButtonElement>('[data-group]').forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll('[data-group]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    selected = Number(b.dataset.group);
+    wall?.select(selected);
+    list.textContent = selected < 0 ? list.dataset.all! : data[selected].models.map(([m, n]) => `${n} × ${m}`).join(' · ');
+  }));
+  const start = async () => {
+    try {
+      const { mountWall } = await import('../lib/gpu-wall');
+      load.remove();
+      wall = mountWall(canvas, {
+        still: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        onReady: () => {},
+        onHover: (text, x, y) => { tip.hidden = !text; if (text) { tip.textContent = text; tip.style.transform = `translate(${x}px, ${y}px)`; } },
+      });
+      if (selected >= 0) wall.select(selected);
+    } catch { canvas.parentElement!.hidden = true; }
+  };
+  if (quality().auto) new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    start();
+  }, { rootMargin: '0px' }).observe(root);
+  else { load.hidden = false; load.onclick = start; }
+</script>

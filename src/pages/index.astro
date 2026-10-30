@@ -5,7 +5,9 @@ import NewsItem from '../components/NewsItem.astro';
 import MediaItem from '../components/MediaItem.astro';
 import { help, tueCards, steps, sccTools, partners, media } from '../data/site';
 import { allPosts } from '../lib/news';
-import GpuRack from '../components/GpuRack.astro';
+import DgxShowcase from '../components/DgxShowcase.astro';
+import UmbrellaGpus from '../components/UmbrellaGpus.astro';
+import GpuChips from '../components/GpuChips.astro';
 import Interconnect from '../components/Interconnect.astro';
 import NewsBand from '../components/NewsBand.astro';
 
@@ -34,14 +36,38 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
     </div>
   </section>
 
-  <section class="container-x section reveal grid grid-cols-2 gap-2.5 md:grid-cols-12 md:grid-rows-2 md:gap-4">
-    <a href="/spike-1/" class="card card-link col-span-2 flex flex-col justify-between gap-5 p-5 md:col-span-6 md:row-span-2 md:p-8">
-      <div><strong class="block font-display text-6xl text-white md:text-8xl">32</strong><span class="mt-1 block text-mute">NVIDIA B200 GPUs on Spike-1</span></div>
-      <GpuRack />
-    </a>
-    <a href="/documentation/" class="card card-link p-4 md:col-span-3 md:p-6"><strong class="block font-display text-4xl text-white md:text-5xl">9</strong><span class="mt-1 block text-sm text-mute">departments and groups with compute in Umbrella</span></a>
-    <a href="/hpc-school/" class="card card-link p-4 md:col-span-3 md:p-6"><strong class="block font-display text-4xl text-white md:text-5xl">15+</strong><span class="mt-1 block text-sm text-mute">trainings and workshops since 2023</span></a>
-    <a href="/hpc-school/" class="card card-link col-span-2 flex items-center gap-4 p-4 md:col-span-6 md:p-6"><strong class="font-display text-4xl text-white md:text-5xl">2</strong><span class="text-sm text-mute">HPC Schools every year</span></a>
+  <div class="section container-x">
+  <div class="dgx-pair">
+    <DgxShowcase chip="b200" label="3D model of a rack holding the four NVIDIA DGX B200 nodes of Spike-1. Drag to rotate." note="NVIDIA B200: two dies working as one GPU, with 208 billion transistors and HBM3e memory. Each node holds 8, with 1,440 GB of GPU memory in total. Simplified drawing.">
+      <Fragment slot="title"><h2 class="section-title">Spike-1</h2><p class="mt-1 text-mute">32 NVIDIA B200 GPUs for TU/e research. 4 nodes, 8 GPUs each.</p></Fragment>
+    </DgxShowcase>
+    <DgxShowcase nodes={1} chip="b300" label="3D model of one NVIDIA DGX B300 node of Spike-A. Drag to rotate." note="NVIDIA B300, Blackwell Ultra: 288 GB of HBM3e per GPU. Each DGX B300 node holds 8, with 2.1 TB of GPU memory in total. Simplified drawing.">
+      <Fragment slot="title"><h2 class="section-title">Spike-A</h2><p class="mt-1 text-mute">NVIDIA B300 GPUs for companies. One node shown, 8 GPUs.</p></Fragment>
+    </DgxShowcase>
+  </div>
+  </div>
+
+  <section class="container-x section reveal">
+    <UmbrellaGpus>
+      <Fragment slot="title">
+        <h2 class="section-title text-center">Umbrella grows with every department</h2>
+        <p class="mt-2 text-center text-mute">Each group brings its own hardware. Choose one to see what it runs.</p>
+      </Fragment>
+    </UmbrellaGpus>
+  </section>
+
+  <section class="container-x section reveal">
+    <GpuChips>
+      <Fragment slot="title">
+        <h2 class="section-title text-center">Eleven years of GPUs, side by side</h2>
+        <p class="mt-2 text-center text-mute">Scroll sideways through every model on Umbrella, oldest first.</p>
+      </Fragment>
+    </GpuChips>
+  </section>
+
+  <section class="container-x section reveal grid gap-8 text-center md:grid-cols-2">
+    <a href="/documentation/" class="group"><strong class="block font-display text-5xl text-white transition-colors group-hover:text-hot md:text-6xl">9</strong><span class="mt-1 block text-mute">departments and groups with compute in Umbrella</span></a>
+    <a href="/hpc-school/" class="group"><strong class="block font-display text-5xl text-white transition-colors group-hover:text-hot md:text-6xl">15+</strong><span class="mt-1 block text-mute">trainings and workshops since 2023, with 2 HPC Schools every year</span></a>
   </section>
 
   <section class="container-x section reveal">

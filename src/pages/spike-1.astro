@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Portal from '../layouts/Portal.astro';
+import DgxShowcase from '../components/DgxShowcase.astro';
 import PageHead from '../components/PageHead.astro';
 import Toc from '../components/Toc.astro';
 const page = (await getEntry('pages', 'spike-1'))!;
@@ -8,6 +9,16 @@ const { Content, headings } = await render(page);
 ---
 <Portal title="Spike-1" description="Spike-1: TU/e's NVIDIA DGX B200 GPU platform.">
   <PageHead title="Spike-1 GPU Cluster" />
+  <div class="container-x mt-6 md:mt-10">
+  <div class="dgx-pair">
+    <DgxShowcase chip="b200" label="3D model of a rack holding the four NVIDIA DGX B200 nodes of Spike-1. Drag to rotate." note="NVIDIA B200: two dies working as one GPU, with 208 billion transistors and HBM3e memory. Each node holds 8, with 1,440 GB of GPU memory in total. Simplified drawing.">
+      <Fragment slot="title"><p class="font-display text-xl text-white">Spike-1</p></Fragment>
+    </DgxShowcase>
+    <DgxShowcase nodes={1} chip="b300" label="3D model of one NVIDIA DGX B300 node of Spike-A. Drag to rotate." note="NVIDIA B300, Blackwell Ultra: 288 GB of HBM3e per GPU. Each DGX B300 node holds 8, with 2.1 TB of GPU memory in total. Simplified drawing.">
+      <Fragment slot="title"><p class="font-display text-xl text-white">Spike-A</p></Fragment>
+    </DgxShowcase>
+  </div>
+  </div>
   <div class="container-x md:mt-10 md:grid md:grid-cols-[13rem_1fr] md:gap-12">
     <Toc items={headings.filter((h) => h.depth === 2)} />
     <article class="prose-scc mt-3 min-w-0 max-w-3xl md:mt-0"><Content /></article>

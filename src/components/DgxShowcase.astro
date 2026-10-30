@@ -1,0 +1,70 @@
+---
+/** A DGX system in 3D. The photograph is only for visitors without the 3D view: never a placeholder, so it cannot flash before the model. */
+interface Props { nodes?: number; chip: 'b200' | 'b300'; label: string; note: string }
+const { nodes = 4, chip, label, note } = Astro.props;
+---
+<section data-dgx data-nodes={nodes} data-chip={chip} data-note={note}>
+  <div class="px-4 text-center"><slot name="title" /></div>
+  <div class="dgx relative mt-2">
+    <img data-src="/img/blog/news/2025/spike1-open-for-research.webp" alt="NVIDIA DGX systems in a machine room" width="630" height="354" hidden class="dgx-poster mx-auto h-full w-auto max-w-full object-contain" />
+    <noscript><img src="/img/blog/news/2025/spike1-open-for-research.webp" alt="NVIDIA DGX systems in a machine room" width="630" height="354" loading="lazy" class="mx-auto h-full w-auto max-w-full object-contain" /></noscript>
+    <canvas class="absolute inset-0 size-full" role="img" aria-label={label}></canvas>
+  </div>
+  <p class="mt-3 flex justify-center gap-2">
+    <button type="button" class="btn-ghost" aria-pressed="false" data-dgx-open disabled>Open a node</button>
+    <button type="button" class="btn-primary" aria-pressed="false" data-dgx-chip hidden>View the chip</button>
+  </p>
+  <p class="mx-auto mt-3 max-w-xl px-4 text-center text-mute" aria-live="polite" data-dgx-note></p>
+</section>
+
+<script>
+  import { quality } from '../lib/quality';
+  document.querySelectorAll<HTMLElement>('[data-dgx]').forEach((root) => {
+    const canvas = root.querySelector('canvas')!, btn = root.querySelector<HTMLButtonElement>('[data-dgx-open]')!;
+    const chipBtn = root.querySelector<HTMLButtonElement>('[data-dgx-chip]')!, noteEl = root.querySelector<HTMLElement>('[data-dgx-note]')!;
+    const q = quality(), stage = root.querySelector<HTMLElement>('.dgx')!, poster = root.querySelector<HTMLImageElement>('.dgx-poster')!;
+    const showPoster = () => { poster.src = poster.dataset.src!; poster.hidden = false; };
+
+    // The 3D library is only fetched when a model is about to be seen, or asked for.
+    const start = async () => {
+      try {
+        const [{ mountRack }, { b200, b300 }] = await Promise.all([import('../lib/dgx-rack'), import('../data/umbrella-gpus')]);
+        const rack = mountRack(canvas, {
+          still: matchMedia('(prefers-reduced-motion: reduce)').matches,
+          count: Number(root.dataset.nodes),
+          chip: root.dataset.chip === 'b300' ? b300 : b200,
+          onReady: () => { poster.remove(); stage.classList.add('ready'); },
+        });
+        btn.textContent = 'Open a node';
+        btn.disabled = false;
+        const setChip = (show: boolean) => {
+          chipBtn.setAttribute('aria-pressed', String(show));
+          chipBtn.textContent = show ? 'Back to the node' : 'View the chip';
+          noteEl.textContent = show ? root.dataset.note! : '';
+          rack.setChip(show);
+        };
+        btn.onclick = () => {
+          const open = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(open));
+          btn.textContent = open ? 'Close the node' : 'Open a node';
+          if (!open) setChip(false);
+          chipBtn.hidden = !open;
+          rack.setOpen(open);
+        };
+        chipBtn.onclick = () => setChip(chipBtn.getAttribute('aria-pressed') !== 'true');
+      } catch { btn.hidden = true; canvas.hidden = true; showPoster(); }
+    };
+
+    if (q.auto) new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      start();
+    }, { rootMargin: q.tier === 'high' ? '0px 0px 300px 0px' : '0px' }).observe(root);
+    else {
+      showPoster();
+      btn.textContent = 'Load 3D view';
+      btn.disabled = false;
+      btn.onclick = () => { btn.disabled = true; btn.textContent = 'Loading…'; start(); };
+    }
+  });
+</script>

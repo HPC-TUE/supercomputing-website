@@ -4,12 +4,12 @@ title: Spike-1 GPU Cluster
 
 Spike-1 is a high-performance GPU computing platform at TU/e, built on NVIDIA DGX infrastructure. It is designed for AI/ML workloads, large-scale deep learning, and GPU-accelerated research across multiple departments.
 
-## Spike 1 and Spike A
+## Spike-1 and Spike-A
 
 Spike is TU/e's shared environment for research that needs serious GPU computing. It comes in two tracks, both hosted
 and operated at TU/e:
 
--   __Spike 1: for TU/e research__
+-   __Spike-1: for TU/e research__
 
     ---
 
@@ -18,22 +18,22 @@ and operated at TU/e:
 
     [How to apply](#how-to-apply)
 
--   __Spike A: for companies__
+-   __Spike-A: for companies__
 
     ---
 
     A dedicated NVIDIA DGX B300 pool provided by [Supercomputing Brabant](https://www.supercomputingbrabant.nl),
     for custom AI training and inference under an enterprise SLA, with support from Supercomputing Brabant engineers.
 
-    [Spike A intake](https://docs.spike.tue.nl)
+    [Spike-A intake](https://docs.spike.tue.nl)
 
 [Supercomputing Brabant](https://www.supercomputingbrabant.nl) is a regional initiative that helps
 companies and organisations in Brabant access AI computing power, expert support and an innovation ecosystem. TU/e is a
-founding partner and hosts and operates its Blackwell systems alongside Spike 1.
+founding partner and hosts and operates its Blackwell systems alongside Spike-1.
 
 ## Hosted Large Language Models
 
-TU/e researchers with Spike 1 access can use state-of-the-art, sovereign LLMs hosted on Spike-1 through an internal,
+TU/e researchers with Spike-1 access can use state-of-the-art, sovereign LLMs hosted on Spike-1 through an internal,
 OpenAI-compatible API, with no external vendor in between. The gateway is reachable from the TU/e network or over VPN.
 See the [announcement](/blog/2026/spike-1-provides-sota-sovereign-llms-access-to-all-tue-researchers/) for how to request access, and
 [LLM hosting on docs.spike.tue.nl](https://docs.spike.tue.nl/llm-hosting/) for current details.

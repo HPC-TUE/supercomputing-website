@@ -2,6 +2,8 @@
 import Portal from '../../layouts/Portal.astro';
 import PageHead from '../../components/PageHead.astro';
 import Icon from '../../components/Icon.astro';
+import UmbrellaGpus from '../../components/UmbrellaGpus.astro';
+import GpuChips from '../../components/GpuChips.astro';
 import Status from '../../components/Status.astro';
 import { platforms, quickAccess } from '../../data/site';
 const ext = (h: string) => h.startsWith('http');
@@ -11,6 +13,18 @@ const ext = (h: string) => h.startsWith('http');
   <section class="container-x mt-5 md:mt-10">
     <Status />
     <p class="mt-5 max-w-3xl text-mute">Which platform fits depends on your workload, your data and who you are. Not sure where your work fits? <a class="text-hot underline" href="/contact/">Get in touch</a>: we advise on the best platform, help with access and paperwork, and help you move up when your research grows.</p>
+  </section>
+
+  <section class="container-x section">
+    <UmbrellaGpus>
+      <h2 slot="title" class="section-title text-center">GPUs on Umbrella</h2>
+    </UmbrellaGpus>
+  </section>
+
+  <section class="container-x section">
+    <GpuChips>
+      <h2 slot="title" class="section-title text-center">Every GPU model on Umbrella</h2>
+    </GpuChips>
   </section>
 
   <!-- Desktop: side-by-side comparison -->

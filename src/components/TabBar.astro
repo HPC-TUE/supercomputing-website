@@ -11,20 +11,20 @@ const tabs = [
 ];
 const on = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
 ---
-<nav class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-base/90 backdrop-blur-lg pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Main">
+<nav class="chrome edge-above fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Main">
   {tabs.map((t) => (
     <a href={t.href} aria-current={on(t.href) ? 'page' : undefined}
-      class:list={['flex h-14 flex-col items-center justify-center gap-0.5 text-[0.68rem] font-bold', on(t.href) ? 'text-hot' : 'text-mute']}>
+      class:list={['press flex h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-bold', on(t.href) ? 'text-white [&>svg]:text-hot' : 'text-white/80']}>
       <Icon name={t.icon} class="size-5.5" />{t.label}
     </a>
   ))}
-  <button popovertarget="menu" class="flex h-14 flex-col items-center justify-center gap-0.5 text-[0.68rem] font-bold text-mute">
+  <button popovertarget="menu" class="press flex h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-bold text-white/80">
     <Icon name="menu" class="size-5.5" />Menu
   </button>
 </nav>
 
 <div id="menu" popover class="sheet md:hidden">
-  <div class="mx-auto mt-2.5 h-1 w-9 rounded-full bg-line"></div>
+  <div class="sheet-grip" aria-hidden="true"><div class="h-1 w-9 rounded-full bg-white/30"></div></div>
   <nav class="grid px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-2" aria-label="All pages">
     <a href="/" class="rounded-md px-3 py-3 font-bold">Home</a>
     {nav.map((i) => i.children
@@ -32,3 +32,39 @@ const on = (h: string) => (h === '/' ? path === '/' : path.startsWith(h));
       : <a href={i.href} class="rounded-md px-3 py-3 font-bold">{i.label}</a>)}
   </nav>
 </div>
+<script is:inline>
+  // Drag the sheet by its grabber: it follows the finger 1:1, and a flick closes it by where the motion is heading, not where it let go.
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sheet = document.getElementById('menu'), grip = sheet.querySelector('.sheet-grip');
+    const project = (v, d = 0.998) => (v / 1000) * d / (1 - d); // Apple's momentum projection, v in px/s
+    const rubberband = (over, dim, k = 0.55) => (over * dim * k) / (dim + k * Math.abs(over));
+    let start, base, y, history;
+    grip.addEventListener('pointerdown', (e) => {
+      grip.setPointerCapture(e.pointerId);
+      base = new DOMMatrix(getComputedStyle(sheet).transform).m42; // grab it where it is, even mid-animation
+      start = e.clientY; y = base; history = [{ y: e.clientY, t: e.timeStamp }];
+      sheet.classList.add('dragging');
+      sheet.style.transform = `translateY(${y}px)`;
+    });
+    grip.addEventListener('pointermove', (e) => {
+      if (start === undefined) return;
+      const next = base + e.clientY - start;
+      y = next < 0 ? rubberband(next, sheet.offsetHeight) : next;
+      sheet.style.transform = `translateY(${y}px)`;
+      history = [...history.slice(-4), { y: e.clientY, t: e.timeStamp }];
+    });
+    const release = () => {
+      if (start === undefined) return;
+      const first = history[0], last = history[history.length - 1], dt = last.t - first.t;
+      const velocity = dt > 0 ? ((last.y - first.y) / dt) * 1000 : 0;
+      const close = y + project(velocity) > sheet.offsetHeight / 2;
+      start = undefined;
+      sheet.classList.remove('dragging');
+      sheet.style.transform = '';
+      if (close) sheet.hidePopover();
+    };
+    grip.addEventListener('pointerup', release);
+    grip.addEventListener('pointercancel', release);
+  })();
+</script>

@@ -8,7 +8,6 @@ import { allPosts } from '../lib/news';
 import GpuRack from '../components/GpuRack.astro';
 import Interconnect from '../components/Interconnect.astro';
 import NewsBand from '../components/NewsBand.astro';
-import staircase from '../data/staircase.html?raw';
 
 const news = (await allPosts((p) => p.data.type !== 'maintenance')).slice(0, 6);
 const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
@@ -28,9 +27,8 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
     <h1 class="container-x relative pb-10 text-[3.6rem] leading-[0.98] md:pb-20 md:text-[clamp(5rem,10vw,9.5rem)]">Compute to<br /><span class="hero-word">Compete</span></h1>
   </section>
 
-  <section class="container-x reveal mt-10 md:mt-20 md:grid md:grid-cols-[1fr_2fr] md:gap-12">
-    <h2 class="eyebrow leading-relaxed md:pt-2">TU/e Supercomputing Center</h2>
-    <div class="mt-3 md:mt-0">
+  <section class="container-x reveal mt-10 md:mt-20">
+    <div class="max-w-4xl">
       <p class="font-display text-[1.45rem] leading-snug text-white md:text-[1.85rem] md:leading-[1.25]">Computation has become an integral part of scientific research. Many computations can be performed on your laptop or workstation, but more and more, large-scale computational work requires professional methods, tools and equipment.</p>
       <p class="mt-5 hidden max-w-2xl text-mute md:block">At the TU/e Supercomputing Center (SCC) we help you run large computations quickly and easily. We help you with consulting, hands-on support and dispatch to appropriate infrastructures. This may be advice on what infrastructure suits you best, hands-on help with optimizing your code, finding the right compute infrastructure for your workload, or even simply getting bureaucratic or financial hurdles out of the way.</p>
       <details class="mt-3 md:hidden">
@@ -78,30 +76,24 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
     <p class="mt-5 text-sm font-bold"><a class="text-hot" href="/platforms/">Compare all platforms →</a></p>
   </section>
 
-  <section class="section relative border-y border-line bg-panel py-10 md:py-20">
-    <div class="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,#000,transparent_75%)]"></div>
-    <div class="container-x reveal relative">
-      <h2 class="section-title">Find the right platform</h2>
-      <p class="mt-4 max-w-3xl text-mute">Research computing scales in steps. Start where your work fits today, and move up when you outgrow it. We help you choose the right step and get access, from your own workstation to European supercomputers.</p>
+  <section class="container-x section reveal">
+    <h2 id="find-the-right-platform" class="section-title">Find the right platform</h2>
+    <p class="mt-4 max-w-3xl text-mute">Research computing scales in steps. Start where your work fits today, and move up when you outgrow it. We help you choose the right step and get access, from your own workstation to European supercomputers.</p>
 
-      <div class="mt-6 hidden md:block" set:html={staircase.replace('role="img"', 'role="group"').replaceAll('xlink:href="documentation/"', 'href="/documentation/"').replaceAll('xlink:href="spike-1/"', 'href="/spike-1/"')} />
+    <ol class="mt-6 flex flex-col-reverse gap-2 md:mt-10 md:grid md:grid-cols-5 md:gap-3">
+      {steps.map((s, i) => (
+        <li class="md:mt-[calc(var(--rise)*2.5rem)]" style={`--rise:${4 - i}`}>
+          <div class:list={['flex h-full flex-col rounded-2xl border p-4 md:min-h-40 md:p-5', s.home ? 'border-tue bg-tue/15' : 'border-line bg-panel']}>
+            <span class:list={['text-sm', s.home ? 'text-hot' : 'text-mute']}>{s.level}</span>
+            <span class="mt-1 font-display text-[1.05rem] leading-snug text-white md:text-xl">{s.name}</span>
+            {s.systems && <span class="mt-1 text-sm text-mute">{s.systems}</span>}
+          </div>
+        </li>
+      ))}
+    </ol>
 
-      <!-- Phone: the same staircase as a readable vertical list -->
-      <ol class="mt-5 space-y-1.5 md:hidden">
-        {steps.map((s, i) => (
-          <li class:list={['rounded-md px-3 py-2.5', s.home ? 'border border-tue bg-tue/10' : i > 2 ? 'bg-raised text-white' : 'border border-line bg-base/60']} style={`margin-left:${(4 - i) * 0.9}rem`}>
-            <span class:list={['block text-[0.68rem] font-bold uppercase tracking-widest', s.home ? 'text-hot' : i > 2 ? 'text-white/60' : 'text-mute']}>{s.level}</span>
-            <span class="font-bold">{s.name}</span>{s.systems && <span class:list={['block text-sm', i > 2 ? 'text-white/70' : 'text-mute']}>{s.systems}</span>}
-          </li>
-        )).reverse()}
-      </ol>
-      <div class="mt-3 rounded-md bg-tue p-3 text-white md:hidden">
-        <p class="font-display">TU/e Supercomputing Center</p>
-        <p class="text-sm text-white">With you at every step: {sccTools.join(', ').toLowerCase()}.</p>
-      </div>
-
-      <p class="mt-5 text-mute">At TU/e, researchers can test and develop on <a class="text-hot underline" href="/documentation/">Umbrella</a> and <a class="text-hot underline" href="/spike-1/">Spike-1</a>, then scale up to <a class="text-hot underline" href="https://www.surf.nl/en/services/snellius-the-national-supercomputer" target="_blank" rel="noopener">Snellius</a> at SURF or to <a class="text-hot underline" href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noopener">EuroHPC</a> systems such as LUMI and Leonardo when your research needs it.</p>
-    </div>
+    <p class="mt-6 max-w-3xl text-mute md:mt-8">At TU/e, researchers can test and develop on <a class="text-hot underline" href="/documentation/">Umbrella</a> and <a class="text-hot underline" href="/spike-1/">Spike-1</a>, then scale up to <a class="text-hot underline" href="https://www.surf.nl/en/services/snellius-the-national-supercomputer" target="_blank" rel="noopener">Snellius</a> at SURF or to <a class="text-hot underline" href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noopener">EuroHPC</a> systems such as LUMI and Leonardo when your research needs it.</p>
+    <p class="mt-3 max-w-3xl text-mute"><strong class="text-white">With you at every step:</strong> {sccTools.join(', ').toLowerCase()}.</p>
   </section>
 
   <div class="section">
@@ -124,8 +116,25 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
   <section class="container-x section reveal">
     <h2 class="section-title">Partners</h2>
     <p class="mt-4 max-w-3xl text-mute">We work together with regional, national and European partners to give TU/e researchers access to the right compute, training and expertise. As a founding partner of <a class="text-hot underline" href="https://www.supercomputingbrabant.nl" target="_blank" rel="noopener">Supercomputing Brabant</a>, TU/e hosts and operates the dedicated NVIDIA Blackwell systems that give companies and organisations in the region access to AI computing power and expert support.</p>
-    <ul class="mt-6 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
-      {partners.map((p) => <li><a href={p.url} target="_blank" rel="noopener" title={p.name} class="logo-tile flex h-20 items-center justify-center p-3 md:h-24"><img src={p.logo} alt={p.name} loading="lazy" class="max-h-full max-w-full object-contain" /></a></li>)}
-    </ul>
+    <div class="marquee mt-6 md:mt-8" id="partner-logos">
+      <div class="marquee-track">
+        {[false, true].map((copy) => (
+          <ul class="marquee-set" aria-hidden={copy ? 'true' : undefined}>
+            {partners.map((p) => <li><a href={p.url} target="_blank" rel="noopener" tabindex={copy ? -1 : undefined} title={p.name} class="logo-tile flex h-20 w-44 items-center justify-center p-4 md:h-24 md:w-52"><img src={p.logo} alt={copy ? '' : p.name} decoding="async" class="size-full object-contain" /></a></li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
+    <p class="mt-1 text-right"><button type="button" class="marquee-toggle press min-h-11 px-2 text-xs font-bold text-mute hover:text-white" aria-pressed="false" data-marquee-toggle>Pause</button></p>
+    <script is:inline>
+      (() => {
+        const box = document.getElementById('partner-logos'), btn = document.querySelector('[data-marquee-toggle]');
+        btn.addEventListener('click', () => {
+          const paused = box.classList.toggle('paused');
+          btn.setAttribute('aria-pressed', paused);
+          btn.textContent = paused ? 'Play' : 'Pause';
+        });
+      })();
+    </script>
   </section>
 </Portal>

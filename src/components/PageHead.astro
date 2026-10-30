@@ -1,10 +1,9 @@
 ---
-interface Props { title: string; eyebrow?: string; lede?: string }
-const { title, eyebrow, lede } = Astro.props;
+interface Props { title: string; lede?: string }
+const { title, lede } = Astro.props;
 ---
 <section class="page-head">
   <div class="container-x py-7 md:py-14">
-    {eyebrow && <p class="eyebrow mb-1.5">{eyebrow}</p>}
     <h1 class="text-3xl md:text-5xl">{title}</h1>
     {lede && <p class="lede mt-3 max-w-3xl">{lede}</p>}
     <slot />

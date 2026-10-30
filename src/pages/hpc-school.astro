@@ -14,7 +14,7 @@ const upcoming = events.filter((p) => p.data.end && p.data.end >= now);
 const past = events.filter((p) => !(p.data.end && p.data.end >= now));
 ---
 <Portal title="HPC School" description="Join the TU/e HPC School for hands-on training in high-performance computing.">
-  <PageHead eyebrow="Training" title="HPC School" lede={schoolStatus} />
+  <PageHead title="HPC School" lede={schoolStatus} />
   <div class="container-x mt-6 md:mt-10">
     {upcoming.length > 0 && <div class="mb-8 grid gap-3 md:grid-cols-3 md:gap-4">{upcoming.map((p) => <NewsItem post={p} />)}</div>}
     <article class="prose-scc max-w-3xl"><Content /></article>

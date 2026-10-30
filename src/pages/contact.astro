@@ -14,20 +14,17 @@ const groups = [...new Set((team as any[]).map((m) => m.group))];
     <div class="grid grid-cols-3 gap-2 md:gap-4">
       <div class="card relative flex h-20 flex-col items-center justify-center gap-1 md:h-full md:items-start md:justify-start md:gap-0 md:p-6">
         <span class="flex size-6 items-center justify-center text-hot md:size-10 md:rounded-lg md:bg-tue/15"><Icon name="email-outline" class="size-5.5" /></span>
-        <p class="eyebrow mt-3 hidden md:block">Email</p>
-        <a href={`mailto:${contact.email}`} class="text-sm font-bold after:absolute after:inset-0 md:mt-1 md:text-lg md:text-white"><span class="md:hidden">Email</span><span class="hidden md:inline">{contact.email}</span></a>
+        <a href={`mailto:${contact.email}`} class="text-sm font-bold after:absolute after:inset-0 md:mt-3 md:text-lg md:text-white"><span class="md:hidden">Email</span><span class="hidden md:inline">{contact.email}</span></a>
         <button type="button" data-copy={contact.email} class="chip relative z-10 mt-2 hidden md:inline-flex">Copy</button>
       </div>
       <div class="card relative flex h-20 flex-col items-center justify-center gap-1 md:h-full md:items-start md:justify-start md:gap-0 md:p-6">
         <span class="flex size-6 items-center justify-center text-hot md:size-10 md:rounded-lg md:bg-tue/15"><Icon name="phone-outline" class="size-5.5" /></span>
-        <p class="eyebrow mt-3 hidden md:block">Phone</p>
-        <a href={`tel:${contact.tel}`} class="text-sm font-bold after:absolute after:inset-0 md:mt-1 md:text-lg md:text-white"><span class="md:hidden">Call</span><span class="hidden md:inline">{contact.phone}</span></a>
+        <a href={`tel:${contact.tel}`} class="text-sm font-bold after:absolute after:inset-0 md:mt-3 md:text-lg md:text-white"><span class="md:hidden">Call</span><span class="hidden md:inline">{contact.phone}</span></a>
         <p class="mt-2 hidden text-sm text-mute md:block">{contact.hours}</p>
       </div>
       <div class="card relative flex h-20 flex-col items-center justify-center gap-1 md:h-full md:items-start md:justify-start md:gap-0 md:p-6">
         <span class="flex size-6 items-center justify-center text-hot md:size-10 md:rounded-lg md:bg-tue/15"><Icon name="map-marker-outline" class="size-5.5" /></span>
-        <p class="eyebrow mt-3 hidden md:block">Visit</p>
-        <a href={contact.maps} target="_blank" rel="noopener" class="text-sm font-bold after:absolute after:inset-0 md:mt-1 md:text-lg md:text-white"><span class="md:hidden">Directions</span><span class="hidden md:inline">{contact.address[1]}</span></a>
+        <a href={contact.maps} target="_blank" rel="noopener" class="text-sm font-bold after:absolute after:inset-0 md:mt-3 md:text-lg md:text-white"><span class="md:hidden">Directions</span><span class="hidden md:inline">{contact.address[1]}</span></a>
         <p class="mt-2 hidden text-sm text-mute md:block">{contact.address.filter((_, i) => i !== 1).join(', ')}</p>
       </div>
     </div>

@@ -43,7 +43,7 @@ export const tueCards = [
 
 export const steps = [
   { level: 'Personal', name: 'Laptop / Workstation', systems: '' },
-  { level: 'Departmental', name: 'Departmental Clusters', systems: 'Specials / Silos' },
+  { level: 'Departmental', name: 'Clusters', systems: 'Specials / Silos' },
   { level: 'Institutional', name: 'TU/e', systems: 'Umbrella · Spike-1', home: true },
   { level: 'National', name: 'SURF', systems: 'Snellius' },
   { level: 'International', name: 'EuroHPC', systems: 'LUMI · Leonardo · …' },
@@ -90,7 +90,9 @@ export const partners = [
   { name: 'Supercomputing Brabant', url: 'https://www.supercomputingbrabant.nl', logo: '/assets/images/logo/sc-brabant-wall.png' },
   { name: 'SURF', url: 'https://www.surf.nl', logo: '/assets/images/sponsor/surf.nl.svg' },
   { name: 'EuroCC Netherlands', url: 'https://eurocc-netherlands.nl', logo: '/assets/images/sponsor/eurocc-netherlands.nl.svg' },
-  { name: 'EuroHPC Joint Undertaking', url: 'https://eurohpc-ju.europa.eu', logo: '/assets/images/sponsor/eurohpc-ju.png' },
+  { name: 'EuroHPC Joint Undertaking', url: 'https://eurohpc-ju.europa.eu', logo: '/assets/images/sponsor/eurohpc-ju-trimmed.png' },
+  { name: 'NVIDIA', url: 'https://www.nvidia.com', logo: '/assets/images/logo/nvidia-wordmark.webp' },
+  { name: 'MDCS.ai', url: 'https://mdcs.ai', logo: '/assets/images/logo/mdcs.webp' },
 ];
 
 export const contact = {

@@ -6,7 +6,7 @@ import { media } from '../data/site';
 const groups = [['radio', 'Radio & podcasts'], ['newspaper', 'Newspapers'], ['press', 'Tech & trade press'], ['international', 'International'], ['university', 'University press']];
 ---
 <Portal title="In the media" description="Press coverage of the TU/e Supercomputing Center.">
-  <PageHead eyebrow="News" title="In the media" lede="The TU/e Supercomputing Center and its work have been covered on radio, in newspapers and in the national and international tech press." />
+  <PageHead title="In the media" lede="The TU/e Supercomputing Center and its work have been covered on radio, in newspapers and in the national and international tech press." />
   <div class="container-x">
     {groups.map(([key, label]) => {
       const items = (media as any[]).filter((m) => m.type === key);

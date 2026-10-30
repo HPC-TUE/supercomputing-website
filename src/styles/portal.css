@@ -21,6 +21,10 @@
   --color-hot: #ff6b6b;
   --color-ok: #3ddc97;
   --color-warn: #f5b041;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --default-transition-timing-function: var(--ease-out);
 }
 
 /* Smooth page changes with no JavaScript */
@@ -28,10 +32,15 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
 
 @layer base {
-  :root { color-scheme: dark; }
+  /* The glass for floating controls: one definition, so the accessibility settings below change it everywhere. */
+  :root { color-scheme: dark; --glass: rgb(11 13 16 / .8); --glass-thick: rgb(18 22 28 / .78); --glass-blur: blur(24px) saturate(180%); --glass-edge: inset 0 1px 0 rgb(255 255 255 / .12); }
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; background: var(--color-base); }
   body { @apply bg-base text-fg font-sans antialiased; font-size: 1.0625rem; line-height: 1.6; }
-  h1, h2, h3, h4 { @apply font-display font-bold text-white; line-height: 1.12; letter-spacing: -0.015em; }
+  /* Tracking and leading tighten as type grows. */
+  h1, h2, h3, h4 { @apply font-display font-bold text-white; }
+  h1 { line-height: 1.04; letter-spacing: -0.025em; }
+  h2 { line-height: 1.1; letter-spacing: -0.02em; }
+  h3, h4 { line-height: 1.2; letter-spacing: -0.01em; }
   ::selection { background: var(--color-tue); color: #fff; }
   a { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid var(--color-hot); outline-offset: 2px; border-radius: .25rem; }
@@ -39,23 +48,36 @@
 }
 
 @utility container-x { @apply mx-auto w-full max-w-6xl px-4 md:px-8; }
-@utility section { @apply mt-14 md:mt-28; }
+@utility section { @apply mt-16 md:mt-36; }
 @utility section-title { @apply text-[1.7rem] md:text-[2.5rem]; }
 @utility eyebrow { @apply font-mono text-[0.72rem] uppercase tracking-[0.18em] text-hot; }
 @utility lede { @apply text-lg text-mute; }
-@utility card { @apply rounded-xl border border-line bg-panel transition-[border-color,transform,box-shadow] duration-200; box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); }
-@utility card-link { @apply hover:-translate-y-0.5 hover:border-hot/45 hover:shadow-[0_18px_50px_-24px_rgb(200_25_25/.65)]; }
+@utility card { @apply rounded-2xl border border-line bg-panel transition-[border-color,translate,scale,box-shadow] duration-200; box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); }
+@utility card-link { @apply hover:-translate-y-0.5 hover:border-white/25 hover:shadow-[0_18px_50px_-24px_rgb(0_0_0/.8)] active:scale-[.985] active:duration-100; }
 @utility glass { @apply card; }
-@utility logo-tile { @apply rounded-xl bg-white transition-transform duration-200 hover:-translate-y-0.5; }
+@utility logo-tile { @apply rounded-2xl bg-white transition-[translate,scale] duration-200 hover:-translate-y-0.5 active:scale-[.985] active:duration-100; }
+/* Instant feedback on the press itself, not on release. */
+@utility press { @apply transition-[scale] duration-150 active:scale-95 active:duration-100; }
+/* Floating layer only: content scrolls beneath it. The glass sits on a pseudo-element so dropdowns inside the bar can blur the page too. */
+@utility chrome {
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge); }
+}
+/* Scroll edge: content fades where it meets a bar, in place of a hard divider. */
+@utility edge-below {
+  &::after { content: ""; position: absolute; inset: 100% 0 auto; height: 1.5rem; pointer-events: none; background: linear-gradient(to bottom, rgb(11 13 16 / .45), transparent); }
+}
+@utility edge-above {
+  &::after { content: ""; position: absolute; inset: auto 0 100%; height: 1.5rem; pointer-events: none; background: linear-gradient(to top, rgb(11 13 16 / .45), transparent); }
+}
 @utility grid-bg {
   background-image: linear-gradient(to right, rgb(255 255 255 / .05) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / .05) 1px, transparent 1px);
   background-size: 56px 56px;
 }
-@utility btn { @apply inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-bold transition-colors; }
+@utility btn { @apply inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-bold transition-[background-color,border-color,scale] active:scale-[.97] active:duration-100; }
 @utility btn-primary { @apply btn bg-tue text-white hover:bg-[#e02323]; }
 @utility btn-ghost { @apply btn border border-white/20 text-white hover:border-white/50; }
 @utility chip { @apply inline-flex items-center gap-1.5 rounded border border-line bg-raised px-2 py-0.5 text-xs font-bold text-mute; }
-@utility tag { @apply rounded border border-white/15 px-1.5 py-0.5 font-mono text-[0.64rem] uppercase tracking-wider text-white/80; }
+@utility tag { @apply rounded border border-white/15 px-1.5 py-0.5 font-mono text-[0.6875rem] uppercase tracking-wider text-white/80; }
 /* Horizontal swipe row (phones): cards snap into place, the next one peeks in. */
 @utility swipe {
   @apply -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1;
@@ -115,49 +137,55 @@
     @keyframes reveal { from { opacity: 0; transform: translateY(1.5rem); } }
   }
 
-  /* Desktop dropdowns: pure CSS, open on hover and keyboard focus. */
-  .nav-drop { @apply invisible absolute left-0 top-full min-w-52 translate-y-1 rounded-lg border border-line bg-panel p-1.5 text-fg opacity-0 shadow-2xl transition duration-150; }
-  .nav-item:nth-last-child(-n+2) .nav-drop { left: auto; right: 0; }
-  .nav-item:hover .nav-drop, .nav-item:focus-within .nav-drop { @apply visible translate-y-0 opacity-100; }
+  /* Desktop dropdowns: pure CSS, open on hover and keyboard focus. They grow out of their trigger and leave the same way. */
+  .nav-drop { @apply invisible absolute left-0 top-full min-w-52 origin-top-left scale-[.97] rounded-2xl border border-line p-1.5 text-fg opacity-0 shadow-2xl transition-[opacity,scale,visibility] duration-150;
+    background: var(--glass-thick); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  .nav-item:nth-last-child(-n+2) .nav-drop { left: auto; right: 0; transform-origin: top right; }
+  .nav-item:hover .nav-drop, .nav-item:focus-within .nav-drop { @apply visible scale-100 opacity-100; }
 
-  /* Phone menu sheet (native popover). */
-  .sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; border: 0; padding: 0; background: var(--color-panel); color: var(--color-fg); border-radius: 1rem 1rem 0 0;
-    transform: translateY(100%); transition: transform .22s ease, overlay .22s allow-discrete, display .22s allow-discrete; }
+  /* Partner logos: a CSS-only loop of two identical sets, so it stays smooth while the page is busy. */
+  .marquee { overflow: hidden; padding-block: .25rem; mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); }
+  .marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+  .marquee-set { display: flex; flex-shrink: 0; gap: .75rem; padding-right: .75rem; }
+  .marquee.paused .marquee-track { animation-play-state: paused; }
+  @media (hover: hover) { .marquee:hover .marquee-track { animation-play-state: paused; } }
+  /* Keyboard users: stop at the start so the focused logo can be scrolled into view. */
+  .marquee:focus-within .marquee-track { animation: none; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Phone menu sheet (native popover). Dragged by its grabber; see TabBar. */
+  .sheet { position: fixed; inset: auto 0 0 0; width: 100%; max-width: none; margin: 0; border: 0; padding: 0; color: var(--color-fg); border-radius: 1.25rem 1.25rem 0 0;
+    background: var(--glass-thick); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge);
+    transform: translateY(100%); transition: transform .32s var(--ease-drawer), overlay .32s allow-discrete, display .32s allow-discrete; }
   .sheet:popover-open { transform: none; }
+  .sheet.dragging { transition: none; }
   @starting-style { .sheet:popover-open { transform: translateY(100%); } }
-  .sheet::backdrop { background: rgb(0 0 0 / .6); }
-
-  /* Staircase diagram (desktop) — same drawing as the live site */
-  .staircase svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
-  .staircase .staircase__hint { display: none; }
-  .staircase .st-line, .staircase .st-thin, .staircase .st-go { fill: none; stroke: var(--color-fg); stroke-linecap: round; stroke-linejoin: round; }
-  .staircase .st-line { stroke-width: 2; } .staircase .st-thin { stroke-width: 1.5; }
-  .staircase .st-go { stroke: var(--color-ok); stroke-width: 2.5; } .staircase .st-go-fill { fill: var(--color-ok); }
-  .staircase .st-ink-fill { fill: var(--color-fg); } .staircase .st-accent-fill { fill: var(--color-hot); }
-  .staircase .st-bubble { fill: var(--color-panel); stroke: rgb(255 255 255 / .3); stroke-width: 1.5; }
-  .staircase .st-step { stroke: none; }
-  .staircase .st-s1 { fill: #1a2029; } .staircase .st-s2 { fill: #252c37; }
-  .staircase .st-s3 { fill: #3a1216; stroke: var(--color-tue); stroke-width: 2; filter: drop-shadow(0 0 14px rgb(200 25 25 / .55)); }
-  .staircase .st-s4 { fill: #333c49; } .staircase .st-s5 { fill: #46505f; }
-  .staircase .st-text { font-size: 14px; fill: var(--color-fg); }
-  .staircase .st-level { font-size: 11px; font-weight: 700; letter-spacing: .08em; fill: var(--color-mute); }
-  .staircase .st-level--home { fill: var(--color-hot); }
-  .staircase .st-name { font-size: 14px; font-weight: 700; fill: #fff; }
-  .staircase .st-label { font-size: 12px; fill: var(--color-mute); }
-  .staircase .st-on-dark { fill: #fff; } .staircase .st-level.st-on-dark { fill: #c9ced6; }
-  .staircase .st-flow { font-size: 14px; font-weight: 700; letter-spacing: .12em; fill: var(--color-ok); }
-  .staircase .st-title { font-size: 16px; font-weight: 700; fill: #fff; }
-  .staircase .st-floor { stroke: rgb(255 255 255 / .4); stroke-width: 2; }
-  .staircase .st-tool { fill: #1a2029; } .staircase .st-tool-cap { fill: var(--color-tue); }
-  .staircase .st-rivet { fill: #fff; opacity: .85; } .staircase .st-rivet--dark { fill: #4a5361; }
-  .staircase .st-tool-title { font-size: 15px; font-weight: 700; fill: #fff; font-family: var(--font-display); }
-  .staircase .st-tool-sub { font-size: 11px; fill: #fff; opacity: .85; }
-  .staircase .st-tool-items { fill: #fff; font-size: 14px; font-weight: 700; }
-  .staircase .st-tool-items use { fill: var(--color-hot); } .staircase .st-tool-sep { stroke: #4a5361; stroke-width: 1; }
-  .staircase .st-link:hover use, .staircase .st-link:hover text { opacity: .65; }
+  .sheet::backdrop { background: rgb(0 0 0 / 0); transition: background-color .32s var(--ease-drawer), overlay .32s allow-discrete, display .32s allow-discrete; }
+  .sheet:popover-open::backdrop { background: rgb(0 0 0 / .5); }
+  @starting-style { .sheet:popover-open::backdrop { background: rgb(0 0 0 / 0); } }
+  .sheet-grip { display: flex; height: 2.75rem; align-items: center; justify-content: center; margin-bottom: -.75rem; touch-action: none; cursor: grab; }
 }
 
+/* Reduced motion means gentler, not nothing: movement goes, short cross-fades stay. */
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto; }
+  .hero-img, .rack-gpu { animation: none; }
+  .reveal { animation-name: reveal-fade; }
+  .marquee { mask-image: none; }
+  .marquee-track { width: auto; animation: none; }
+  .marquee-set { flex-wrap: wrap; flex-shrink: 1; padding-right: 0; }
+  .marquee-set[aria-hidden], .marquee-toggle { display: none; }
+  @keyframes reveal-fade { from { opacity: 0; } }
+  .card, .logo-tile, .btn, .press, .nav-drop { translate: none !important; scale: none !important; }
+  .sheet { transform: none; opacity: 0; transition: opacity .2s ease, overlay .2s allow-discrete, display .2s allow-discrete; }
+  .sheet:popover-open { opacity: 1; }
+  @starting-style { .sheet:popover-open { transform: none; opacity: 0; } }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: var(--color-base); --glass-thick: var(--color-panel); --glass-blur: none; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --glass: var(--color-base); --glass-thick: var(--color-panel); --glass-blur: none; --glass-edge: inset 0 1px 0 rgb(255 255 255 / .6); --color-line: rgb(255 255 255 / .35); }
 }

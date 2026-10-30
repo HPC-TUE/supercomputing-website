@@ -11,9 +11,9 @@ const when = d.type !== 'news' && d.start
   : fmtDate(d.date);
 ---
 <a href={postUrl(post)} data-type={d.type}
-  class:list={['card card-link group h-full overflow-hidden', card ? 'flex flex-col' : 'grid grid-cols-[6.75rem_1fr] md:flex md:flex-col']}>
-  <div class:list={['relative overflow-hidden bg-[#f1f1ee]', lead ? 'aspect-video md:aspect-auto md:min-h-0 md:flex-1' : card ? 'aspect-video' : 'md:aspect-video']}>
-    {img && <img src={img.src} srcset={img.thumb && `${img.thumb} 480w, ${img.src} 960w`} sizes={lead ? '(min-width: 56rem) 720px, 85vw' : card ? '(min-width: 56rem) 360px, 85vw' : '(min-width: 56rem) 360px, 108px'} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" class:list={['absolute inset-0 size-full', lead ? 'object-cover' : card ? 'object-contain' : 'object-cover md:object-contain']} />}
+  class:list={['card card-link group h-full overflow-hidden', card ? 'flex flex-col' : 'grid min-h-22 grid-cols-[6.75rem_1fr] md:flex md:min-h-0 md:flex-col']}>
+  <div class:list={['relative overflow-hidden bg-white', lead ? 'aspect-video md:aspect-auto md:min-h-0 md:flex-1' : card ? 'aspect-video' : 'md:aspect-video']}>
+    {img && <img src={img.src} srcset={img.thumb && `${img.thumb} 480w, ${img.src} 960w`} sizes={lead ? '(min-width: 56rem) 720px, 85vw' : card ? '(min-width: 56rem) 360px, 85vw' : '(min-width: 56rem) 360px, 108px'} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" />}
   </div>
   <div class="flex min-w-0 flex-col p-3 md:p-4">
     <p class="flex items-center gap-2 text-xs text-mute"><span class="tag">{typeLabel[d.type]}</span>{when}</p>

@@ -84,7 +84,7 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
       <h2 class="section-title">Find the right platform</h2>
       <p class="mt-4 max-w-3xl text-mute">Research computing scales in steps. Start where your work fits today, and move up when you outgrow it. We help you choose the right step and get access, from your own workstation to European supercomputers.</p>
 
-      <div class="mt-6 hidden md:block" set:html={staircase} />
+      <div class="mt-6 hidden md:block" set:html={staircase.replaceAll('xlink:href="documentation/"', 'href="/documentation/"').replaceAll('xlink:href="spike-1/"', 'href="/spike-1/"')} />
 
       <!-- Phone: the same staircase as a readable vertical list -->
       <ol class="mt-5 space-y-1.5 md:hidden">
@@ -97,7 +97,7 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
       </ol>
       <div class="mt-3 rounded-md bg-tue p-3 text-white md:hidden">
         <p class="font-display">TU/e Supercomputing Center</p>
-        <p class="text-sm text-white/85">With you at every step: {sccTools.join(', ').toLowerCase()}.</p>
+        <p class="text-sm text-white">With you at every step: {sccTools.join(', ').toLowerCase()}.</p>
       </div>
 
       <p class="mt-5 text-mute">At TU/e, researchers can test and develop on <a class="text-hot underline" href="/documentation/">Umbrella</a> and <a class="text-hot underline" href="/spike-1/">Spike-1</a>, then scale up to <a class="text-hot underline" href="https://www.surf.nl/en/services/snellius-the-national-supercomputer" target="_blank" rel="noopener">Snellius</a> at SURF or to <a class="text-hot underline" href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noopener">EuroHPC</a> systems such as LUMI and Leonardo when your research needs it.</p>

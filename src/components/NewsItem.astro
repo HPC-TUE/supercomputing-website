@@ -2,8 +2,8 @@
 /** One component, two layouts: row with thumbnail on phones, card on desktop. `card` keeps the card on phones too, `lead` makes it the large story. */
 import { postUrl, fmtDate, typeLabel, type Post } from '../lib/news';
 import { opt } from '../lib/img';
-interface Props { post: Post; card?: boolean; lead?: boolean }
-const { post, card = false, lead = false } = Astro.props;
+interface Props { post: Post; card?: boolean; lead?: boolean; heading?: 'h2' | 'h3' }
+const { post, card = false, lead = false, heading: Heading = 'h3' } = Astro.props;
 const d = post.data;
 const img = opt(d.image);
 const when = d.type !== 'news' && d.start
@@ -17,7 +17,7 @@ const when = d.type !== 'news' && d.start
   </div>
   <div class="flex min-w-0 flex-col p-3 md:p-4">
     <p class="flex items-center gap-2 text-xs text-mute"><span class="tag">{typeLabel[d.type]}</span>{when}</p>
-    <h3 class:list={['mt-1.5 line-clamp-2 text-[1.02rem] md:line-clamp-3', lead ? 'md:text-3xl' : 'md:text-lg']}>{d.title}</h3>
+    <Heading class:list={['mt-1.5 line-clamp-2 text-[1.02rem] md:line-clamp-3', lead ? 'md:text-3xl' : 'md:text-lg']}>{d.title}</Heading>
     <p class:list={['mt-1.5 line-clamp-3 text-sm text-mute', !card && 'hidden md:block']}>{d.summary}</p>
   </div>
 </a>

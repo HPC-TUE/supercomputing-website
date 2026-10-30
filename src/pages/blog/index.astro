@@ -13,7 +13,7 @@ const tabs = [['all', 'All'], ['news', 'News'], ['event', 'Events'], ['maintenan
       {tabs.map(([id, label], i) => <button data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-9 shrink-0 rounded-full border border-line bg-panel px-4 text-sm font-bold aria-pressed:border-tue aria-pressed:bg-tue aria-pressed:text-white">{label}</button>)}
     </div>
     <ul class="grid gap-2 md:grid-cols-3 md:gap-4" id="posts">
-      {posts.map((p) => <li data-type={p.data.type}><NewsItem post={p} /></li>)}
+      {posts.map((p) => <li data-type={p.data.type}><NewsItem post={p} heading="h2" /></li>)}
     </ul>
   </div>
   <script is:inline>

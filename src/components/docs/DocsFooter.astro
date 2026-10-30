@@ -1,0 +1,14 @@
+---
+/** Keeps Starlight's footer and adds the same legal links as the rest of the site. */
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+<Default />
+<p class="scc-docs-legal">
+  <a href="https://www.tue.nl/en/our-university/about-the-university/support-services/library-and-information-services/privacy" target="_blank" rel="noopener">Privacy</a>
+  <a href="https://www.tue.nl/en/storage/disclaimer" target="_blank" rel="noopener">Disclaimer</a>
+  <button type="button" data-cookie-settings>Cookie settings</button>
+</p>
+<style>
+  .scc-docs-legal { display: flex; gap: 1rem; margin-top: 1rem; font-size: var(--sl-text-xs); }
+  .scc-docs-legal a, .scc-docs-legal button { color: var(--sl-color-gray-3); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+</style>

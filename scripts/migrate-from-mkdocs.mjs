@@ -368,6 +368,8 @@ const imagePath = (v, fromFile) => {
 // Starlight asides only work inside the docs; everywhere else use a plain Markdown quote.
 const flatAsides = (t) => t.replace(/^:{3,}\w+(?:\[([^\]]*)\])?\n([\s\S]*?)\n:{3,}$/gm, (_, title, body) =>
   [title ? `**${title}**` : null, title ? '' : null, ...body.split('\n')].filter((l) => l !== null).map((l) => ('> ' + l).trimEnd()).join('\n'));
+// Embedded players load third parties without consent, so they become plain links.
+const noEmbeds = (t) => t.replace(/\s*<iframe[^>]*youtube\.com\/embed\/([\w-]+)[^>]*><\/iframe>/g, '\n\n[Watch the video on YouTube](https://www.youtube.com/watch?v=$1)');
 const clip = (t, n) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)).replace(/[,;:\s]+$/, '') + '…');
 const plain = (md) => md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
   .replace(/<[^>]+>/g, '').replace(/[*_`>#]/g, '').replace(/\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
@@ -396,7 +398,7 @@ for (const [f, { data, body, title, slug }] of postMeta) {
   if (reg && (data.registration?.enabled ?? true)) fm.registration = { title: reg.title, url: reg.url };
   if (data.banner?.enabled) fm.banner = { enabled: true, ...(data.banner.message ? { message: data.banner.message } : {}) };
   if (type === 'news') fm.linkedin = { publish: false, summary: '' };
-  const out = flatAsides(convertMarkdown([lead, ...rest].join('\n\n'), f));
+  const out = noEmbeds(flatAsides(convertMarkdown([lead, ...rest].join('\n\n'), f)));
   const dir = { news: 'articles', event: 'events', maintenance: 'maintenance' }[type] ?? 'articles';
   write(path.join(ROOT, 'src/content/news', dir, slug + '.md'), withFrontmatter(fm, out));
   stats.posts++;

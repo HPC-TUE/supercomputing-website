@@ -179,7 +179,7 @@ In addition to the structured workshops, there will be networking opportunities 
 and industry leaders. This is an excellent chance to discuss potential collaborative projects, share ideas, and build
 relationships within the HPC community.
 
-  <iframe style="border-radius: .5em;" width="400" height="225" src="https://www.youtube.com/embed/uKQvDekpBc8?si=uVHj4Ouc8xxNSkfP" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+[Watch the video on YouTube](https://www.youtube.com/watch?v=uKQvDekpBc8)
 
 Don't miss out on this incredible opportunity to advance your knowledge and skills in AI and high-performance computing.
 Secure your spot today and be part of a transformative experience that will enhance your research and career potential

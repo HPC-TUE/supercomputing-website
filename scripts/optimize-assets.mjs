@@ -45,4 +45,8 @@ for (const f of ['Lato-Regular', 'Lato-Bold', 'Lato-Italic']) {
   fs.writeFileSync(path.join(PUB, 'fonts', f + '.woff2'), Buffer.from(await wawoff2.compress(ttf)));
 }
 const kb = (p) => Math.round(fs.statSync(p).size / 1024) + ' KB';
+// Default image for link previews, and the home-screen icon.
+const shareText = Buffer.from('<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="630" fill="#0b0d10" fill-opacity=".45"/><text x="64" y="470" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="96" fill="#fff">Compute to Compete</text><text x="66" y="540" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#fff">TU/e Supercomputing Center</text></svg>');
+await sharp(home).resize(1200, 630, { fit: 'cover', position: 'top' }).composite([{ input: shareText }]).jpeg({ quality: 76, mozjpeg: true }).toFile(path.join(PUB, 'brand/og-default.jpg'));
+await sharp(path.join(PUB, 'favicon.svg'), { density: 300 }).resize(150, 150, { fit: 'contain', background: '#0b0d10' }).extend({ top: 15, bottom: 15, left: 15, right: 15, background: '#0b0d10' }).png().toFile(path.join(PUB, 'brand/apple-touch-icon.png'));
 console.log('images:', Object.keys(manifest).length, '| hero', kb(path.join(OUT, 'hero-desktop.webp')), '/ phone', kb(path.join(OUT, 'hero-phone.webp')), '| band', kb(path.join(OUT, 'band.webp')), '| Lato', kb(path.join(PUB, 'fonts/Lato-Regular.woff2')));

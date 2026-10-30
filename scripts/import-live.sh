@@ -4,3 +4,4 @@ set -e
 node scripts/migrate-from-mkdocs.mjs "$1"
 grep -rl "ad.nl/eindhoven" src/content/news src/data/generated 2>/dev/null | xargs -I{} sed -i '' 's#https://www.ad.nl/eindhoven/chipgigant#https://www.ed.nl/regionale-economie/chipgigant#g; s#(AD.nl;#(ed.nl;#' {} || true
 node scripts/optimize-assets.mjs
+node scripts/compress-public.mjs

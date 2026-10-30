@@ -47,3 +47,12 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+
+## Go-live checklist
+
+The site stays hidden from search engines until a build is made with `PUBLIC_SITE_LIVE=1`.
+
+1. Build with `PUBLIC_SITE_LIVE=1 npm run build`. This opens `robots.txt` and removes the `noindex` tag.
+2. Serve it over HTTPS only, with HTTP redirected, and add `deploy/security-headers.conf` on the web server.
+3. Analytics (`public/consent.js`) runs only on `supercomputing.tue.nl` and only after a visitor accepts.
+4. The CMS, `/admin` and `/api` are local tools: production builds do not include the CMS and answer 404 for the others.

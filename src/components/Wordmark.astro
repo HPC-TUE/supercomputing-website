@@ -1,0 +1,6 @@
+---
+/** Oversized name set as a graphic, cropped by its container. Decorative only. */
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<div aria-hidden="true" class:list={['pointer-events-none absolute select-none whitespace-nowrap font-display font-bold leading-[0.86] tracking-[-0.03em]', cls]}>TU/e<br />Supercomputing<br />Center</div>

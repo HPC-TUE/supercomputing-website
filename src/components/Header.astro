@@ -5,16 +5,16 @@ const path = Astro.url.pathname;
 const active = (i: (typeof nav)[number]) => path.startsWith(i.href) || i.children?.some((c) => path.startsWith(c.href));
 ---
 <header class="relative z-40 text-white md:sticky md:top-0 md:border-b md:border-white/8 md:bg-base/70 md:backdrop-blur-xl">
-  <div class="container-x flex h-13 items-center gap-8 md:h-16">
+  <div class="container-x flex h-15 items-center gap-8 md:h-20">
     <a href="/" class="flex items-center gap-3" aria-label="TU/e Supercomputing Center, home">
-      <img src="/brand/logo.svg" alt="" width="44" height="22" class="h-5 w-auto md:h-6" />
-      <span class="font-display text-[1.02rem]">Supercomputing Center</span>
+      <img src="/brand/logo.svg" alt="" width="44" height="22" class="h-7 w-auto md:h-9" />
+      <span class="font-display text-[1.25rem] md:text-[1.6rem]">Supercomputing Center</span>
     </a>
     <nav class="ml-auto hidden items-center gap-1 md:flex" aria-label="Main">
       {nav.map((i) => (
         <div class="nav-item relative">
           <a href={i.href} aria-current={active(i) ? 'page' : undefined}
-            class:list={['flex h-16 items-center gap-1 px-3 text-[0.95rem] font-bold transition-colors hover:text-white',
+            class:list={['flex h-20 items-center gap-1 px-3 text-[0.95rem] font-bold transition-colors hover:text-white',
               active(i) ? 'text-white shadow-[inset_0_-3px_0_var(--color-tue)]' : 'text-white/70']}>
             {i.label}{i.children && <span class="text-[0.6rem] opacity-60">▾</span>}
           </a>

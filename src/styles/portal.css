@@ -29,7 +29,7 @@
 
 @layer base {
   :root { color-scheme: dark; }
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; background: var(--color-base); }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; background: var(--color-base); }
   body { @apply bg-base text-fg font-sans antialiased; font-size: 1.0625rem; line-height: 1.6; }
   h1, h2, h3, h4 { @apply font-display font-bold text-white; line-height: 1.12; letter-spacing: -0.015em; }
   ::selection { background: var(--color-tue); color: #fff; }

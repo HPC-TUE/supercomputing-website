@@ -1,17 +1,21 @@
 ---
 import Portal from '../../layouts/Portal.astro';
-import PageHead from '../../components/PageHead.astro';
 import NewsItem from '../../components/NewsItem.astro';
+import Wordmark from '../../components/Wordmark.astro';
 import { allPosts } from '../../lib/news';
 const posts = await allPosts();
 const tabs = [['all', 'All'], ['news', 'News'], ['event', 'Events'], ['maintenance', 'Maintenance']];
 ---
 <Portal title="News" description="News, events and maintenance from the TU/e Supercomputing Center.">
-  <PageHead title="News">
-    <p class="mt-2 text-sm font-bold"><a class="text-hot" href="/media/">In the media →</a></p>
-  </PageHead>
+  <section class="relative h-64 overflow-hidden bg-tue md:h-[29rem]">
+    <Wordmark class="bottom-1.5 left-1 text-[13.2vw] text-black/85 md:bottom-3 md:-left-1 md:text-[10.5rem]" />
+    <div class="container-x relative flex h-full flex-col items-end justify-start pt-5 text-right md:pt-10">
+      <h1 class="text-3xl md:text-5xl">News</h1>
+      <a class="mt-1 text-sm font-bold text-white" href="/media/">In the media →</a>
+    </div>
+  </section>
   <div class="container-x">
-    <div role="group" aria-label="Filter" class="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto bg-base px-4 py-2.5 [scrollbar-width:none] md:top-16 md:mx-0 md:px-0 md:py-4">
+    <div role="group" aria-label="Filter" class="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto bg-base px-4 py-2.5 [scrollbar-width:none] md:top-20 md:mx-0 md:px-0 md:py-4">
       {tabs.map(([id, label], i) => <button data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-9 shrink-0 rounded-full border border-line bg-panel px-4 text-sm font-bold aria-pressed:border-tue aria-pressed:bg-tue aria-pressed:text-white">{label}</button>)}
     </div>
     <ul class="grid gap-2 md:grid-cols-3 md:gap-4" id="posts">

@@ -3,8 +3,8 @@
 interface Props { title: string; tag?: 'h1' | 'h2'; link: { href: string; label: string }; class?: string }
 const { title, tag: Tag = 'h2', link, class: cls } = Astro.props;
 ---
-<section class:list={['relative overflow-hidden bg-[#f1ece2]', cls]}>
-  <video data-news-video muted loop playsinline preload="none" poster="/video/news-poster.webp" aria-hidden="true" class="absolute inset-x-0 -top-[18%] h-[130%] w-full object-cover md:top-0 md:h-full md:object-[50%_70%]">
+<section class:list={['news-band relative overflow-hidden bg-[#f1ece2]', cls]}>
+  <video data-news-video muted loop playsinline preload="none" poster="/video/news-poster.webp" aria-hidden="true" class="news-video absolute">
     <source src="/video/news-desktop.mp4" type="video/mp4" media="(min-width: 56rem)" />
     <source src="/video/news-phone.mp4" type="video/mp4" />
   </video>

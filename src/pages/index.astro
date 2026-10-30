@@ -105,7 +105,7 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
   </section>
 
   <div class="section">
-    <NewsBand title="Latest News & Events" link={{ href: '/blog/', label: 'All news' }} class="h-48 md:h-80" />
+    <NewsBand title="Latest News & Events" link={{ href: '/blog/', label: 'All news' }} class="h-48 md:h-[max(20rem,22vw)]" />
     <div class="container-x reveal">
     <div class="swipe mt-4 md:mx-0 md:mt-6 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:[&>*]:w-auto md:[&>*]:max-w-none md:[&>*:first-child]:col-span-2 md:[&>*:first-child]:row-span-2">
       {news.map((p, i) => <NewsItem post={p} card lead={i === 0} />)}

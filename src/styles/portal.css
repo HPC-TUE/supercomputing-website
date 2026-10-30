@@ -99,6 +99,10 @@
   @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.09) translateX(-1%); } }
   .hero-word { background: linear-gradient(95deg, #c81919, #ff6b6b 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
+  /* News video: the highlighted line is the vertical centre of the footage, so that centre stays at 38% of the band at any width. */
+  .news-band { container-type: size; }
+  .news-video { top: 38%; left: 50%; width: max(100cqw, 270cqh); aspect-ratio: 16 / 9; max-width: none; transform: translate(-50%, -50%); }
+
   /* Spike-1 hardware as lights: 4 nodes of 8 GPUs. Compositor-only opacity animation. */
   .rack { display: grid; gap: .5rem; }
   .rack-node { display: grid; grid-template-columns: repeat(8, 1fr); gap: .4rem; padding: .5rem; border-radius: .4rem; border: 1px solid var(--color-line); background: rgb(0 0 0 / .3); }
@@ -113,6 +117,7 @@
 
   /* Desktop dropdowns: pure CSS, open on hover and keyboard focus. */
   .nav-drop { @apply invisible absolute left-0 top-full min-w-52 translate-y-1 rounded-lg border border-line bg-panel p-1.5 text-fg opacity-0 shadow-2xl transition duration-150; }
+  .nav-item:nth-last-child(-n+2) .nav-drop { left: auto; right: 0; }
   .nav-item:hover .nav-drop, .nav-item:focus-within .nav-drop { @apply visible translate-y-0 opacity-100; }
 
   /* Phone menu sheet (native popover). */

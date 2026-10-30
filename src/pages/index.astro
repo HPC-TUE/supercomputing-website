@@ -84,7 +84,7 @@ const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
       <h2 class="section-title">Find the right platform</h2>
       <p class="mt-4 max-w-3xl text-mute">Research computing scales in steps. Start where your work fits today, and move up when you outgrow it. We help you choose the right step and get access, from your own workstation to European supercomputers.</p>
 
-      <div class="mt-6 hidden md:block" set:html={staircase.replaceAll('xlink:href="documentation/"', 'href="/documentation/"').replaceAll('xlink:href="spike-1/"', 'href="/spike-1/"')} />
+      <div class="mt-6 hidden md:block" set:html={staircase.replace('role="img"', 'role="group"').replaceAll('xlink:href="documentation/"', 'href="/documentation/"').replaceAll('xlink:href="spike-1/"', 'href="/spike-1/"')} />
 
       <!-- Phone: the same staircase as a readable vertical list -->
       <ol class="mt-5 space-y-1.5 md:hidden">

@@ -1,0 +1,18 @@
+---
+interface Props { item: { outlet: string; title: string; url: string; logo?: string; date?: string; lang?: string; type?: string } }
+const { item: m } = Astro.props;
+const ext = m.url.startsWith('http');
+const initials = m.outlet.split(/\s+/).length > 1 ? m.outlet.split(/\s+/).slice(0, 3).map((w) => w[0]).join('') : m.outlet.slice(0, 3);
+---
+<a href={m.url} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined} class="card card-link flex h-full items-start gap-3 p-3 md:flex-col md:p-4">
+  <span class="flex items-center gap-3">
+    {m.logo ? <img src={m.logo} alt="" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded object-contain" />
+      : <span class="flex size-10 shrink-0 items-center justify-center rounded bg-ink text-xs font-bold text-white">{initials}</span>}
+    <span class="hidden text-xs font-bold uppercase tracking-wide md:block">{m.outlet}</span>
+  </span>
+  <span class="min-w-0">
+    <span class="block text-xs font-bold uppercase tracking-wide text-mute md:hidden">{m.outlet}</span>
+    <span class="line-clamp-2 block font-bold leading-snug md:line-clamp-3">{m.title}</span>
+    {m.date && <span class="mt-1 block text-xs text-mute">{m.date}</span>}
+  </span>
+</a>

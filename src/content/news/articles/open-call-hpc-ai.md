@@ -20,10 +20,10 @@ linkedin:
 
 The purpose of this Call is to offer access to **High-Performance Computing, Machine Learning (or general Artificial Intelligence), and Data Analytics resources (consultancy and infrastructure) to commercial partners (SMEs or corporates)**.
 
-:::danger[Deadline]
-
-Deadline: the open call applications will close on **Dec. 31, 2023**
-:::
+> **Deadline**
+>
+>
+> Deadline: the open call applications will close on **Dec. 31, 2023**
 
 ## Who is eligible to apply?
 

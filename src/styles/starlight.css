@@ -1,6 +1,6 @@
 /* Starlight theme aligned with the portal design tokens (see src/styles/portal.css). */
-@font-face { font-family: "Lato"; src: url("/fonts/Lato-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Lato"; src: url("/fonts/Lato-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("/fonts/Lato-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("/fonts/Lato-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Gilroy"; src: url("/fonts/Gilroy-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Roboto Mono"; src: url("/fonts/RobotoMono-Regular.ttf") format("truetype"); font-display: swap; }
 
@@ -10,9 +10,6 @@
   --sl-color-accent-low: #3a0b0b;
   --sl-color-accent: #c81919;
   --sl-color-accent-high: #ffb3b3;
-  --sl-color-black: #0b0d10;
-  --sl-color-gray-6: #12161c;
-  --sl-color-gray-5: #1a2029;
 }
 :root[data-theme='light'] {
   --sl-color-accent-low: #fde3e3;

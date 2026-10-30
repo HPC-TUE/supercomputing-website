@@ -24,14 +24,12 @@ The Umbrella HPC Cluster scheduled downtime for maintenance is finished and jobs
 * [TOPdesk](https://tue.topdesk.net/tas/public/ssp/content/serviceflow?unid=1906588cfc984bf0b8e5d80469467ee4)
 * [Teams](https://teams.microsoft.com/l/team/19:7830cc8a6f244d6689a374c60673b43c%40thread.tacv2/conversations?groupId=a07b9e15-8538-4889-8610-502177c36dc7&tenantId=cc7df247-60ce-4a0f-9d75-704cf60efc64)
 
-:::danger
-
-Please remember that data (incl. home directories) on the HPC Cluster is NOT backed up!  The HPC Cluster is not a solution for archiving your work!
-:::
+>
+> Please remember that data (incl. home directories) on the HPC Cluster is NOT backed up!  The HPC Cluster is not a solution for archiving your work!
 
 ## Changes
 
-- **ML datasets**: previously, some common machine learning datasets were available on `/home/tue/shared_data/ml_datasets`. We've moved these datasets to `/dataset`. A description of these datasets can be found [here](/docs/umbrella/datasets/) .
+- **ML datasets**: previously, some common machine learning datasets were available on `/home/tue/shared_data/ml_datasets`. We've moved these datasets to `/dataset`. A description of these datasets can be found [here](/documentation/datasets/) .
 - **Quota**: previously, quota were sometimes set incorrectly or not set at all. We've rectified the situation, and are now setting quota on the total space used and number of files created, both on home directories and project directories.
 
 ### New features:

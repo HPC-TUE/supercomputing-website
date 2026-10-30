@@ -191,8 +191,6 @@ Don't miss out on this incredible opportunity to advance your knowledge and skil
 Secure your spot today and be part of a transformative experience that will enhance your research and career potential
 in the field of supercomputing.
 
-:::note
-
-For questions or feedback about the HPC school, including reservations, email us at
-[hpc-training@tue.nl](mailto:hpc-training@tue.nl)!
-:::
+>
+> For questions or feedback about the HPC school, including reservations, email us at
+> [hpc-training@tue.nl](mailto:hpc-training@tue.nl)!

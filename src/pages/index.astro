@@ -1,113 +1,123 @@
 ---
 import Portal from '../layouts/Portal.astro';
-import HeroScene from '../components/islands/HeroScene.tsx';
-import Pathways from '../components/islands/Pathways.tsx';
-import BentoGrid from '../components/islands/BentoGrid.tsx';
-import ScrollStory from '../components/ScrollStory.astro';
-import NewsCard from '../components/NewsCard.astro';
 import Icon from '../components/Icon.astro';
-import { pathways, hardware, expertise, partners, media } from '../data/site';
+import NewsItem from '../components/NewsItem.astro';
+import MediaItem from '../components/MediaItem.astro';
+import { stats, help, tueCards, steps, sccTools, partners, media } from '../data/site';
 import { allPosts } from '../lib/news';
+import staircase from '../data/staircase.html?raw';
 
-const iconsRaw = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
-const icon = (n: string) => iconsRaw[`../icons/${n}.svg`]!.replace('<svg ', '<svg class="size-6" fill="currentColor" ');
-const pathIcons = { flask: icon('flask-outline'), building: icon('domain'), school: icon('school') };
-const paths = pathways.map((p) => ({ ...p, icon: p.icon }));
-
-const news = (await allPosts((p) => p.data.type !== 'maintenance')).slice(0, 3);
-const featured = media.filter((m: any) => m.featured).slice(0, 4);
-const expertiseIcon = { server: 'server-network', brain: 'brain', cube: 'cube-scan', atom: 'atom' } as const;
+const news = (await allPosts((p) => p.data.type !== 'maintenance')).slice(0, 6);
+const featured = (media as any[]).filter((m) => m.featured).slice(0, 3);
+const swipe = 'swipe md:mx-0 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:px-0 md:[&>*]:w-auto md:[&>*]:max-w-none';
 ---
 <Portal title="Home">
-  <!-- Hero ----------------------------------------------------------------->
-  <section class="relative isolate flex min-h-[78vh] items-center overflow-hidden">
-    <div class="grid-bg absolute inset-0 -z-10"></div>
-    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_80%,rgba(200,25,25,0.18),transparent_55%)]"></div>
-    <HeroScene client:only="react" />
-    <div class="container-x relative">
-      <p class="eyebrow">TU/e Supercomputing Center</p>
-      <h1 class="mt-5 max-w-4xl text-[length:var(--text-display)] leading-[var(--text-display--line-height)]">
-        Compute to <span class="bg-gradient-to-r from-tue to-tue-soft bg-clip-text text-transparent">Compete</span>
-      </h1>
-      <p class="lede mt-6 max-w-xl">Consulting, training and computing power for research and innovation at Eindhoven University of Technology.</p>
-    </div>
-    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink to-transparent"></div>
+  <link slot="head" rel="preload" as="image" href="/img/hero-desktop.webp" media="(min-width: 56rem)" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href="/img/hero-phone.webp" media="(max-width: 55.99rem)" fetchpriority="high" />
+
+  <section class="relative grid h-[44svh] max-h-[34rem] min-h-64 place-items-center overflow-hidden bg-ink md:h-[46vh]">
+    <picture>
+      <source media="(min-width: 56rem)" srcset="/img/hero-desktop.webp" width="2000" height="760" />
+      <img src="/img/hero-phone.webp" width="900" height="760" alt="" fetchpriority="high" class="absolute inset-0 size-full object-cover opacity-55" />
+    </picture>
+    <h1 class="relative px-4 text-center font-display text-4xl text-white md:text-6xl">Compute to Compete</h1>
   </section>
 
-  <!-- Role-based routing ----------------------------------------------------->
-  <section class="container-x -mt-10 relative z-10">
-    <Pathways client:visible paths={paths} icons={pathIcons} />
-  </section>
-
-  <!-- Hardware bento --------------------------------------------------------->
-  <section class="container-x mt-28">
-    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+  <section class="container-x mt-8 md:mt-14">
+    <div class="md:grid md:grid-cols-2 md:gap-12">
       <div>
-        <p class="eyebrow">Infrastructure</p>
-        <h2 class="section-title mt-3">Built for AI and simulation at scale</h2>
+        <h2 class="text-2xl md:text-3xl">TU/e Supercomputing Center</h2>
+        <p class="mt-3 text-lg leading-relaxed">Computation has become an integral part of scientific research. Many computations can be performed on your laptop or workstation, but more and more, large-scale computational work requires professional methods, tools and equipment.</p>
       </div>
-      <a href="/platforms/" class="btn-ghost">Compare all platforms →</a>
+      <p class="mt-3 hidden text-mute md:mt-11 md:block">At the TU/e Supercomputing Center (SCC) we help you run large computations quickly and easily. We help you with consulting, hands-on support and dispatch to appropriate infrastructures. This may be advice on what infrastructure suits you best, hands-on help with optimizing your code, finding the right compute infrastructure for your workload, or even simply getting bureaucratic or financial hurdles out of the way.</p>
+      <details class="mt-2 md:hidden">
+        <summary class="cursor-pointer text-sm font-bold text-tue">Read more</summary>
+        <p class="mt-2 text-mute">At the TU/e Supercomputing Center (SCC) we help you run large computations quickly and easily. We help you with consulting, hands-on support and dispatch to appropriate infrastructures. This may be advice on what infrastructure suits you best, hands-on help with optimizing your code, finding the right compute infrastructure for your workload, or even simply getting bureaucratic or financial hurdles out of the way.</p>
+      </details>
     </div>
-    <BentoGrid client:visible tiles={hardware} />
   </section>
 
-  <ScrollStory />
+  <section class="mt-8 bg-ink text-white md:mt-14">
+    <ul class="container-x grid grid-cols-2 gap-x-4 gap-y-5 py-7 md:grid-cols-4 md:py-10">
+      {stats.map(([n, t]) => <li class="border-l-2 border-tue pl-3"><strong class="block font-display text-3xl md:text-5xl">{n}</strong><span class="mt-1 block text-sm text-white/70">{t}</span></li>)}
+    </ul>
+  </section>
 
-  <!-- Expertise -------------------------------------------------------------->
-  <section class="container-x">
-    <p class="eyebrow">Expertise</p>
-    <h2 class="section-title mt-3">What we work on</h2>
-    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {expertise.map((e) => (
-        <a href={`/expertise/#${e.id}`} class="glass glass-hover group p-6">
-          <span class="inline-flex size-11 items-center justify-center rounded-xl bg-white/5 text-tue-soft"><Icon name={expertiseIcon[e.icon]} class="size-6" /></span>
-          <h3 class="mt-5 font-display text-lg text-white">{e.title}</h3>
-          <p class="mt-2 line-clamp-3 text-sm text-white/60">{e.text}</p>
-          <span class="mt-4 inline-block text-sm font-bold text-tue-soft transition-transform group-hover:translate-x-1">Learn more →</span>
-        </a>
+  <section class="container-x section">
+    <h2 class="section-title">How we can help</h2>
+    <ul class="mt-5 grid gap-2 md:mt-7 md:grid-cols-2 md:gap-4">
+      {help.map((c) => (
+        <li><a href={c.href} class="card card-link flex h-full items-center gap-3 p-3 md:flex-col md:items-start md:p-6">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-tue/10 text-tue"><Icon name={c.icon} class="size-5.5" /></span>
+          <span class="flex-1 font-display text-[1.05rem] md:flex-none md:text-xl">{c.title}</span>
+          <span class="hidden text-mute md:block">{c.text}</span>
+          <span class="hidden text-sm font-bold text-tue md:mt-auto md:block">{c.cta} →</span>
+          <Icon name="arrow-right" class="size-5 text-mute md:hidden" />
+        </a></li>
       ))}
-    </div>
+    </ul>
+
+    <h3 class="mt-9 text-lg md:text-xl">For TU/e researchers and students</h3>
+    <ul class="mt-3 grid gap-2 md:grid-cols-2 md:gap-4">
+      {tueCards.map((c) => (
+        <li><a href={c.href} class="card card-link flex h-full items-center gap-3 p-3 md:flex-col md:items-start md:p-6">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-ink text-white"><Icon name={c.icon} class="size-5.5" /></span>
+          <span class="flex-1 font-display text-[1.05rem] md:flex-none md:text-xl">{c.title}</span>
+          <span class="hidden text-mute md:block">{c.text}</span>
+          <span class="hidden text-sm font-bold text-tue md:mt-auto md:block">{c.cta} →</span>
+          <Icon name="arrow-right" class="size-5 text-mute md:hidden" />
+        </a></li>
+      ))}
+    </ul>
+    <p class="mt-4 text-sm font-bold"><a class="text-tue" href="/platforms/">Compare all platforms →</a></p>
   </section>
 
-  <!-- Newsroom --------------------------------------------------------------->
-  <section class="container-x mt-28">
-    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-      <div><p class="eyebrow">Newsroom</p><h2 class="section-title mt-3">Latest news & events</h2></div>
-      <a href="/news/" class="btn-ghost">All news →</a>
-    </div>
-    <div class="grid gap-4 md:grid-cols-3">
-      {news.map((p, i) => <NewsCard post={p} size={i === 0 ? 'lg' : 'md'} />)}
-    </div>
-  </section>
+  <section class="section bg-soft py-9 md:py-14">
+    <div class="container-x">
+      <h2 class="section-title">Find the right platform</h2>
+      <p class="mt-4 max-w-3xl text-mute">Research computing scales in steps. Start where your work fits today, and move up when you outgrow it. We help you choose the right step and get access, from your own workstation to European supercomputers.</p>
 
-  <!-- Media + partners ------------------------------------------------------->
-  <section class="container-x mt-28">
-    <div class="glass grid gap-10 p-8 lg:grid-cols-[1fr_1.2fr]">
-      <div>
-        <p class="eyebrow">In the media</p>
-        <h2 class="mt-3 font-display text-2xl text-white">Covered by radio, newspapers and the tech press</h2>
-        <a href="/media/" class="btn-ghost mt-6">All coverage →</a>
-      </div>
-      <ul class="grid gap-3 sm:grid-cols-2">
-        {featured.map((m: any) => (
-          <li>
-            <a href={m.url} target={m.url.startsWith('http') ? '_blank' : undefined} rel="noopener" class="flex items-center gap-3 rounded-xl border border-white/10 p-3 transition hover:border-white/25 hover:bg-white/5">
-              {m.logo && <img src={m.logo} alt="" class="size-10 rounded-lg bg-white object-contain p-1" loading="lazy" />}
-              <span class="min-w-0">
-                <span class="block text-xs font-bold uppercase tracking-wider text-white/50">{m.outlet}</span>
-                <span class="block truncate text-sm font-bold text-white">{m.title}</span>
-              </span>
-            </a>
+      <div class="mt-6 hidden md:block" set:html={staircase} />
+
+      <!-- Phone: the same staircase as a readable vertical list -->
+      <ol class="mt-5 space-y-1.5 md:hidden">
+        {steps.map((s, i) => (
+          <li class:list={['rounded-md px-3 py-2.5', s.home ? 'border border-tue bg-tue/10' : i > 2 ? 'bg-ink text-white' : 'bg-white']} style={`margin-left:${(4 - i) * 0.9}rem`}>
+            <span class:list={['block text-[0.68rem] font-bold uppercase tracking-widest', s.home ? 'text-tue' : i > 2 ? 'text-white/60' : 'text-mute']}>{s.level}</span>
+            <span class="font-bold">{s.name}</span>{s.systems && <span class:list={['block text-sm', i > 2 ? 'text-white/70' : 'text-mute']}>{s.systems}</span>}
           </li>
-        ))}
-      </ul>
+        )).reverse()}
+      </ol>
+      <div class="mt-3 rounded-md bg-tue p-3 text-white md:hidden">
+        <p class="font-display">TU/e Supercomputing Center</p>
+        <p class="text-sm text-white/85">With you at every step: {sccTools.join(', ').toLowerCase()}.</p>
+      </div>
+
+      <p class="mt-5 text-mute">At TU/e, researchers can test and develop on <a class="text-tue underline" href="/documentation/">Umbrella</a> and <a class="text-tue underline" href="/spike-1/">Spike-1</a>, then scale up to <a class="text-tue underline" href="https://www.surf.nl/en/services/snellius-the-national-supercomputer" target="_blank" rel="noopener">Snellius</a> at SURF or to <a class="text-tue underline" href="https://eurohpc-ju.europa.eu/" target="_blank" rel="noopener">EuroHPC</a> systems such as LUMI and Leonardo when your research needs it.</p>
     </div>
-    <div class="mt-16 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-70">
-      {partners.map((p) => (
-        <a href={p.url} target="_blank" rel="noopener" title={p.name} class="rounded-lg bg-white/90 px-4 py-2 grayscale transition hover:grayscale-0">
-          <img src={p.logo} alt={p.name} class="h-8 w-auto max-w-[9rem] object-contain" loading="lazy" />
-        </a>
-      ))}
+  </section>
+
+  <section class="container-x section">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="section-title">Latest News & Events</h2>
+      <a href="/blog/" class="text-sm font-bold text-tue">All news →</a>
     </div>
+    <div class:list={['mt-5 md:mt-7', swipe]}>{news.map((p) => <NewsItem post={p} card />)}</div>
+  </section>
+
+  <section class="container-x section">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="section-title">In the media</h2>
+      <a href="/media/" class="text-sm font-bold text-tue">All coverage →</a>
+    </div>
+    <div class="mt-5 grid gap-2 md:mt-7 md:grid-cols-3 md:gap-4">{featured.map((m) => <MediaItem item={m} />)}</div>
+  </section>
+
+  <section class="container-x section">
+    <h2 class="section-title">Partners</h2>
+    <p class="mt-4 max-w-3xl text-mute">We work together with regional, national and European partners to give TU/e researchers access to the right compute, training and expertise. As a founding partner of <a class="text-tue underline" href="https://www.supercomputingbrabant.nl" target="_blank" rel="noopener">Supercomputing Brabant</a>, TU/e hosts and operates the dedicated NVIDIA Blackwell systems that give companies and organisations in the region access to AI computing power and expert support.</p>
+    <ul class="mt-6 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
+      {partners.map((p) => <li><a href={p.url} target="_blank" rel="noopener" title={p.name} class="card card-link flex h-24 items-center justify-center p-2.5"><img src={p.logo} alt={p.name} loading="lazy" class="max-h-full max-w-full object-contain" /></a></li>)}
+    </ul>
   </section>
 </Portal>

@@ -1,181 +1,102 @@
-/**
- * Single source of truth for portal facts. Every number here comes from the existing
- * documentation (Umbrella specifications, Spike-1 page, docs.spike.tue.nl); edit here, not in pages.
- */
-import authors from './generated/authors.json';
+/** Portal content, copied from the live site. Pages only hold layout. */
 import team from './generated/team.json';
 import media from './generated/media.json';
 import keynotes from './generated/keynotes.json';
+import authors from './generated/authors.json';
+import schoolStatus from './generated/school-status.json';
 
-export { authors, team, media, keynotes };
+export { team, media, keynotes, authors, schoolStatus };
 
 export const nav = [
-  { label: 'Platforms', href: '/platforms/' },
+  { label: 'Platforms', href: '/platforms/', children: [
+    { label: 'Overview', href: '/platforms/' },
+    { label: 'Umbrella HPC Cluster', href: '/documentation/' },
+    { label: 'Spike-1', href: '/spike-1/' },
+  ] },
   { label: 'Expertise', href: '/expertise/' },
-  { label: 'Training', href: '/training/' },
-  { label: 'News', href: '/news/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Docs', href: '/docs/' },
-] as const;
+  { label: 'Training', href: '/hpc-school/' },
+  { label: 'News', href: '/blog/', children: [
+    { label: 'News', href: '/blog/' },
+    { label: 'In the media', href: '/media/' },
+  ] },
+  { label: 'Contact', href: '/contact/' },
+];
 
-/** Hardware showcase (bento grid). `span` controls the grid size of each tile. */
-export const hardware = [
-  {
-    id: 'gpu', span: 'lg', platform: 'Spike-1', kicker: 'GPU compute', value: '32', unit: '× NVIDIA B200',
-    detail: '4 NVIDIA DGX B200 systems, 8 Blackwell GPUs each, with native FP4/FP8 for training and inference.',
-    spark: [12, 18, 22, 30, 28, 36, 42, 40, 48, 56],
-  },
-  {
-    id: 'hbm', span: 'sm', platform: 'Spike-1', kicker: 'GPU memory', value: '192', unit: 'GB HBM3e per GPU',
-    detail: 'Large models fit on fewer GPUs: over 6 TB of HBM3e across the system.',
-  },
-  {
-    id: 'fabric', span: 'sm', platform: 'Spike-1', kicker: 'Interconnect', value: 'NVLink', unit: '+ InfiniBand',
-    detail: 'NVLink mesh inside each node, InfiniBand between nodes for multi-node training.',
-  },
-  {
-    id: 'storage', span: 'md', platform: 'Spike-1', kicker: 'Parallel storage', value: '250', unit: 'TB DDN',
-    detail: 'High-performance DDN project space mounted at /data, with S3 sync for data transfer.',
-    spark: [30, 32, 31, 35, 40, 38, 44, 47, 46, 50],
-  },
-  {
-    id: 'cpu', span: 'md', platform: 'Umbrella', kicker: 'Generic CPU queue', value: '1,056', unit: 'threads · 6 TB RAM',
-    detail: 'tue.default.q: AMD EPYC nodes open to everyone with a TU/e account, scheduled by Slurm.',
-    spark: [20, 26, 24, 33, 30, 38, 36, 41, 39, 45],
-  },
-  {
-    id: 'scratch', span: 'sm', platform: 'Umbrella', kicker: 'Scratch', value: '8', unit: 'TiB per user',
-    detail: 'Fast shared scratch (/scratch-shared), files older than 14 days are removed. 200 GiB home.',
-  },
-  {
-    id: 'site', span: 'sm', platform: 'Spike-1', kicker: 'Sustainability', value: 'Kajaani', unit: 'Finland',
-    detail: 'Spike-1 runs in an energy-efficient data center in Finland, away from the congested Dutch grid.',
-  },
-] as const;
+export const stats = [
+  ['32', 'NVIDIA B200 GPUs on Spike-1'],
+  ['9', 'departments and groups with compute in Umbrella'],
+  ['15+', 'trainings and workshops since 2023'],
+  ['2', 'HPC Schools every year'],
+];
+
+export const help = [
+  { icon: 'account-tie-voice', title: 'Consulting & support', text: 'Advice on which compute infrastructure suits your research, hands-on help optimizing your code, and help getting access to the right systems.', href: '/contact/', cta: 'Contact us' },
+  { icon: 'school', title: 'Training', text: 'HPC Schools and workshops for students, researchers and professionals from academia and industry.', href: '/hpc-school/', cta: 'HPC School' },
+  { icon: 'domain', title: 'Working with industry', text: 'We also take on assignments from external research institutions and industry. Companies in the region can access AI computing power through Supercomputing Brabant.', href: '/contact/', cta: 'Get in touch' },
+  { icon: 'newspaper-variant-outline', title: 'News & events', text: 'Announcements, workshops and stories from the TU/e supercomputing community.', href: '/blog/', cta: 'Latest news' },
+];
+
+export const tueCards = [
+  { icon: 'server', title: 'Umbrella HPC Cluster', text: 'The TU/e HPC cluster, built from departmental CPU and GPU resources and managed by the Supercomputing Center Infra Team. Access with your TU/e account.', href: '/documentation/', cta: 'Umbrella documentation' },
+  { icon: 'chip', title: 'Spike-1', text: 'GPU platform for AI research and hosted large language models, funded by EAISI and TU/e departments.', href: '/spike-1/', cta: 'About Spike-1' },
+];
+
+export const steps = [
+  { level: 'Personal', name: 'Laptop / Workstation', systems: '' },
+  { level: 'Departmental', name: 'Departmental Clusters', systems: 'Specials / Silos' },
+  { level: 'Institutional', name: 'TU/e', systems: 'Umbrella · Spike-1', home: true },
+  { level: 'National', name: 'SURF', systems: 'Snellius' },
+  { level: 'International', name: 'EuroHPC', systems: 'LUMI · Leonardo · …' },
+];
+export const sccTools = ['Consulting', 'Code optimization', 'Training', 'Software', 'Access & paperwork'];
 
 export const platforms = [
-  {
-    id: 'umbrella', name: 'Umbrella HPC Cluster', tag: 'TU/e', href: '/docs/umbrella/',
+  { name: 'Umbrella HPC Cluster', tag: 'TU/e', icon: 'server',
     summary: 'The TU/e HPC cluster, built from departmental CPU and GPU resources and managed by the Supercomputing Center Infra Team.',
     who: 'TU/e employees and students with a TU/e account. Generic nodes are open to everyone at TU/e; departmental partitions to their own groups.',
-    best: 'Batch jobs with Slurm, simulations, data analysis and interactive work through Open OnDemand.',
-    access: { label: 'Request an account', href: '/docs/umbrella/steps/request/' },
-  },
-  {
-    id: 'spike-1', name: 'Spike-1', tag: 'TU/e', href: '/platforms/spike-1/',
-    summary: 'NVIDIA DGX B200 platform for AI research: 32 B200 GPUs, 250 TB DDN storage, Run:ai scheduling and hosted LLMs.',
+    best: 'Batch jobs with Slurm, simulations, data analysis, and interactive work through Open OnDemand.',
+    access: 'Request an account', accessHref: '/documentation/steps/request/', cta: 'Umbrella documentation', href: '/documentation/' },
+  { name: 'Spike-1', tag: 'TU/e', icon: 'chip',
+    summary: 'NVIDIA DGX B200 platform for AI research: 4 nodes with 32 B200 GPUs, 250 TB DDN storage, Run:ai scheduling and hosted large language models.',
     who: 'TU/e researchers and students in the associated departments.',
-    best: 'Large-scale and distributed training, workloads that need a lot of GPU memory, container-based AI workflows.',
-    access: { label: 'Application and intake', href: '/platforms/spike-1/' },
-  },
-  {
-    id: 'snellius', name: 'Snellius', tag: 'National', href: 'https://www.surf.nl/en/services/snellius-the-national-supercomputer',
+    best: 'Large-scale and distributed training, workloads that need a lot of GPU memory, and container-based AI workflows.',
+    access: 'Application and intake with an SCC AI engineer', accessHref: '/spike-1/#how-to-apply', cta: 'About Spike-1', href: '/spike-1/' },
+  { name: 'Snellius', tag: 'National', icon: 'server-network',
     summary: 'The Dutch national supercomputer, hosted by SURF.',
     who: 'Researchers at Dutch institutions.',
     best: 'Workloads that outgrow TU/e systems.',
-    access: { label: 'Through SURF — we help you apply', href: '/about/#contact' },
-  },
-  {
-    id: 'eurohpc', name: 'EuroHPC', tag: 'European', href: 'https://eurohpc-ju.europa.eu/',
+    access: 'Through SURF. We can help you prepare your application.', accessHref: '/contact/', cta: 'Snellius at SURF', href: 'https://www.surf.nl/en/services/snellius-the-national-supercomputer' },
+  { name: 'EuroHPC', tag: 'European', icon: 'earth',
     summary: 'Pan-European supercomputers such as LUMI and Leonardo.',
     who: 'Researchers and organisations in Europe.',
     best: 'The largest simulations and AI workloads.',
-    access: { label: 'EuroHPC access calls — we help you apply', href: '/about/#contact' },
-  },
-] as const;
+    access: 'Through EuroHPC access calls. We can help you prepare your application.', accessHref: '/contact/', cta: 'EuroHPC', href: 'https://eurohpc-ju.europa.eu/' },
+];
 
-export const expertise = [
-  {
-    id: 'hpc', title: 'High-Performance Computing', icon: 'server',
-    text: 'Running large simulations and data analyses on parallel clusters. We advise on which infrastructure suits your workload, help you optimize your code, and help you scale up when your research outgrows its current system.',
-    points: ['From workstation to Umbrella, Snellius and EuroHPC', 'HPC primers, parallel job submission and efficiency training'],
-  },
-  {
-    id: 'ai', title: 'AI & LLMs', icon: 'brain',
-    text: 'GPU computing for deep learning and large-scale model training, and sovereign large language models hosted at TU/e on Spike-1 — no external vendor in between.',
-    points: ['Spike-1: NVIDIA DGX B200 with AI engineering support', 'Workshops on LLM hosting, RAG and deep learning'],
-  },
-  {
-    id: 'simulation', title: 'Simulation', icon: 'cube',
-    text: 'Support for simulation and modelling software — ANSYS, COMSOL, Abaqus, STAR-CCM+, LAMMPS, CP2K, OpenFOAM — from your first run to scaling up and visualizing the results.',
-    points: ['How-to guides for the Umbrella cluster', 'CFD with OpenFOAM, COMSOL and visualization training'],
-  },
-  {
-    id: 'quantum', title: 'Quantum Computing', icon: 'atom',
-    text: 'What quantum computing is, what it is not, and how it relates to supercomputing — with hands-on sessions on Quantum Inspire at the Eindhoven Quantum Computing Workshop.',
-    points: ['Quantum 101, Quantum @ SURF, Quantum & CFD', 'Hands-on with Quantum Inspire'],
-  },
-] as const;
-
-/** Role-based pathways shown under the hero. */
-export const pathways = [
-  {
-    id: 'researchers', title: 'For academic researchers', icon: 'flask',
-    text: 'Find the right platform, get access, and get help optimizing and scaling your work.',
-    links: [
-      { label: 'Compare platforms', href: '/platforms/' },
-      { label: 'Get an Umbrella account', href: '/docs/umbrella/steps/request/' },
-      { label: 'Apply for Spike-1', href: '/platforms/spike-1/' },
-    ],
-  },
-  {
-    id: 'industry', title: 'For industry & SMEs', icon: 'building',
-    text: 'Consultancy, assignments for companies and external research institutions, and training for professionals.',
-    links: [
-      { label: 'Work with us', href: '/pathways/industry/' },
-      { label: 'Contact the team', href: '/about/#contact' },
-    ],
-  },
-  {
-    id: 'students', title: 'For students', icon: 'school',
-    text: 'HPC Schools and workshops, compute for your thesis on Umbrella, and step-by-step getting-started guides.',
-    links: [
-      { label: 'HPC School', href: '/training/' },
-      { label: 'Getting started', href: '/docs/umbrella/steps/request/' },
-    ],
-  },
-] as const;
-
-/** Interactive system architecture (nodes + edges) for the platforms page. */
-export const architecture = {
-  nodes: [
-    { id: 'user', x: 60, y: 200, label: 'Researcher', group: 'entry',
-      specs: [['Account', 'TU/e account (Umbrella) or TU/e SSO (Spike-1)'], ['Network', 'TU/e network or VPN (eduVPN)']] },
-    { id: 'ood', x: 250, y: 120, label: 'Open OnDemand', group: 'umbrella',
-      specs: [['URL', 'hpc.tue.nl'], ['Offers', 'Files, jobs, terminal, Jupyter, MATLAB, ParaView in the browser']] },
-    { id: 'login', x: 250, y: 220, label: 'Login nodes', group: 'umbrella',
-      specs: [['Nodes', 'tue-login001, tue-login002'], ['Total', '96 threads, 256 GB RAM'], ['Access', 'SSH or Open OnDemand']] },
-    { id: 'slurm', x: 450, y: 170, label: 'Slurm scheduler', group: 'umbrella',
-      specs: [['Workload manager', 'Slurm'], ['Software', 'Lmod + EasyBuild modules, EESSI'], ['OS', 'Rocky Linux 8 (TrinityX)']] },
-    { id: 'cpu', x: 650, y: 100, label: 'CPU partitions', group: 'umbrella',
-      specs: [['tue.default.q', '1,056 threads · 6,016 GB'], ['Processors', 'AMD EPYC 7513 / 9654P / 9755'], ['Departmental', 'Partitions for 9 departments and groups']] },
-    { id: 'gpu', x: 650, y: 200, label: 'GPU partitions', group: 'umbrella',
-      specs: [['tue.gpu.q', '256 threads · 1,024 GB'], ['GPUs', 'NVIDIA A30 (MIG) and L4']] },
-    { id: 'fs', x: 850, y: 150, label: 'File systems', group: 'umbrella',
-      specs: [['Home', '200 GiB, no backup'], ['Scratch-shared', '8 TiB, 14-day expiry'], ['Scratch-node', '$TMPDIR, very fast, node-local']] },
-    { id: 'runai', x: 450, y: 330, label: 'Run:ai', group: 'spike',
-      specs: [['Scheduling', 'Fair-share GPU scheduling of containers'], ['Containers', 'Images built with Podman, stored in Harbor']] },
-    { id: 'dgx', x: 650, y: 330, label: 'DGX B200 nodes', group: 'spike',
-      specs: [['Systems', '4 × NVIDIA DGX B200'], ['GPUs', '32 × B200, 192 GB HBM3e each'], ['Fabric', 'NVLink + InfiniBand'], ['Software', 'NVIDIA AI Enterprise']] },
-    { id: 'ddn', x: 850, y: 330, label: 'DDN storage', group: 'spike',
-      specs: [['Capacity', '250 TB'], ['Mount', '/data'], ['Transfer', 'S3 sync, rsync']] },
-  ],
-  edges: [
-    ['user', 'ood'], ['user', 'login'], ['ood', 'slurm'], ['login', 'slurm'], ['slurm', 'cpu'], ['slurm', 'gpu'],
-    ['cpu', 'fs'], ['gpu', 'fs'], ['user', 'runai'], ['runai', 'dgx'], ['dgx', 'ddn'],
-  ],
-} as const;
+export const quickAccess = [
+  { name: 'Umbrella', links: [
+    { label: 'Open OnDemand (hpc.tue.nl)', href: 'https://hpc.tue.nl' },
+    { label: 'Documentation', href: '/documentation/' },
+    { label: 'Knowledge Base', href: '/documentation/kb/' },
+  ] },
+  { name: 'Spike-1', links: [
+    { label: 'Run:ai (spike.run.ai)', href: 'https://spike.run.ai' },
+    { label: 'Documentation', href: 'https://docs.spike.tue.nl' },
+    { label: 'Hosted LLMs', href: 'https://docs.spike.tue.nl/llm-hosting/' },
+  ] },
+];
 
 export const partners = [
-  { name: 'SURF', logo: '/assets/images/sponsor/surf.nl.svg', url: 'https://www.surf.nl' },
-  { name: 'EuroCC Netherlands', logo: '/assets/images/sponsor/eurocc-netherlands.nl.svg', url: 'https://www.eurocc-netherlands.nl' },
-  { name: 'EuroHPC JU', logo: '/assets/images/sponsor/eurohpc-ju.png', url: 'https://eurohpc-ju.europa.eu' },
-  { name: 'Supercomputing Brabant', logo: '/assets/images/logo/sc-brabant-wall.png', url: 'https://www.supercomputingbrabant.nl' },
-] as const;
+  { name: 'Supercomputing Brabant', url: 'https://www.supercomputingbrabant.nl', logo: '/assets/images/logo/sc-brabant-wall.png' },
+  { name: 'SURF', url: 'https://www.surf.nl', logo: '/assets/images/sponsor/surf.nl.svg' },
+  { name: 'EuroCC Netherlands', url: 'https://eurocc-netherlands.nl', logo: '/assets/images/sponsor/eurocc-netherlands.nl.svg' },
+  { name: 'EuroHPC Joint Undertaking', url: 'https://eurohpc-ju.europa.eu', logo: '/assets/images/sponsor/eurohpc-ju.png' },
+];
 
 export const contact = {
-  email: 'supercomputing@tue.nl',
-  phone: '+31 (0)40 247 2010',
+  email: 'supercomputing@tue.nl', phone: '+31 (0)40 247 2010', tel: '+31402472010',
   address: ['Eindhoven University of Technology', 'Neuron 1.105', 'Laplace 32', '5612 AJ Eindhoven'],
-  hours: '9:00–17:00 on business days',
+  hours: 'Available from 9:00 to 17:00 on business days',
+  maps: 'https://www.google.com/maps/search/?api=1&query=Neuron%2C%20Laplace%2032%2C%205612%20AJ%20Eindhoven',
+  embed: 'https://maps.google.com/maps?q=Neuron%2C%20Laplace%2032%2C%205612%20AJ%20Eindhoven&z=17&hl=en&output=embed',
 };

@@ -1,48 +1,19 @@
 ---
 import Portal from '../layouts/Portal.astro';
-import PageHero from '../components/PageHero.astro';
-import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
+import MediaItem from '../components/MediaItem.astro';
 import { media } from '../data/site';
-
-const groups = [
-  ['radio', 'Radio & podcasts', 'microphone'],
-  ['newspaper', 'Newspapers', 'newspaper-variant-outline'],
-  ['press', 'Tech & trade press', 'laptop'],
-  ['international', 'International', 'earth'],
-  ['university', 'University press', 'school'],
-] as const;
-const initials = (s: string) => s.split(/\s+/).length > 1 ? s.split(/\s+/).slice(0, 3).map((w) => w[0]).join('') : s.slice(0, 3);
+const groups = [['radio', 'Radio & podcasts'], ['newspaper', 'Newspapers'], ['press', 'Tech & trade press'], ['international', 'International'], ['university', 'University press']];
 ---
 <Portal title="In the media" description="Press coverage of the TU/e Supercomputing Center.">
-  <PageHero eyebrow="Newsroom" title="In the media"
-    lede="Coverage on radio, in newspapers and in the national and international tech press. Press enquiries: supercomputing@tue.nl." />
-  <div class="container-x mt-12 space-y-16">
-    {groups.map(([key, label, icon]) => {
-      const items = media.filter((m: any) => m.type === key);
+  <PageHead eyebrow="News" title="In the media" lede="The TU/e Supercomputing Center and its work have been covered on radio, in newspapers and in the national and international tech press." />
+  <div class="container-x">
+    {groups.map(([key, label]) => {
+      const items = (media as any[]).filter((m) => m.type === key);
       return items.length > 0 && (
-        <section>
-          <h2 class="flex items-center gap-3 text-2xl"><span class="inline-flex size-9 items-center justify-center rounded-xl bg-tue/15 text-tue-soft"><Icon name={icon} class="size-5" /></span>{label}<span class="chip">{items.length}</span></h2>
-          <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((m: any) => {
-              const ext = m.url.startsWith('http');
-              return (
-                <li>
-                  <a href={m.url} target={ext ? '_blank' : undefined} rel="noopener" class="glass glass-hover flex h-full flex-col gap-3 p-5">
-                    <span class="flex items-center gap-3">
-                      {m.logo ? <img src={m.logo} alt="" class="size-10 rounded-lg bg-white object-contain p-1" loading="lazy" />
-                        : <span class="inline-flex size-10 items-center justify-center rounded-lg bg-white/10 font-display text-xs text-white">{initials(m.outlet)}</span>}
-                      <span class="flex flex-1 flex-wrap items-center gap-2 text-[0.7rem] font-bold uppercase tracking-wider text-white/55">
-                        <span class="text-white">{m.outlet}</span><span class="rounded border border-white/20 px-1">{m.lang}</span>
-                        {m.date && <span class="ml-auto font-mono normal-case tracking-normal">{m.date}</span>}
-                      </span>
-                    </span>
-                    <span class="line-clamp-3 font-bold text-white">{m.title}</span>
-                    <span class="mt-auto text-sm font-bold text-tue-soft">{ext ? (key === 'radio' ? 'Listen or read ↗' : 'Read article ↗') : 'Read our summary →'}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+        <section class="mt-8 md:mt-12">
+          <h2 class="section-title">{label}</h2>
+          <div class="mt-4 grid gap-2 md:mt-6 md:grid-cols-3 md:gap-4">{items.map((m) => <MediaItem item={m} />)}</div>
         </section>
       );
     })}

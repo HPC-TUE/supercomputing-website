@@ -2,36 +2,29 @@
 import { nav } from '../data/site';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname;
-const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const active = (i: (typeof nav)[number]) => path.startsWith(i.href) || i.children?.some((c) => path.startsWith(c.href));
 ---
-<header class="sticky top-0 z-50 border-b border-line bg-ink/70 backdrop-blur-xl">
-  <div class="container-x flex h-16 items-center gap-8">
-    <a href="/" class="flex items-center gap-3 text-white" aria-label="TU/e Supercomputing Center, home">
-      <img src="/brand/logo.svg" alt="" class="h-6 w-auto" width="48" height="24" />
-      <span class="font-display text-[1.05rem] leading-none">Supercomputing<br class="sm:hidden" /> Center</span>
+<header class="z-40 bg-ink text-white md:sticky md:top-0">
+  <div class="container-x flex h-13 items-center gap-8 md:h-16">
+    <a href="/" class="flex items-center gap-3" aria-label="TU/e Supercomputing Center, home">
+      <img src="/brand/logo.svg" alt="" width="44" height="22" class="h-5 w-auto md:h-6" />
+      <span class="font-display text-[1.02rem]">Supercomputing Center</span>
     </a>
-    <nav class="hidden flex-1 items-center gap-1 lg:flex" aria-label="Main">
-      {nav.map((item) => (
-        <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}
-          class:list={['relative rounded-full px-3.5 py-1.5 text-sm font-bold transition',
-            active(item.href) ? 'text-white bg-white/10' : 'text-white/65 hover:text-white']}>
-          {item.label}
-        </a>
+    <nav class="ml-auto hidden items-center gap-1 md:flex" aria-label="Main">
+      {nav.map((i) => (
+        <div class="nav-item relative">
+          <a href={i.href} aria-current={active(i) ? 'page' : undefined}
+            class:list={['flex h-16 items-center gap-1 px-3 text-[0.95rem] font-bold transition-colors hover:text-white',
+              active(i) ? 'text-white shadow-[inset_0_-3px_0_var(--color-tue)]' : 'text-white/70']}>
+            {i.label}{i.children && <span class="text-[0.6rem] opacity-60">▾</span>}
+          </a>
+          {i.children && (
+            <div class="nav-drop">
+              {i.children.map((c) => <a href={c.href} class="block rounded px-3 py-2 text-sm font-bold hover:bg-soft">{c.label}</a>)}
+            </div>
+          )}
+        </div>
       ))}
     </nav>
-    <div class="ml-auto flex items-center gap-2">
-      <a href="/about/#contact" class="btn-primary hidden sm:inline-flex">Contact</a>
-      <details class="group relative lg:hidden">
-        <summary class="flex size-10 cursor-pointer list-none items-center justify-center rounded-full border border-white/15 text-white [&::-webkit-details-marker]:hidden" aria-label="Menu">
-          <Icon name="menu" class="size-5 group-open:hidden" /><Icon name="close" class="hidden size-5 group-open:block" />
-        </summary>
-        <nav class="glass absolute right-0 mt-3 flex w-60 flex-col p-2" aria-label="Main (mobile)">
-          {nav.map((item) => (
-            <a href={item.href} class:list={['rounded-xl px-4 py-2.5 font-bold', active(item.href) ? 'bg-white/10 text-white' : 'text-white/75 hover:bg-white/5']}>{item.label}</a>
-          ))}
-          <a href="/about/#contact" class="mt-1 rounded-xl bg-tue px-4 py-2.5 font-bold text-white">Contact</a>
-        </nav>
-      </details>
-    </div>
   </div>
 </header>

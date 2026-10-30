@@ -22,12 +22,10 @@ TU/e Umbrella HPC Cluster has a scheduled downtime for maintenance from **Monday
 
 Please read further for more information about the maintenance and expected changes.
 
-:::caution
-
-All running jobs on Monday 12 February 2024 09:00 will be cancelled!
-
-The operating system (OS) in the cluster will be changed from CentOS Linux 7 to Rocky Linux 8.
-:::
+>
+> All running jobs on Monday 12 February 2024 09:00 will be cancelled!
+>
+> The operating system (OS) in the cluster will be changed from CentOS Linux 7 to Rocky Linux 8.
 
 ## What will happen?
 
@@ -40,7 +38,7 @@ The operating system (OS) in the cluster will be changed from CentOS Linux 7 to 
 
 After the upgrade/replacement of the OS from CentOS7 to Rocky8 it is not guaranteed that you applications are still able to run. Especially self-compiled C/C++/FORTRAN code can have dependencies on the OS that are no longer valid.
 
-- This maintenance involves all nodes for all departments being part of the TU/e HPC Umbrella Cluster. Head nodes, login nodes, storage nodes, compute nodes and GPU nodes. See also [Technical Specifications](/docs/umbrella/specifications/)
+- This maintenance involves all nodes for all departments being part of the TU/e HPC Umbrella Cluster. Head nodes, login nodes, storage nodes, compute nodes and GPU nodes. See also [Technical Specifications](/documentation/specifications/)
 - During the downtime/maintenance no compute jobs will be running nor can be started or scheduled.
 - All running jobs on Monday 12 February 2024 09:00 will be cancelled.
 - All login nodes will be rebooted killing any processes running and the nodes are unavailable during maintenance
@@ -51,12 +49,10 @@ After the upgrade/replacement of the OS from CentOS7 to Rocky8 it is not guarant
 - Do not try to use the cluster in any way during the maintenance window.
 - Check if the applications/code that you are using is still able to execute on the new OS after the maintenance.
 
-:::danger
-
-Data (incl. home directories) in the HPC Cluster is NOT backed up. The HPC Cluster is not a solution for archiving your work!
-
-You are FULLY responsible for your own data management!
-:::
+>
+> Data (incl. home directories) in the HPC Cluster is NOT backed up. The HPC Cluster is not a solution for archiving your work!
+>
+> You are FULLY responsible for your own data management!
 
 ## Questions?
 

@@ -45,7 +45,7 @@ An example of such an application can be provided upon request.
 
 Your prompts never leave our machines. We never store or inspect prompt or completion content: the hosted models write no prompt text to disk or logs; content lives in RAM only for the duration of the request. Your data and IP stay sovereign.
 
-:::caution[Experimental Service & Data Sensitivity]
-
-Currently, this service is experimental. Spike-1 is classified for **low/medium data sensitivity**. The LLM hosting is experimental with **no GDPR/NIS2 guarantee**. By requesting an API key, you acknowledge these risks.
-:::
+> **Experimental Service & Data Sensitivity**
+>
+>
+> Currently, this service is experimental. Spike-1 is classified for **low/medium data sensitivity**. The LLM hosting is experimental with **no GDPR/NIS2 guarantee**. By requesting an API key, you acknowledge these risks.

@@ -185,17 +185,17 @@ Don't miss out on this incredible opportunity to advance your knowledge and skil
 Secure your spot today and be part of a transformative experience that will enhance your research and career potential
 in the field of supercomputing.
 
-:::danger[12 November - _HPC Primer II_: Will take place on an external location]
-
-Please note that the _HPC Primer II_ session won't take place on campus, and instead requires you to travel to the **[Aristo Meeting Center, Eindhoven](https://aristo.nl/vergaderlocatie-eindhoven#bereikbaarheid)** at address:
-
-```
-Vestdijk 30
-5611 CC Eindhoven
-```
-
-_From the TU/e campus this is about a 15~20 minute walk_
-:::
+> **12 November - _HPC Primer II_: Will take place on an external location**
+>
+>
+> Please note that the _HPC Primer II_ session won't take place on campus, and instead requires you to travel to the **[Aristo Meeting Center, Eindhoven](https://aristo.nl/vergaderlocatie-eindhoven#bereikbaarheid)** at address:
+>
+> ```
+> Vestdijk 30
+> 5611 CC Eindhoven
+> ```
+>
+> _From the TU/e campus this is about a 15~20 minute walk_
 
 ## Practical Information
 

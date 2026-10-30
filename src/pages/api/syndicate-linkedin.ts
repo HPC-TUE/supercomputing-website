@@ -29,7 +29,7 @@ export const POST: APIRoute = async ({ request, site }) => {
   if (!li.summary.trim()) return json({ error: 'The LinkedIn post text is empty — write it in the CMS first.' }, 409);
 
   const base = import.meta.env.PUBLIC_SITE_URL || site?.toString() || 'http://localhost:4321/';
-  const articleUrl = new URL(`/news/${post.id}/`, base).toString();
+  const articleUrl = new URL(`/blog/${post.data.date.getUTCFullYear()}/${post.id}/`, base).toString();
   const imageUrl = new URL(`/og/${post.id}.png`, base).toString();
   const author = import.meta.env.LINKEDIN_AUTHOR_URN || 'urn:li:organization:<SCC-PAGE-ID>';
 

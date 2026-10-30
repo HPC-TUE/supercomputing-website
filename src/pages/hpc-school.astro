@@ -1,0 +1,58 @@
+---
+import { getEntry, render } from 'astro:content';
+import Portal from '../layouts/Portal.astro';
+import PageHead from '../components/PageHead.astro';
+import NewsItem from '../components/NewsItem.astro';
+import { keynotes, schoolStatus } from '../data/site';
+import { allPosts } from '../lib/news';
+import { opt } from '../lib/img';
+
+const { Content } = await render((await getEntry('pages', 'hpc-school'))!);
+const events = await allPosts((p) => p.data.type === 'event');
+const now = new Date();
+const upcoming = events.filter((p) => p.data.end && p.data.end >= now);
+const past = events.filter((p) => !(p.data.end && p.data.end >= now));
+---
+<Portal title="HPC School" description="Join the TU/e HPC School for hands-on training in high-performance computing.">
+  <PageHead eyebrow="Training" title="HPC School" lede={schoolStatus} />
+  <div class="container-x mt-6 md:mt-10">
+    {upcoming.length > 0 && <div class="mb-8 grid gap-3 md:grid-cols-3 md:gap-4">{upcoming.map((p) => <NewsItem post={p} />)}</div>}
+    <article class="prose-scc max-w-3xl"><Content /></article>
+  </div>
+
+  <section class="container-x section">
+    <h2 class="section-title">Past Keynotes & Speakers</h2>
+    <div class="mt-5 space-y-2 md:mt-7 md:space-y-8">
+      {(keynotes as any[]).map((k, i) => (
+        <details data-desktop-open open={i === 0} class="card group md:border-0 md:bg-transparent">
+          <summary class="flex cursor-pointer list-none items-center justify-between p-3 font-display text-[1.05rem] md:cursor-default md:p-0 md:text-xl [&::-webkit-details-marker]:hidden">
+            {k.edition}<span class="text-mute transition-transform group-open:rotate-180 md:hidden">▾</span>
+          </summary>
+          <ul class="grid gap-0 border-t border-line md:mt-4 md:grid-cols-3 md:gap-4 md:border-0">
+            {k.speakers.map((s: any) => {
+              const img = opt(s.image);
+              return (
+                <li class="flex items-center gap-3 border-b border-line p-3 last:border-0 md:card md:flex-col md:p-5 md:text-center">
+                  {img && (s.logo
+                    ? <img src={img.src} alt="" loading="lazy" class="size-12 shrink-0 rounded object-contain md:h-20 md:w-32" />
+                    : <img src={img.src} alt="" loading="lazy" class="size-12 shrink-0 rounded-full object-cover md:size-24" />)}
+                  <span class="min-w-0">
+                    <span class="block font-bold leading-snug">{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.name}</a> : s.name}</span>
+                    {s.talk && <span class="block text-sm italic text-mute">{s.talk}</span>}
+                    <span class="block text-xs text-mute">{s.date}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="container-x section">
+    <h2 class="section-title">Past Events</h2>
+    <div class="mt-5 grid gap-2 md:mt-7 md:grid-cols-3 md:gap-4">{past.map((p) => <NewsItem post={p} />)}</div>
+  </section>
+  <script is:inline>if (matchMedia('(min-width:56rem)').matches) document.querySelectorAll('[data-desktop-open]').forEach((d) => (d.open = true));</script>
+</Portal>

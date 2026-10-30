@@ -35,7 +35,7 @@ founding partner and hosts and operates its Blackwell systems alongside Spike 1.
 
 TU/e researchers with Spike 1 access can use state-of-the-art, sovereign LLMs hosted on Spike-1 through an internal,
 OpenAI-compatible API, with no external vendor in between. The gateway is reachable from the TU/e network or over VPN.
-See the [announcement](/news/spike-1-provides-sota-sovereign-llms-access-to-all-tue-researchers/) for how to request access, and
+See the [announcement](/blog/2026/spike-1-provides-sota-sovereign-llms-access-to-all-tue-researchers/) for how to request access, and
 [LLM hosting on docs.spike.tue.nl](https://docs.spike.tue.nl/llm-hosting/) for current details.
 
 ## Technical Specifications
@@ -54,10 +54,10 @@ See the [announcement](/news/spike-1-provides-sota-sovereign-llms-access-to-all-
 |              Access URL | [spike.run.ai](https://spike.run.ai)                                      |
 |           Documentation | [docs.spike.tue.nl](https://docs.spike.tue.nl)                            |
 
-:::note[Container-Based Workflows]
-
-Spike-1 uses **Run:AI** as its workload scheduling and orchestration layer on top of the DGX hardware. All workloads run inside **Docker containers**, providing reproducible and isolated environments for research computing. Users submit jobs through Run:AI, which manages GPU allocation and scheduling across the cluster.
-:::
+> **Container-Based Workflows**
+>
+>
+> Spike-1 uses **Run:AI** as its workload scheduling and orchestration layer on top of the DGX hardware. All workloads run inside **Docker containers**, providing reproducible and isolated environments for research computing. Users submit jobs through Run:AI, which manages GPU allocation and scheduling across the cluster.
 
 ## Documentation
 
@@ -101,10 +101,10 @@ The following are **examples** of what Spike-1 excels at — your project does n
 
 If you are unsure whether Spike-1 is the right fit, don't hesitate to reach out — we are happy to discuss your project and help you find the best platform.
 
-:::caution[Important]
-
-Access to Spike-1 is granted for a defined access window. All access, data, and workloads will be **deleted** after the access window ends. Please plan the long-term storage with your DMP.
-:::
+> **Important**
+>
+>
+> Access to Spike-1 is granted for a defined access window. All access, data, and workloads will be **deleted** after the access window ends. Please plan the long-term storage with your DMP.
 
 ## Support & Collaboration
 

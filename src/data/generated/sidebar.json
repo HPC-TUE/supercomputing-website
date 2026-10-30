@@ -4,15 +4,15 @@
     "items": [
       {
         "label": "Umbrella HPC Documentation",
-        "slug": "docs/umbrella"
+        "slug": "documentation"
       },
       {
         "label": "Cluster Policies",
-        "slug": "docs/umbrella/policies"
+        "slug": "documentation/policies"
       },
       {
         "label": "File Systems",
-        "slug": "docs/umbrella/filesystems"
+        "slug": "documentation/filesystems"
       },
       {
         "label": "Technical Specifications",
@@ -20,18 +20,18 @@
         "items": [
           {
             "label": "Technical Specifications",
-            "slug": "docs/umbrella/specifications"
+            "slug": "documentation/specifications"
           },
           {
             "label": "Investment Options",
             "items": [
               {
                 "label": "Standard node configurations (2023)",
-                "slug": "docs/umbrella/specifications/configs/2023"
+                "slug": "documentation/specifications/configs/2023"
               },
               {
                 "label": "Standard node configurations (2024)",
-                "slug": "docs/umbrella/specifications/configs/2024"
+                "slug": "documentation/specifications/configs/2024"
               }
             ]
           }
@@ -48,7 +48,7 @@
         "items": [
           {
             "autogenerate": {
-              "directory": "docs/umbrella/steps/request"
+              "directory": "documentation/steps/request"
             }
           }
         ]
@@ -59,11 +59,11 @@
         "items": [
           {
             "label": "Access the cluster",
-            "slug": "docs/umbrella/steps/access"
+            "slug": "documentation/steps/access"
           },
           {
             "label": "Open OnDemand",
-            "slug": "docs/umbrella/steps/access/openondemand"
+            "slug": "documentation/steps/access/openondemand"
           },
           {
             "label": "SSH",
@@ -71,30 +71,30 @@
             "items": [
               {
                 "label": "SSH",
-                "slug": "docs/umbrella/steps/access/ssh"
+                "slug": "documentation/steps/access/ssh"
               },
               {
                 "label": "Setup SSH Keys",
                 "items": [
                   {
                     "label": "Step 1: Prerequisites",
-                    "slug": "docs/umbrella/steps/access/ssh/step-1"
+                    "slug": "documentation/steps/access/ssh/step-1"
                   },
                   {
                     "label": "Step 2: Generating an SSH Key Pair",
-                    "slug": "docs/umbrella/steps/access/ssh/step-2"
+                    "slug": "documentation/steps/access/ssh/step-2"
                   },
                   {
                     "label": "Step 3: Uploading public key",
-                    "slug": "docs/umbrella/steps/access/ssh/step-3"
+                    "slug": "documentation/steps/access/ssh/step-3"
                   },
                   {
                     "label": "Step 4: Using your private key",
-                    "slug": "docs/umbrella/steps/access/ssh/step-4"
+                    "slug": "documentation/steps/access/ssh/step-4"
                   },
                   {
                     "label": "Congratulations",
-                    "slug": "docs/umbrella/steps/access/ssh/step-5"
+                    "slug": "documentation/steps/access/ssh/step-5"
                   }
                 ]
               }
@@ -108,27 +108,27 @@
         "items": [
           {
             "label": "From/to laptop",
-            "slug": "docs/umbrella/steps/data/local"
+            "slug": "documentation/steps/data/local"
           },
           {
             "label": "Microsoft OneDrive",
-            "slug": "docs/umbrella/steps/data/onedrive"
+            "slug": "documentation/steps/data/onedrive"
           },
           {
             "label": "Windows file shares (gvfs)",
-            "slug": "docs/umbrella/steps/data/smb-gvfs"
+            "slug": "documentation/steps/data/smb-gvfs"
           },
           {
             "label": "Windows file shares (rclone)",
-            "slug": "docs/umbrella/steps/data/smb-rclone"
+            "slug": "documentation/steps/data/smb-rclone"
           },
           {
             "label": "Windows file shares (smbclient)",
-            "slug": "docs/umbrella/steps/data/smb-smbclient"
+            "slug": "documentation/steps/data/smb-smbclient"
           },
           {
             "label": "SURF Research Drive",
-            "slug": "docs/umbrella/steps/data/surf-research-drive"
+            "slug": "documentation/steps/data/surf-research-drive"
           }
         ]
       },
@@ -138,7 +138,7 @@
         "items": [
           {
             "autogenerate": {
-              "directory": "docs/umbrella/steps/software"
+              "directory": "documentation/steps/software"
             }
           }
         ]
@@ -149,7 +149,7 @@
         "items": [
           {
             "autogenerate": {
-              "directory": "docs/umbrella/steps/jobs"
+              "directory": "documentation/steps/jobs"
             }
           }
         ]
@@ -160,7 +160,7 @@
         "items": [
           {
             "autogenerate": {
-              "directory": "docs/umbrella/steps/optimization"
+              "directory": "documentation/steps/optimization"
             }
           }
         ]
@@ -171,7 +171,7 @@
         "items": [
           {
             "autogenerate": {
-              "directory": "docs/umbrella/steps/training"
+              "directory": "documentation/steps/training"
             }
           }
         ]
@@ -186,23 +186,23 @@
         "items": [
           {
             "label": "Environment modules available",
-            "slug": "docs/umbrella/software"
+            "slug": "documentation/software"
           },
           {
             "label": "Commercial software modules",
-            "slug": "docs/umbrella/software/commercial"
+            "slug": "documentation/software/commercial"
           },
           {
             "label": "Non commercial software modules",
-            "slug": "docs/umbrella/software/non-commercial"
+            "slug": "documentation/software/non-commercial"
           },
           {
             "label": "EESSI Software Modules",
-            "slug": "docs/umbrella/software/eessi"
+            "slug": "documentation/software/eessi"
           },
           {
             "label": "Python software modules",
-            "slug": "docs/umbrella/software/python"
+            "slug": "documentation/software/python"
           }
         ]
       },
@@ -212,18 +212,18 @@
         "items": [
           {
             "autogenerate": {
-              "directory": "docs/umbrella/software/recipes"
+              "directory": "documentation/software/recipes"
             }
           }
         ]
       },
       {
         "label": "Licenses",
-        "slug": "docs/umbrella/software/licenses"
+        "slug": "documentation/software/licenses"
       },
       {
         "label": "Datasets",
-        "slug": "docs/umbrella/datasets"
+        "slug": "documentation/datasets"
       }
     ]
   },
@@ -233,7 +233,7 @@
     "items": [
       {
         "autogenerate": {
-          "directory": "docs/umbrella/advancedtopics"
+          "directory": "documentation/advancedtopics"
         }
       }
     ]
@@ -248,23 +248,23 @@
         "items": [
           {
             "label": "Department of Mathematics & Computer Science",
-            "slug": "docs/umbrella/departments/mcs"
+            "slug": "documentation/departments/mcs"
           },
           {
             "label": "HPC cluster",
-            "slug": "docs/umbrella/departments/mcs/hpc"
+            "slug": "documentation/departments/mcs/hpc"
           },
           {
             "label": "HPC GPU nodes",
-            "slug": "docs/umbrella/departments/mcs/gpu"
+            "slug": "documentation/departments/mcs/gpu"
           },
           {
             "label": "Mastodont",
-            "slug": "docs/umbrella/departments/mcs/mastodont"
+            "slug": "documentation/departments/mcs/mastodont"
           },
           {
             "label": "Virtual machines",
-            "slug": "docs/umbrella/departments/mcs/virtual_machines"
+            "slug": "documentation/departments/mcs/virtual_machines"
           }
         ]
       }

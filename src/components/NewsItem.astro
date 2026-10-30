@@ -1,0 +1,23 @@
+---
+/** One component, two layouts: row with thumbnail on phones, card on desktop. `card` keeps the card on phones too. */
+import { postUrl, fmtDate, typeLabel, type Post } from '../lib/news';
+import { opt } from '../lib/img';
+interface Props { post: Post; card?: boolean }
+const { post, card = false } = Astro.props;
+const d = post.data;
+const img = opt(d.image);
+const when = d.type !== 'news' && d.start
+  ? fmtDate(d.start) + (d.end && fmtDate(d.end) !== fmtDate(d.start) ? ` – ${fmtDate(d.end, { day: 'numeric', month: 'short' })}` : '')
+  : fmtDate(d.date);
+---
+<a href={postUrl(post)} data-type={d.type}
+  class:list={['card card-link group overflow-hidden', card ? 'flex flex-col' : 'grid grid-cols-[6.75rem_1fr] md:flex md:flex-col']}>
+  <div class:list={['relative overflow-hidden bg-soft', card ? 'aspect-video' : 'md:aspect-video']}>
+    {img && <img src={img.src} srcset={img.thumb && `${img.thumb} 480w, ${img.src} 960w`} sizes={card ? '(min-width: 56rem) 360px, 85vw' : '(min-width: 56rem) 360px, 108px'} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" class:list={['absolute inset-0 size-full', card ? 'object-contain' : 'object-cover md:object-contain']} />}
+  </div>
+  <div class="flex min-w-0 flex-col p-3 md:p-4">
+    <p class="flex items-center gap-2 text-xs text-mute"><span class="tag">{typeLabel[d.type]}</span>{when}</p>
+    <h3 class="mt-1.5 line-clamp-2 text-[1.02rem] md:line-clamp-3 md:text-lg">{d.title}</h3>
+    <p class:list={['mt-1.5 line-clamp-3 text-sm text-mute', !card && 'hidden md:block']}>{d.summary}</p>
+  </div>
+</a>

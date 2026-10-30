@@ -66,11 +66,11 @@ Richard Zoontjens, lead of the TU/e Supercomputing Center, is one of the speaker
 - **Language:** English.
 - **Admission:** free, with registration. Seats are limited.
 
-:::caution[Can't make it after all?]
-
-Cancel in time via your confirmation email, so your seat can go to someone on the waiting list. The organisers
-invoice registered guests who do not attend without cancelling €99.
-:::
+> **Can't make it after all?**
+>
+>
+> Cancel in time via your confirmation email, so your seat can go to someone on the waiting list. The organisers
+> invoice registered guests who do not attend without cancelling €99.
 
 ##### Organisers
 

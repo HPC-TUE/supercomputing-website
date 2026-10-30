@@ -84,9 +84,9 @@ const assetUrl = (abs) => {
   return '/legacy/' + rel;
 };
 const PORTAL = {
-  'index.md': '/', 'contact.md': '/about/', 'hpc-school.md': '/training/', 'expertise.md': '/expertise/',
-  'media.md': '/media/', 'platforms/index.md': '/platforms/', 'spike-1/index.md': '/platforms/spike-1/',
-  'blog/index.md': '/news/', 'documentation/index.md': '/docs/umbrella/',
+  'index.md': '/', 'contact.md': '/contact/', 'hpc-school.md': '/hpc-school/', 'expertise.md': '/expertise/',
+  'media.md': '/media/', 'platforms/index.md': '/platforms/', 'spike-1/index.md': '/spike-1/',
+  'blog/index.md': '/blog/',
 };
 
 function resolveLink(target, fromFile) {
@@ -241,7 +241,7 @@ const stripFirstH1 = (body) => body.replace(/^\s*#\s+.+$/m, '').replace(/^\s+/, 
 // 1. Static assets and fonts
 // ---------------------------------------------------------------------------
 
-for (const d of ['public/assets', 'public/blog', 'public/legacy', 'src/content/docs/docs/umbrella', 'src/content/news', 'src/content/pages', 'src/data/generated']) rmrf(path.join(ROOT, d));
+for (const d of ['public/assets', 'public/blog', 'public/legacy', 'src/content/docs', 'src/content/news', 'src/content/pages', 'src/data/generated']) rmrf(path.join(ROOT, d));
 
 for (const f of walk(path.join(DOCS, 'assets'))) {
   if (/\.(css|js)$/.test(f)) continue;
@@ -265,7 +265,7 @@ const docFiles = walk(DOC_SRC).filter((f) => f.endsWith('.md'));
 const docSlug = (abs) => {
   const rel = path.relative(DOC_SRC, abs).split(path.sep).join('/').replace(/\.md$/, '');
   const segs = rel.split('/').map(segSlug).filter((s, i, a) => !(s === 'index' && i === a.length - 1));
-  return ['docs', 'umbrella', ...segs].join('/');
+  return ['documentation', ...segs].join('/');
 };
 for (const f of docFiles) docUrl.set(f, '/' + docSlug(f) + '/');
 
@@ -278,7 +278,8 @@ for (const f of postFiles) {
   const title = data.title ?? extractTitle(body) ?? path.basename(f, '.md');
   const slug = String(data.slug ?? slugify(title));
   postMeta.set(f, { data, body, title, slug });
-  docUrl.set(f, `/news/${slug}/`);
+  const d = data.date?.created ?? data.date;
+  docUrl.set(f, `/blog/${new Date(d).getUTCFullYear()}/${slug}/`);
 }
 
 for (const f of docFiles) {
@@ -293,37 +294,6 @@ for (const f of docFiles) {
   write(path.join(ROOT, 'src/content/docs', fm.slug + (path.basename(f) === 'index.md' ? '/index' : '') + '.md'), withFrontmatter(fm, out));
   stats.docs++;
 }
-
-// Docs landing page that ties the hubs together.
-write(path.join(ROOT, 'src/content/docs/docs/index.mdx'), `---
-title: Documentation
-description: Technical documentation for the platforms supported by the TU/e Supercomputing Center.
-template: splash
-hero:
-  tagline: Guides, references and how-tos for TU/e research computing.
-  actions:
-    - text: Umbrella HPC Cluster
-      link: /docs/umbrella/
-      icon: right-arrow
-    - text: Spike-1 documentation
-      link: https://docs.spike.tue.nl
-      icon: external
-      variant: minimal
----
-
-import { Card, CardGrid } from '@astrojs/starlight/components';
-
-<CardGrid>
-  <Card title="Umbrella HPC Cluster" icon="laptop">
-    The TU/e HPC cluster: getting an account, access, data transfer, software, jobs and the knowledge base.
-    [Open the Umbrella docs →](/docs/umbrella/)
-  </Card>
-  <Card title="Spike-1" icon="rocket">
-    NVIDIA DGX B200 platform for AI research. Its documentation lives at
-    [docs.spike.tue.nl](https://docs.spike.tue.nl).
-  </Card>
-</CardGrid>
-`);
 
 // Sidebar from the .nav.yml files.
 function navItems(dir) {
@@ -395,6 +365,9 @@ const imagePath = (v, fromFile) => {
   return undefined;
 };
 
+// Starlight asides only work inside the docs; everywhere else use a plain Markdown quote.
+const flatAsides = (t) => t.replace(/^:{3,}\w+(?:\[([^\]]*)\])?\n([\s\S]*?)\n:{3,}$/gm, (_, title, body) =>
+  [title ? `**${title}**` : null, title ? '' : null, ...body.split('\n')].filter((l) => l !== null).map((l) => ('> ' + l).trimEnd()).join('\n'));
 const clip = (t, n) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)).replace(/[,;:\s]+$/, '') + '…');
 const plain = (md) => md.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
   .replace(/<[^>]+>/g, '').replace(/[*_`>#]/g, '').replace(/\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
@@ -408,7 +381,7 @@ for (const [f, { data, body, title, slug }] of postMeta) {
   const fm = {
     title, slug, type,
     date: toDay(date instanceof Date ? date : new Date(date)),
-    summary: clip(plain(convertMarkdown(lead, f)), 320),
+    summary: clip(plain(convertMarkdown(lead, f)).replace(/:{3,}\w*(\[[^\]]*\])?\s*/g, ''), 320),
   };
   const img = imagePath(data.image, f);
   if (img) fm.image = img;
@@ -423,7 +396,7 @@ for (const [f, { data, body, title, slug }] of postMeta) {
   if (reg && (data.registration?.enabled ?? true)) fm.registration = { title: reg.title, url: reg.url };
   if (data.banner?.enabled) fm.banner = { enabled: true, ...(data.banner.message ? { message: data.banner.message } : {}) };
   if (type === 'news') fm.linkedin = { publish: false, summary: '' };
-  const out = convertMarkdown([lead, ...rest].join('\n\n'), f);
+  const out = flatAsides(convertMarkdown([lead, ...rest].join('\n\n'), f));
   const dir = { news: 'articles', event: 'events', maintenance: 'maintenance' }[type] ?? 'articles';
   write(path.join(ROOT, 'src/content/news', dir, slug + '.md'), withFrontmatter(fm, out));
   stats.posts++;
@@ -437,7 +410,18 @@ for (const [f, { data, body, title, slug }] of postMeta) {
   const f = path.join(DOCS, 'spike-1/index.md');
   const { data, body } = splitFrontmatter(read(f));
   write(path.join(ROOT, 'src/content/pages/spike-1.md'),
-    withFrontmatter({ title: extractTitle(body) ?? data.title ?? 'Spike-1' }, convertMarkdown(stripFirstH1(body), f)));
+    withFrontmatter({ title: extractTitle(body) ?? data.title ?? 'Spike-1' }, flatAsides(convertMarkdown(stripFirstH1(body), f))));
+}
+
+{
+  const f = path.join(DOCS, 'expertise.md');
+  const { body } = splitFrontmatter(read(f));
+  write(path.join(ROOT, 'src/content/pages/expertise.md'), withFrontmatter({ title: 'Expertise' }, flatAsides(convertMarkdown(stripFirstH1(body), f))));
+  const h = path.join(DOCS, 'hpc-school.md');
+  const school = splitFrontmatter(read(h)).body.split(/^##\s+Past Keynotes/m)[0];
+  const [status, about] = stripFirstH1(school).split(/^#\s+About HPC Schools\s*$/m);
+  write(path.join(ROOT, 'src/content/pages/hpc-school.md'), withFrontmatter({ title: 'HPC School' }, about.trim()));
+  write(path.join(ROOT, 'src/data/generated/school-status.json'), JSON.stringify(status.trim()));
 }
 
 // Authors / speakers / sponsors (blog + knowledge base author lists).
@@ -457,7 +441,7 @@ write(path.join(ROOT, 'src/data/generated/authors.json'), JSON.stringify(authors
   const coverage = (data.coverage ?? []).map((c) => ({
     ...c,
     logo: c.logo ? '/' + c.logo.replace(/^\//, '') : undefined,
-    url: /^https?:/.test(c.url) ? c.url : c.url.replace(/^blog\/\d{4}\//, '/news/'),
+    url: /^https?:/.test(c.url) ? c.url : '/' + c.url.replace(/^\//, ''),
   }));
   write(path.join(ROOT, 'src/data/generated/media.json'), JSON.stringify(coverage, null, 2));
 }

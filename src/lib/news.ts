@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'news'>;
 
-export const postUrl = (p: Post) => `/news/${p.id}/`;
+export const postUrl = (p: Post) => `/blog/${p.data.date.getUTCFullYear()}/${p.id}/`;
 
 /** All posts, newest first (by publication date). */
 export async function allPosts(filter?: (p: Post) => boolean) {

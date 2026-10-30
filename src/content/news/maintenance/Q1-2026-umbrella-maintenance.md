@@ -26,15 +26,13 @@ The TU/e Umbrella HPC Cluster will be undergoing scheduled maintenance, from: **
 The entire cluster will be **offline** during this period. Please make sure your jobs finish before the maintenance
 starts, or that they can safely be interrupted and rerun.
 
-:::danger
+>
+> _All_ running jobs on **Monday 16 February 2026 09:00** will be cancelled/killed!
 
-_All_ running jobs on **Monday 16 February 2026 09:00** will be cancelled/killed!
-:::
-
-:::caution[No Backups!]
-
-There are **no backups** on the HPC cluster — do not use it for archiving. You are responsible for your own data management!
-:::
+> **No Backups!**
+>
+>
+> There are **no backups** on the HPC cluster — do not use it for archiving. You are responsible for your own data management!
 
 ## Impact
 

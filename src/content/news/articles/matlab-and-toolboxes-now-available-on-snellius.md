@@ -22,4 +22,4 @@ around this, in collaboration with SURF and MathWorks.
 
 Please note that for both options (using MATLAB on Snellius, or on a local HPC cluster) no extra costs are involved. All
 of this is included in your campus-wide license. May any questions remain, feel free
-to [contact](/about/) us.
+to [contact](/contact/) us.

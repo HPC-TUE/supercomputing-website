@@ -1,0 +1,15 @@
+---
+import { getEntry, render } from 'astro:content';
+import Portal from '../layouts/Portal.astro';
+import PageHead from '../components/PageHead.astro';
+import Toc from '../components/Toc.astro';
+const page = (await getEntry('pages', 'spike-1'))!;
+const { Content, headings } = await render(page);
+---
+<Portal title="Spike-1" description="Spike-1: TU/e's NVIDIA DGX B200 GPU platform.">
+  <PageHead eyebrow="Platforms" title="Spike-1 GPU Cluster" />
+  <div class="container-x md:mt-10 md:grid md:grid-cols-[13rem_1fr] md:gap-12">
+    <Toc items={headings.filter((h) => h.depth === 2)} />
+    <article class="prose-scc mt-3 min-w-0 max-w-3xl md:mt-0"><Content /></article>
+  </div>
+</Portal>

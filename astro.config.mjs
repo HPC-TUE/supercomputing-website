@@ -11,24 +11,25 @@ import sidebar from './src/data/generated/sidebar.json' with { type: 'json' };
 export default defineConfig({
   site: 'http://localhost:4321',
   devToolbar: { enabled: false },
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   adapter: node({ mode: 'standalone' }),
   integrations: [
     react(),
     keystatic(),
     starlight({
-      title: 'TU/e Supercomputing Center — Docs',
+      title: 'Supercomputing Center',
       logo: { src: './src/assets/brand/logo.svg', replacesTitle: false },
       favicon: '/favicon.ico',
       customCss: ['./src/styles/starlight.css'],
       components: {
         Header: './src/components/docs/DocsHeader.astro',
+        Banner: './src/components/docs/DocsBanner.astro',
       },
       pagination: true,
       disable404Route: true,
       sidebar: [
-        { label: 'Documentation home', slug: 'docs' },
-        { label: 'Umbrella HPC Cluster', items: sidebar },
-        { label: 'Spike-1 (docs.spike.tue.nl)', link: 'https://docs.spike.tue.nl', attrs: { target: '_blank' } },
+        ...sidebar,
+        { label: 'Spike-1 documentation', link: 'https://docs.spike.tue.nl', attrs: { target: '_blank' } },
       ],
     }),
   ],

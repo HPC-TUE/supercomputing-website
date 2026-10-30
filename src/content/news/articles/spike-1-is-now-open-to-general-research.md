@@ -16,7 +16,7 @@ linkedin:
   summary: ""
 ---
 
-**As you [may have read](/news/tue-among-first-to-acquire-nvidias-newest-ai-supercomputer-powered-by-worlds-most-powerful-ai-platform/) before, TU/e is one of the first universities to have access to the NVIDIA DGX B200 system.
+**As you [may have read](/blog/2024/tue-among-first-to-acquire-nvidias-newest-ai-supercomputer-powered-by-worlds-most-powerful-ai-platform/) before, TU/e is one of the first universities to have access to the NVIDIA DGX B200 system.
 The cluster has been tested by different groups and is now _open to all TU/e researcher’s proposal for access_.**
 
 Different departments have invested different amounts proportionally, thus researchers can use the system based on their

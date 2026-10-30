@@ -1,7 +1,7 @@
 ---
 import Portal from '../../layouts/Portal.astro';
 import Icon from '../../components/Icon.astro';
-import { allPosts, fmtDate } from '../../lib/news';
+import { allPosts, fmtDate, postUrl } from '../../lib/news';
 
 export const prerender = false;
 const articles = await allPosts((p) => p.data.type === 'news');
@@ -26,20 +26,20 @@ const live = import.meta.env.LINKEDIN_LIVE === '1';
             <img src={`/og/${p.id}.png`} alt={`LinkedIn preview card for ${p.data.title}`} class="w-full rounded-xl border border-line" loading="lazy" />
             <div class="flex flex-col">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-xs text-white/45">{fmtDate(p.data.date)}</span>
+                <span class="font-mono text-xs text-ink/45">{fmtDate(p.data.date)}</span>
                 <span class:list={['chip', li.publish ? 'text-signal' : '']}>{li.publish ? 'Publish to LinkedIn: on' : 'Publish to LinkedIn: off'}</span>
                 <span class="chip">{li.summary.length} / 3000 characters</span>
               </div>
               <h2 class="mt-2 text-xl">{p.data.title}</h2>
-              <p class="mt-2 whitespace-pre-line text-sm text-white/65">{li.summary || 'No LinkedIn text yet.'}</p>
+              <p class="mt-2 whitespace-pre-line text-sm text-ink/65">{li.summary || 'No LinkedIn text yet.'}</p>
               <div class="mt-auto flex flex-wrap items-center gap-2 pt-4">
                 <a class="btn-ghost" href={`/keystatic/collection/articles/item/${p.id}`}><Icon name="pencil-outline" class="size-4" />Edit in CMS</a>
-                <a class="btn-ghost" href={`/news/${p.id}/`}>View article</a>
+                <a class="btn-ghost" href={postUrl(p)}>View article</a>
                 <button class:list={['btn-primary', !ready && 'pointer-events-none opacity-40']} data-share={p.id} disabled={!ready}>
                   <Icon name="linkedin" class="size-4" />{live ? 'Share to LinkedIn' : 'Share to LinkedIn (dry run)'}
                 </button>
               </div>
-              <pre class="mt-4 hidden max-h-80 overflow-auto rounded-xl bg-ink-2 p-4 text-xs text-white/70" data-result={p.id}></pre>
+              <pre class="mt-4 hidden max-h-80 overflow-auto rounded-xl bg-soft p-4 text-xs text-ink/70" data-result={p.id}></pre>
             </div>
           </li>
         );

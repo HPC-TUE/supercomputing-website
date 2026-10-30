@@ -1,0 +1,10 @@
+---
+/** Shows the maintenance announcement across the documentation, as on the live site. */
+import { upcomingMaintenance, fmtDate, postUrl } from '../../lib/news';
+const now = new Date();
+const next = (await upcomingMaintenance(now)).find((p) => p.data.banner?.enabled);
+---
+{next && (
+  <div class="sl-banner"><a href={postUrl(next)}>{next.data.banner?.message ?? next.data.title}: {fmtDate(next.data.start!)} – {fmtDate(next.data.end!)}</a></div>
+)}
+<style>.sl-banner { background: #c81919; padding: .5rem 1rem; text-align: center; font-weight: 700; } .sl-banner a { color: #fff; }</style>

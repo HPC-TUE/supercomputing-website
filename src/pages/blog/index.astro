@@ -1,0 +1,28 @@
+---
+import Portal from '../../layouts/Portal.astro';
+import PageHead from '../../components/PageHead.astro';
+import NewsItem from '../../components/NewsItem.astro';
+import { allPosts } from '../../lib/news';
+const posts = await allPosts();
+const tabs = [['all', 'All'], ['news', 'News'], ['event', 'Events'], ['maintenance', 'Maintenance']];
+---
+<Portal title="News" description="News, events and maintenance from the TU/e Supercomputing Center.">
+  <PageHead title="News">
+    <p class="mt-2 text-sm font-bold"><a class="text-tue md:text-white md:underline" href="/media/">In the media →</a></p>
+  </PageHead>
+  <div class="container-x">
+    <div role="group" aria-label="Filter" class="sticky top-0 z-20 -mx-4 flex gap-2 overflow-x-auto bg-paper px-4 py-2.5 [scrollbar-width:none] md:top-16 md:mx-0 md:px-0 md:py-4">
+      {tabs.map(([id, label], i) => <button data-filter={id} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-9 shrink-0 rounded-full border border-line bg-white px-4 text-sm font-bold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">{label}</button>)}
+    </div>
+    <ul class="grid gap-2 md:grid-cols-3 md:gap-4" id="posts">
+      {posts.map((p) => <li data-type={p.data.type}><NewsItem post={p} /></li>)}
+    </ul>
+  </div>
+  <script is:inline>
+    (() => {
+      const btns = document.querySelectorAll('[data-filter]'), items = document.querySelectorAll('#posts > li');
+      const set = (f) => { btns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filter === f)); items.forEach((li) => (li.hidden = f !== 'all' && li.dataset.type !== f)); };
+      btns.forEach((b) => b.addEventListener('click', () => set(b.dataset.filter)));
+    })();
+  </script>
+</Portal>

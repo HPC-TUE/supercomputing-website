@@ -4,8 +4,8 @@ slug: updated-experimental-technologies-platform
 type: event
 date: "2024-12-12"
 summary: >-
-  :::caution[New Date] Due to recent events, the Eindhoven University of Technology has postponed the event to January
-  31st, from 12:00 PM to 1:00 PM in Neuron 0.116. Please update your calendars! ::: Join in this lunch session as SURF
+  Due to recent events, the Eindhoven University of Technology has postponed the event to January
+  31st, from 12:00 PM to 1:00 PM in Neuron 0.116. Please update your calendars! Join in this lunch session as SURF
   presents the Experimental Technologies Platform (ETP) to researchers at the TU/e. In…
 image: /blog/events/2025/etp.png
 cover: /blog/events/2025/etp.png
@@ -38,11 +38,11 @@ registration:
   url: https://forms.office.com/e/qgK7MdXm2a
 ---
 
-:::caution[New Date]
-
-Due to [recent events](https://www.tue.nl/cyberattack), the Eindhoven University of Technology has
-postponed the event to **January 31st**, from 12:00 PM to 1:00 PM in **Neuron 0.116**. Please update your calendars!
-:::
+> **New Date**
+>
+>
+> Due to [recent events](https://www.tue.nl/cyberattack), the Eindhoven University of Technology has
+> postponed the event to **January 31st**, from 12:00 PM to 1:00 PM in **Neuron 0.116**. Please update your calendars!
 
 Join in this lunch session as SURF presents the 
 [Experimental Technologies Platform](https://www.surf.nl/en/etp) (ETP) to researchers at the TU/e.

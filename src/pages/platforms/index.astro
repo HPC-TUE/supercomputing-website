@@ -1,63 +1,66 @@
 ---
 import Portal from '../../layouts/Portal.astro';
-import PageHero from '../../components/PageHero.astro';
-import ArchitectureMap from '../../components/islands/ArchitectureMap.tsx';
+import PageHead from '../../components/PageHead.astro';
 import Icon from '../../components/Icon.astro';
-import { platforms, architecture } from '../../data/site';
-
-const tagTone: Record<string, string> = { 'TU/e': 'bg-tue/20 text-tue-soft', National: 'bg-white/10 text-white/80', European: 'bg-white/10 text-white/80' };
+import Status from '../../components/Status.astro';
+import { platforms, quickAccess } from '../../data/site';
+const ext = (h: string) => h.startsWith('http');
 ---
-<Portal title="Platforms" description="Compare the platforms the TU/e Supercomputing Center supports: Umbrella, Spike-1, Snellius and EuroHPC.">
-  <PageHero eyebrow="Platforms" title="From TU/e clusters to European supercomputers"
-    lede="Which platform fits depends on your workload, your data and who you are. Not sure? We advise on the best platform, help with access and paperwork, and help you move up when your research grows." />
+<Portal title="Platforms" description="Compare the compute platforms the TU/e Supercomputing Center supports: Umbrella, Spike-1, Snellius and EuroHPC.">
+  <PageHead title="Platforms" lede="From TU/e clusters to European supercomputers" />
+  <section class="container-x mt-5 md:mt-10">
+    <Status />
+    <p class="mt-5 max-w-3xl text-mute">Which platform fits depends on your workload, your data and who you are. Not sure where your work fits? <a class="text-tue underline" href="/contact/">Get in touch</a>: we advise on the best platform, help with access and paperwork, and help you move up when your research grows.</p>
+  </section>
 
-  <section class="container-x mt-16 grid gap-4 md:grid-cols-2">
-    {platforms.map((p) => (
-      <article class="glass glass-hover flex flex-col p-7">
-        <div class="flex items-center justify-between gap-3">
-          <h2 class="font-display text-2xl text-white">{p.name}</h2>
-          <span class:list={['rounded-full px-3 py-1 text-xs font-bold', tagTone[p.tag]]}>{p.tag}</span>
+  <!-- Desktop: side-by-side comparison -->
+  <section class="container-x mt-8 hidden md:block">
+    <table class="w-full table-fixed border-separate border-spacing-x-3 text-left align-top">
+      <thead><tr><th class="w-24"></th>{platforms.map((p) => (
+        <th class="pb-3 align-bottom"><span class="tag">{p.tag}</span><span class="mt-2 block font-display text-xl">{p.name}</span></th>))}</tr></thead>
+      <tbody class="text-[0.95rem]">
+        {[['What', 'summary'], ['For', 'who'], ['Best for', 'best']].map(([label, k]) => (
+          <tr><th class="border-t border-line py-3 pr-2 align-top text-sm text-mute">{label}</th>
+            {platforms.map((p) => <td class="border-t border-line py-3 align-top">{(p as any)[k]}</td>)}</tr>
+        ))}
+        <tr><th class="border-t border-line py-3 align-top text-sm text-mute">Access</th>
+          {platforms.map((p) => <td class="border-t border-line py-3 align-top"><a class="text-tue underline" href={p.accessHref}>{p.access}</a></td>)}</tr>
+        <tr><th></th>{platforms.map((p) => <td class="pt-3"><a href={p.href} target={ext(p.href) ? '_blank' : undefined} rel="noopener" class="btn-ghost">{p.cta} {ext(p.href) ? '↗' : '→'}</a></td>)}</tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Phone: one platform at a time -->
+  <section class="container-x mt-5 space-y-2 md:hidden">
+    {platforms.map((p, i) => (
+      <details name="platform" open={i === 0} class="card group">
+        <summary class="flex cursor-pointer list-none items-center gap-3 p-3 [&::-webkit-details-marker]:hidden">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-md bg-ink text-white"><Icon name={p.icon} class="size-5.5" /></span>
+          <span class="flex-1 font-display text-[1.05rem]">{p.name}</span><span class="tag">{p.tag}</span>
+          <span class="text-mute transition-transform group-open:rotate-180">▾</span>
+        </summary>
+        <div class="space-y-2.5 border-t border-line p-3 text-[0.97rem]">
+          <p>{p.summary}</p>
+          <p><strong>For:</strong> {p.who}</p>
+          <p><strong>Best for:</strong> {p.best}</p>
+          <p><strong>Access:</strong> <a class="text-tue underline" href={p.accessHref}>{p.access}</a></p>
+          <a href={p.href} target={ext(p.href) ? '_blank' : undefined} rel="noopener" class="btn-primary w-full justify-center">{p.cta} {ext(p.href) ? '↗' : '→'}</a>
         </div>
-        <p class="mt-3 text-white/70">{p.summary}</p>
-        <dl class="mt-6 grid gap-3 text-sm">
-          <div class="grid grid-cols-[6rem_1fr] gap-3"><dt class="font-bold text-white/45">For</dt><dd class="text-white/80">{p.who}</dd></div>
-          <div class="grid grid-cols-[6rem_1fr] gap-3"><dt class="font-bold text-white/45">Best for</dt><dd class="text-white/80">{p.best}</dd></div>
-          <div class="grid grid-cols-[6rem_1fr] gap-3"><dt class="font-bold text-white/45">Access</dt><dd><a class="font-bold text-tue-soft hover:underline" href={p.access.href}>{p.access.label}</a></dd></div>
-        </dl>
-        <a href={p.href} target={p.href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="mt-auto pt-6 text-sm font-bold text-white hover:text-tue-soft">
-          {p.href.startsWith('http') ? 'Visit website ↗' : 'Learn more →'}
-        </a>
-      </article>
+      </details>
     ))}
   </section>
 
-  <section class="container-x mt-24">
-    <p class="eyebrow">System architecture</p>
-    <h2 class="section-title mt-3">How the TU/e platforms fit together</h2>
-    <p class="lede mt-3 max-w-2xl">Click any component to see its specifications — from the login nodes and Slurm on Umbrella to Run:ai and the DGX B200 nodes on Spike-1.</p>
-    <div class="mt-8"><ArchitectureMap client:visible arch={architecture} /></div>
-  </section>
-
-  <section id="quick-access" class="container-x mt-24 scroll-mt-28">
-    <p class="eyebrow">Already have access?</p>
-    <div class="mt-6 grid gap-4 md:grid-cols-2">
-      <div class="glass p-6">
-        <h3 class="flex items-center gap-2 text-lg"><Icon name="umbrella-outline" class="size-5 text-cyan" /> Umbrella</h3>
-        <div class="mt-4 flex flex-wrap gap-2">
-          <a class="btn-primary" href="https://hpc.tue.nl" target="_blank" rel="noopener">Open OnDemand ↗</a>
-          <a class="btn-ghost" href="/docs/umbrella/">Documentation</a>
-          <a class="btn-ghost" href="/docs/umbrella/kb/">Knowledge Base</a>
+  <section id="quick-access" class="container-x section">
+    <h2 class="section-title">Already have access?</h2>
+    <div class="mt-5 grid gap-3 md:mt-7 md:grid-cols-2 md:gap-4">
+      {quickAccess.map((q) => (
+        <div class="card p-4 md:p-6">
+          <h3 class="text-lg">{q.name}</h3>
+          <ul class="mt-2">
+            {q.links.map((l) => <li><a href={l.href} target={ext(l.href) ? '_blank' : undefined} rel="noopener" class="flex min-h-11 items-center justify-between border-t border-line font-bold text-tue first:border-0">{l.label}<span>{ext(l.href) ? '↗' : '→'}</span></a></li>)}
+          </ul>
         </div>
-        <p class="mt-3 text-xs text-white/45">hpc.tue.nl is reachable from the TU/e network or via VPN.</p>
-      </div>
-      <div class="glass p-6">
-        <h3 class="flex items-center gap-2 text-lg"><Icon name="chip" class="size-5 text-tue-soft" /> Spike-1</h3>
-        <div class="mt-4 flex flex-wrap gap-2">
-          <a class="btn-primary" href="https://spike.run.ai" target="_blank" rel="noopener">Run:ai ↗</a>
-          <a class="btn-ghost" href="https://docs.spike.tue.nl" target="_blank" rel="noopener">Documentation ↗</a>
-          <a class="btn-ghost" href="https://docs.spike.tue.nl/llm-hosting/" target="_blank" rel="noopener">Hosted LLMs ↗</a>
-        </div>
-      </div>
+      ))}
     </div>
   </section>
 </Portal>

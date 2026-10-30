@@ -11,17 +11,16 @@ image: /blog/news/2026/ed-gtc-viewing-party.jpg
 cover: /assets/images/backdrops/home.png
 source:
   title: Eindhovens Dagblad
-  url: https://www.ed.nl
+  url: >-
+    https://www.ed.nl/regionale-economie/chipgigant-nvidia-ziet-ook-rol-voor-eindhoven-in-ai-revolutie-de-supercomputer-van-de-tu-e-is-maar-het-begin~afe3d753a/
 linkedin:
   publish: true
   summary: |-
-    "We have a great deal of knowledge, skill and talent here." 💡
+    "We have a great deal of knowledge, skill and talent here."
 
-    The Eindhovens Dagblad wrote about our AI supercomputer and the NVIDIA GTC Viewing Party at TU/e, where 300+ AI professionals gathered in the Blauwe Zaal.
+    The Eindhovens Dagblad wrote about our AI supercomputer and the NVIDIA GTC Viewing Party at TU/e, where more than 300 people gathered in the Blauwe Zaal.
 
-    Compute to compete: from faster cancer detection on CT scans to AI for chip manufacturing, computing power decides who leads in AI.
-
-    #AI #HPC #Supercomputing #TUe #Eindhoven #Brainport
+    #AI #HPC #Supercomputing #TUe #Eindhoven
 ---
 
 **The Eindhovens Dagblad reported on the NVIDIA GTC Viewing Party at TU/e,
@@ -49,13 +48,16 @@ the Eindhovens Dagblad on Wednesday 28 October 2026. Its main points:
 - **Choosing the right battles.** Zoontjens called for a focus on new core technologies where the region and Europe can
   make a difference, rather than competing head-on with the US or China.
 
-The [NVIDIA GTC Viewing Party](/news/nvidia-gtc-viewing-party-at-tue/) was organised by a group of partners
+The [NVIDIA GTC Viewing Party](/blog/2026/nvidia-gtc-viewing-party-at-tue/) was organised by a group of partners
 including TU/e and Prodrive Technologies, which the article also features.
 
-:::note[Source]
-
-Peter Scholtes, “De supercomputer van de TU/e is maar het begin”, *Eindhovens Dagblad*, Wednesday 28 October 2026,
-Regio, page 11.
-:::
+> **Source**
+>
+>
+> Peter Scholtes, “De supercomputer van de TU/e is maar het begin”, *Eindhovens Dagblad*, Wednesday 28 October 2026,
+> Regio, page 11.
+>
+> Read the full article online: [“Chipgigant Nvidia ziet ook rol voor Eindhoven in AI-revolutie: De supercomputer van de
+> TU/e is maar het begin”](https://www.ed.nl/regionale-economie/chipgigant-nvidia-ziet-ook-rol-voor-eindhoven-in-ai-revolutie-de-supercomputer-van-de-tu-e-is-maar-het-begin~afe3d753a/) (ed.nl; a subscription may be required).
 
 More press coverage of the Supercomputing Center is collected on our [In the media](/media/) page.

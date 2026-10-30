@@ -22,15 +22,11 @@ TU/e Umbrella HPC Cluster has a scheduled downtime for maintenance from **Monday
 August 17:00 CET**. The cluster will be unavailable during this time. Please make sure that your jobs are finished before
 the start of the maintenance or that they can continue after they were (hard) killed/cancelled.
 
-:::danger
+>
+> _All_ running Jobs on **Monday 25 August 2025 09:00** will be cancelled!
 
-_All_ running Jobs on **Monday 25 August 2025 09:00** will be cancelled!
-:::
-
-:::caution
-
-There are **no backups** on the HPC cluster — do not use it for archiving. You are responsible for your own data management!
-:::
+>
+> There are **no backups** on the HPC cluster — do not use it for archiving. You are responsible for your own data management!
 
 ---
 

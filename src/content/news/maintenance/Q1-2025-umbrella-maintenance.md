@@ -24,10 +24,8 @@ TU/e Umbrella HPC Cluster has a scheduled downtime for maintenance from **Monday
 March 17:00 CET**. The cluster will be unavailable during this time. Please make sure that your jobs are finished before
 the start of the maintenance or that they can continue after they were (hard) killed/cancelled.
 
-:::danger
-
-_All_ running Jobs on **Monday 3 March 2025 09:00** will be cancelled!
-:::
+>
+> _All_ running Jobs on **Monday 3 March 2025 09:00** will be cancelled!
 
 ## What will happen?
 
@@ -75,13 +73,13 @@ Aside from the downtime, there is no impact expected for the users and jobs star
 - Do not try to use the cluster in any way during the maintenance window.
 - Check if the applications/code that you are using is still able to execute on the new OS after the maintenance.
 
-:::caution[No Backups!]
-
-Data (incl. home directories) in the HPC Cluster is NOT backed up!
-The HPC Cluster is not a solution for archiving your work!
-
-You are _FULLY_ responsible for your own data management!
-:::
+> **No Backups!**
+>
+>
+> Data (incl. home directories) in the HPC Cluster is NOT backed up!
+> The HPC Cluster is not a solution for archiving your work!
+>
+> You are _FULLY_ responsible for your own data management!
 
 ## Questions?
 

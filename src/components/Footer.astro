@@ -1,38 +1,27 @@
 ---
 import { contact, nav } from '../data/site';
-import Icon from './Icon.astro';
-const year = new Date().getFullYear();
 ---
-<footer class="mt-24 border-t border-line bg-ink-2">
-  <div class="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+<footer class="mt-16 bg-ink text-white/70 md:mt-24">
+  <div class="container-x grid gap-8 py-10 text-sm md:grid-cols-[1.5fr_1fr_1fr] md:py-14">
     <div>
-      <div class="flex items-center gap-3">
-        <img src="/brand/logo.svg" alt="" class="h-6" width="48" height="24" />
-        <span class="font-display text-white">Supercomputing Center</span>
+      <div class="flex items-center gap-3 text-white">
+        <img src="/brand/logo.svg" alt="" width="44" height="22" class="h-6 w-auto" loading="lazy" />
+        <span class="font-display text-base">Supercomputing Center</span>
       </div>
-      <p class="mt-4 max-w-sm text-sm text-white/60">Consulting, training and computing power for research and innovation at Eindhoven University of Technology.</p>
-      <p class="mt-6 font-display text-2xl text-white">Compute to Compete.</p>
+      <p class="mt-3 max-w-xs">{contact.address.join(', ')}</p>
     </div>
-    <div class="text-sm">
-      <p class="eyebrow mb-4">Explore</p>
-      <ul class="space-y-2">{nav.map((n) => <li><a class="text-white/70 hover:text-white" href={n.href}>{n.label}</a></li>)}<li><a class="text-white/70 hover:text-white" href="/media/">In the media</a></li></ul>
-    </div>
-    <div class="text-sm">
-      <p class="eyebrow mb-4">Contact</p>
-      <ul class="space-y-2 text-white/70">
-        <li class="flex gap-2"><Icon name="email-outline" class="size-4 shrink-0 mt-0.5" /><a href={`mailto:${contact.email}`} class="hover:text-white">{contact.email}</a></li>
-        <li class="flex gap-2"><Icon name="phone-outline" class="size-4 shrink-0 mt-0.5" />{contact.phone}</li>
-        <li class="flex gap-2"><Icon name="map-marker-outline" class="size-4 shrink-0 mt-0.5" /><span>{contact.address.join(', ')}</span></li>
-      </ul>
-    </div>
+    <ul class="hidden space-y-1.5 md:block">{nav.map((n) => <li><a class="hover:text-white" href={n.href}>{n.label}</a></li>)}</ul>
+    <ul class="space-y-1.5">
+      <li><a class="hover:text-white" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+      <li><a class="hover:text-white" href={`tel:${contact.tel}`}>{contact.phone}</a></li>
+      <li><a class="hover:text-white" href="https://www.linkedin.com/in/supercomputing/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
   </div>
-  <div class="border-t border-line">
-    <div class="container-x flex flex-wrap items-center gap-x-5 gap-y-2 py-5 text-xs text-white/45">
-      <span>© {year} TU/e Supercomputing Center · Eindhoven University of Technology</span>
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-wrap gap-x-5 gap-y-1 py-4 text-xs text-white/50">
+      <span>© {new Date().getFullYear()} TU/e Supercomputing Center · Eindhoven University of Technology</span>
       <a class="hover:text-white" href="https://www.tue.nl/en/our-university/about-the-university/support-services/library-and-information-services/privacy" target="_blank" rel="noopener">Privacy</a>
       <a class="hover:text-white" href="https://www.tue.nl/en/storage/disclaimer" target="_blank" rel="noopener">Disclaimer</a>
-      <a class="hover:text-white" href="/design-system/">Design system</a>
-      <span class="ml-auto rounded bg-tue/15 px-2 py-0.5 font-bold text-tue-soft">Local prototype — not the live site</span>
     </div>
   </div>
 </footer>

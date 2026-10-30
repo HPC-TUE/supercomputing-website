@@ -283,8 +283,9 @@ for (const f of postFiles) {
 }
 
 for (const f of docFiles) {
-  // Draft pages stay out of the sidebar but are public on the live site, so their URLs are kept.
+  // Drafts stay unpublished, except this page: it is marked draft but public on the live site.
   const { data, body } = splitFrontmatter(read(f));
+  if (data.draft && !f.endsWith('recipes/ansys-workbench.md')) continue;
   const title = data.title ?? extractTitle(body) ?? path.basename(f, '.md');
   const h1 = extractTitle(body);
   const fm = { title: h1 && data.title && h1 !== data.title ? h1 : title, slug: docSlug(f) };

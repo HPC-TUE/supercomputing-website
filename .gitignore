@@ -4,5 +4,6 @@ dist/
 .env
 .env.*
 !.env.example
-.linkedin-outbox/
 .DS_Store
+source-assets/
+/*.png

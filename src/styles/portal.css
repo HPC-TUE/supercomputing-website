@@ -102,6 +102,9 @@
   .prose-scc pre { @apply overflow-x-auto rounded-lg border border-line bg-panel p-4 text-sm; }
   .prose-scc pre code { @apply bg-transparent p-0; }
   .prose-scc img { @apply h-auto max-w-full rounded-lg; }
+  /* Links in topic text stay quiet; a page of red underlines competes with the headings. */
+  .topic-text a { color: var(--color-fg); text-decoration: underline; text-decoration-color: rgb(255 255 255 / .3); text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+  .topic-text a:hover { color: var(--color-hot); text-decoration-color: currentColor; }
   .prose-scc details { @apply card p-4; }
   .prose-scc summary { @apply cursor-pointer font-bold; }
 

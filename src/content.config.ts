@@ -19,7 +19,7 @@ const news = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdoc}',
     base: './src/content/news',
-    generateId: ({ entry, data }) => String(data.slug ?? entry.replace(/^.*\//, '').replace(/\.\w+$/, '')),
+    generateId: ({ entry, data }) => String(data.slug || entry.replace(/^.*\//, '').replace(/\.\w+$/, '')),
   }),
   schema: z.object({
     title: z.string(),
@@ -41,7 +41,6 @@ const news = defineCollection({
     schedule: z.array(scheduleItem.extend({ schedule: z.array(scheduleItem).optional() })).default([]),
     registration: z.object({ title: z.string(), url: z.string() }).optional(),
     banner: z.object({ enabled: z.boolean(), message: z.string().optional() }).optional(),
-    // Social syndication (articles only): see src/pages/api/syndicate-linkedin.ts
     linkedin: z.object({ publish: z.boolean().default(false), summary: z.string().default('') }).optional(),
   }),
 });

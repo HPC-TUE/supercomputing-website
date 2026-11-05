@@ -63,6 +63,20 @@
     "group": "Supercomputing Center"
   },
   {
+    "name": "Yujing Mark Jiang",
+    "role": "Machine Learning Engineer",
+    "photo": "/assets/images/people/y.m.jiang.webp",
+    "linkedin": "https://www.linkedin.com/in/markjiang1/",
+    "group": "Supercomputing Center"
+  },
+  {
+    "name": "Michał Czaplicki",
+    "role": "Machine Learning Engineer",
+    "photo": "/assets/images/people/m.czaplicki.webp",
+    "linkedin": "https://www.linkedin.com/in/michalczplck/",
+    "group": "Supercomputing Center"
+  },
+  {
     "name": "Nick Brummans",
     "role": "Product Owner AI",
     "photo": "/assets/images/people/n.brummans.png",
@@ -74,6 +88,13 @@
     "role": "Machine Learning Engineer",
     "photo": "/assets/images/people/s.ganjoo.jpg",
     "linkedin": "https://www.linkedin.com/in/siddharthganjoo/",
+    "group": "Supercomputing Brabant"
+  },
+  {
+    "name": "Koen Botermans",
+    "role": "Machine Learning Engineer",
+    "photo": "/assets/images/people/k.botermans.webp",
+    "linkedin": "https://www.linkedin.com/in/koen-botermans-552933209/",
     "group": "Supercomputing Brabant"
   }
 ]

@@ -1,25 +1,16 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import react from '@astrojs/react';
-import node from '@astrojs/node';
-import keystatic from '@keystatic/astro';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import sidebar from './src/data/generated/sidebar.json' with { type: 'json' };
-
-// The CMS exists during local development only; it is not part of a production build.
-const isDev = process.argv.includes('dev');
 
 export default defineConfig({
   site: 'https://supercomputing.tue.nl',
   devToolbar: { enabled: false },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  adapter: node({ mode: 'standalone' }),
   integrations: [
-    react(),
-    ...(isDev ? [keystatic()] : []),
-    sitemap({ filter: (page) => !/\/(admin|keystatic|404)\b/.test(page) }),
+    sitemap({ filter: (page) => !/\/(admin|404)\b/.test(page) }),
     starlight({
       title: 'Supercomputing Center',
       // The docs open in the portal's dark theme; the theme switch still works.

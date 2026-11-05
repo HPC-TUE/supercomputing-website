@@ -1,15 +1,38 @@
 ---
-import { getEntry, render } from 'astro:content';
 import Portal from '../layouts/Portal.astro';
 import PageHead from '../components/PageHead.astro';
-import Toc from '../components/Toc.astro';
-const page = (await getEntry('pages', 'expertise'))!;
-const { Content, headings } = await render(page);
+import Icon from '../components/Icon.astro';
+import { topics } from '../data/expertise';
+const icons = ['server-network', 'brain', 'cube-scan', 'atom'];
 ---
 <Portal title="Expertise" description="The TU/e Supercomputing Center supports research in high-performance computing, AI and large language models, simulation and quantum computing.">
-  <PageHead title="Expertise" />
-  <div class="container-x md:mt-10 md:grid md:grid-cols-[13rem_1fr] md:gap-12">
-    <Toc items={headings.filter((h) => h.depth === 2)} />
-    <article class="prose-scc mt-3 min-w-0 max-w-3xl md:mt-0"><Content /></article>
+  <PageHead title="Expertise" lede="We support research across four main topics. For each, we offer advice, hands-on support, training and a route to the right compute infrastructure." />
+
+  <div class="container-x mt-4 md:mt-8">
+    {topics.map((t, i) => (
+      <section id={t.id} class:list={['grid scroll-mt-28 gap-5 py-9 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:py-16', i > 0 && 'border-t border-line']}>
+        <div>
+          <span class="flex size-11 items-center justify-center rounded-xl bg-tue/15 text-hot"><Icon name={icons[i]} class="size-6" /></span>
+          <h2 class="section-title mt-4">{t.title}</h2>
+          <p class="mt-3 max-w-md text-mute">{t.text}</p>
+        </div>
+        <dl class="space-y-5 md:space-y-6 md:pt-1">
+          {t.items.map((item) => (
+            <div>
+              <dt class="font-display text-[1.05rem] text-white md:text-lg">{item.label}</dt>
+              <dd class="topic-text mt-1 text-mute" set:html={item.html} />
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+
+    <div class="mt-4 flex flex-col items-start gap-4 border-t border-line pt-10 md:flex-row md:items-center md:justify-between md:pt-14">
+      <div>
+        <h2 class="section-title">Not sure where your work fits?</h2>
+        <p class="mt-2 text-mute">We will connect you with the right expert.</p>
+      </div>
+      <a href="/contact/" class="btn-primary shrink-0">Get in touch</a>
+    </div>
   </div>
 </Portal>

@@ -1,0 +1,177 @@
+# Website editor (Sveltia CMS) at /admin/. Every save is a commit to `main`;
+# once publishing is switched on, GitHub Actions rebuilds and publishes the site (see README).
+backend:
+  name: github
+  repo: siddharthganjoo/supercomputing-website # Update if the repository moves (e.g. to hpc-tue)
+  branch: main
+  # base_url: https://scc-cms-auth.<account>.workers.dev # TODO: "Sign in with GitHub" needs this, see README
+  commit_messages:
+    create: 'Add {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    delete: 'Remove {{collection}} “{{slug}}”'
+    uploadMedia: 'Upload “{{path}}”'
+    deleteMedia: 'Remove “{{path}}”'
+
+site_url: https://supercomputing.tue.nl
+display_url: https://supercomputing.tue.nl
+logo_url: /favicon.ico
+media_folder: public/blog/uploads
+public_folder: /blog/uploads
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: news
+    label: News
+    label_singular: News article
+    description: News articles shown on the homepage and under News & Events.
+    folder: src/content/news/articles
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
+    summary: '{{date}} · {{title}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Type, name: type, widget: hidden, default: news }
+      - &date { label: Publication date, name: date, widget: datetime, type: date, format: 'YYYY-MM-DD', default: '{{now}}' }
+      - &summary { label: Summary, name: summary, widget: text, required: false, hint: One or two sentences shown on cards and in previews. }
+      - &image { label: Card image, name: image, widget: image, required: false, hint: Shown on news cards. Landscape works best. }
+      - &cover { label: Header image, name: cover, widget: image, required: false, hint: Wide image at the top of the page. Leave empty to use the card image. }
+      - &slug { label: Web address, name: slug, widget: string, required: false, hint: 'Last part of the page address. Leave empty to use the title. Do not change it after publishing: old links would break.', pattern: ['^[A-Za-z0-9-]*$', 'Use letters, numbers and hyphens only'] }
+      - &authors { label: Authors, name: authors, widget: list, required: false, hint: 'Team IDs such as r.j.zoontjens (see the team list in src/data/generated/authors.json).' }
+      - label: Original source
+        name: source
+        widget: object
+        required: false
+        collapsed: true
+        hint: Fill this in when the article was first published elsewhere, for example on tue.nl.
+        fields:
+          - { label: Name, name: title, widget: string, required: false }
+          - { label: Link, name: url, widget: string, required: false }
+      - &body { label: Text, name: body, widget: markdown }
+
+  - name: events
+    label: Events
+    label_singular: Event
+    description: Workshops, HPC Schools and other events.
+    folder: src/content/news/events
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: { fields: [start, title], default: { field: start, direction: descending } }
+    summary: '{{start | date(''YYYY-MM-DD'')}} · {{title}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Type, name: type, widget: hidden, default: event }
+      - *date
+      - &start { label: Starts, name: start, widget: datetime, format: 'YYYY-MM-DD[T]HH:mm' }
+      - &end { label: Ends, name: end, widget: datetime, format: 'YYYY-MM-DD[T]HH:mm' }
+      - { label: Location, name: location, widget: string, required: false }
+      - *summary
+      - *image
+      - *cover
+      - &categories { label: Categories, name: categories, widget: list, required: false, hint: 'For example: Workshop, HPC School' }
+      - label: Registration button
+        name: registration
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Button text, name: title, widget: string, default: Register }
+          - { label: Registration link, name: url, widget: string }
+      - { label: Price (EUR), name: price, widget: number, value_type: int, required: false, default: 0 }
+      - { label: Speakers, name: speakers, widget: list, required: false, hint: 'Team IDs such as f.toschi (see src/data/generated/authors.json).' }
+      - { label: Sponsors, name: sponsors, widget: list, required: false, hint: 'Partner IDs such as surf.nl' }
+      - { label: HPC School style, name: scheme, widget: select, required: false, options: [autumn, spring], hint: Only for HPC Schools. }
+      - label: Programme
+        name: schedule
+        widget: list
+        required: false
+        collapsed: true
+        minimize_collapsed: true
+        summary: '{{fields.title}}'
+        fields:
+          - { label: Session, name: title, widget: string, required: false }
+          - { label: Description, name: description, widget: text, required: false }
+          - { <<: *start, required: false }
+          - { <<: *end, required: false }
+          - { label: Room, name: location, widget: string, required: false }
+          - { label: Speakers, name: speakers, widget: list, required: false }
+          - label: Parts of this session
+            name: schedule
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{fields.title}}'
+            fields:
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Description, name: description, widget: text, required: false }
+              - { <<: *start, required: false }
+              - { <<: *end, required: false }
+              - { label: Icon, name: icon, widget: string, required: false, hint: 'For a break use food-fork-drink' }
+              - { label: Room, name: location, widget: string, required: false }
+              - { label: Speakers, name: speakers, widget: list, required: false }
+      - *slug
+      - *authors
+      - *body
+
+  - name: maintenance
+    label: Maintenance
+    label_singular: Maintenance window
+    description: Planned downtime. Turn on the banner to warn users on the documentation pages.
+    folder: src/content/news/maintenance
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: { fields: [start, title], default: { field: start, direction: descending } }
+    summary: '{{start | date(''YYYY-MM-DD'')}} · {{title}}'
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Type, name: type, widget: hidden, default: maintenance }
+      - *date
+      - *start
+      - *end
+      - *summary
+      - label: Banner
+        name: banner
+        widget: object
+        required: false
+        fields:
+          - { label: Show banner on the documentation, name: enabled, widget: boolean, default: true }
+          - { label: Banner text, name: message, widget: string, required: false, hint: Leave empty for the standard text. }
+      - *image
+      - *categories
+      - *slug
+      - *authors
+      - *body
+
+  - name: team
+    label: Team
+    description: People on the Contact page, in the order shown.
+    files:
+      - name: team
+        label: Meet the team
+        file: src/data/generated/team.json
+        fields:
+          - label: People
+            name: people
+            widget: list
+            root: true
+            summary: '{{fields.name}} · {{fields.role}}'
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Photo, name: photo, widget: image, required: false, media_folder: /public/assets/images/people, public_folder: /assets/images/people, hint: Square photo. Without one the card shows initials. }
+              - { label: LinkedIn, name: linkedin, widget: string, required: false }
+              - { label: Team, name: group, widget: select, options: [Supercomputing Center, Supercomputing Brabant], default: Supercomputing Center }
+
+  - name: pages
+    label: Pages
+    description: Longer pages written as text.
+    files:
+      - name: spike-1
+        label: Spike-1
+        file: src/content/pages/spike-1.md
+        fields: [{ label: Title, name: title, widget: string }, *body]
+      - name: hpc-school
+        label: HPC School
+        file: src/content/pages/hpc-school.md
+        fields: [{ label: Title, name: title, widget: string }, *body]

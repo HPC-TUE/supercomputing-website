@@ -2,7 +2,7 @@
 # once publishing is switched on, GitHub Actions rebuilds and publishes the site (see README).
 backend:
   name: github
-  repo: siddharthganjoo/supercomputing-website # Update if the repository moves (e.g. to hpc-tue)
+  repo: HPC-TUE/supercomputing-website # Update if the repository is renamed or moved
   branch: main
   # base_url: https://scc-cms-auth.<account>.workers.dev # TODO: "Sign in with GitHub" needs this, see README
   commit_messages:

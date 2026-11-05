@@ -2,7 +2,7 @@
 
 The new website for the TU/e Supercomputing Center (SCC): the portal (home, platforms, expertise, training, news, contact) and the Umbrella HPC documentation, in one site.
 
-**Status: not published yet.** It is meant to replace the current site at `https://supercomputing.tue.nl` (GitHub Pages under `hpc-tue`). Nothing in this repository publishes anything until someone runs the steps in [Going live](#going-live).
+**Status: not published yet.** It is meant to replace the current site at `https://supercomputing.tue.nl` (GitHub Pages under `HPC-TUE`). Nothing in this repository publishes anything until someone runs the steps in [Going live](#going-live).
 
 ---
 
@@ -195,8 +195,8 @@ These are edited in code; the files are short and commented.
 
 Everything is prepared; these steps switch it on.
 
-1. **Repository.** Ideally move or copy this repository into the `hpc-tue` organisation. If its name or owner changes, update `backend.repo` in `public/admin/config.yml`.
-2. **GitHub Pages.** Settings → Pages → Source: **GitHub Actions**. Custom domain: `supercomputing.tue.nl`, and tick **Enforce HTTPS**. The domain is currently used by the old site's repository under `hpc-tue`: remove it there first (a domain can belong to one Pages site at a time). DNS already points to GitHub Pages, so it needs no change.
+1. **Repository.** This repository is `HPC-TUE/supercomputing-website` (private). If its name or owner changes, update `backend.repo` in `public/admin/config.yml`. GitHub Pages on a private repository needs a paid GitHub plan for the organisation; otherwise make the repository public first.
+2. **GitHub Pages.** Settings → Pages → Source: **GitHub Actions**. Custom domain: `supercomputing.tue.nl`, and tick **Enforce HTTPS**. The domain is currently used by the old site's repository under `HPC-TUE`: remove it there first (a domain can belong to one Pages site at a time). DNS already points to GitHub Pages, so it needs no change.
 3. **Publish automatically.** In `.github/workflows/deploy.yml`, add the push trigger so every change (including editor saves) is published:
 
    ```yaml

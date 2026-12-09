@@ -1,21 +1,63 @@
 ---
-import { getEntry, render } from 'astro:content';
-import Portal from '../layouts/Portal.astro';
+import PlatformPage from '../components/platform/PlatformPage.astro';
 import DgxShowcase from '../components/DgxShowcase.astro';
-import PageHead from '../components/PageHead.astro';
-import Toc from '../components/Toc.astro';
-const page = (await getEntry('pages', 'spike-1'))!;
-const { Content, headings } = await render(page);
+const apply = 'https://tue.topdesk.net/tas/public/ssp/content/serviceflow?unid=93e8b8b00471499593597171aaddaf34';
+const contact = 'https://tue.topdesk.net/tas/public/ssp/content/detail/service?unid=eb5df64a462d462da58051df1095be64';
 ---
-<Portal title="Spike-1" description="Spike-1: TU/e's NVIDIA DGX B200 GPU system for large AI workloads, for TU/e researchers and students.">
-  <PageHead title="Spike-1 GPU Cluster" lede="TU/e's NVIDIA DGX B200 system for large AI workloads" />
-  <div class="container-x mt-6 flex flex-wrap gap-3 md:mt-8">
-    <a href="https://docs.spike.tue.nl" target="_blank" rel="noopener" class="btn-primary">Spike documentation ↗</a>
-    <a href="#how-to-apply" class="btn-ghost">How to apply</a>
-    <a href="https://spike.run.ai" target="_blank" rel="noopener" class="btn-ghost">Run:ai ↗</a>
-  </div>
-  <div class="container-x mt-6 md:mt-10">
-  <div class="dgx-pair">
+<PlatformPage
+  title="Spike-1 GPU Cluster"
+  description="Spike-1: TU/e's NVIDIA DGX B200 GPU system for large AI workloads, for TU/e researchers and students."
+  lede="TU/e's NVIDIA DGX B200 system for large AI workloads"
+  actions={[
+    { label: 'Spike documentation', href: 'https://docs.spike.tue.nl' },
+    { label: 'How to apply', href: '#get-started' },
+    { label: 'Run:ai', href: 'https://spike.run.ai' },
+  ]}
+  stats={[
+    { value: '32', label: 'NVIDIA B200 GPUs' },
+    { value: '4', label: 'DGX B200 servers' },
+    { value: '1.4 TB', label: 'GPU memory per server' },
+    { value: '250 TB', label: 'fast DDN storage' },
+  ]}
+  intro="Spike-1 is TU/e's most powerful GPU system, for AI research that needs a lot of GPU power or memory. You run your work in containers, Run:ai schedules them on the GPUs, and our AI engineers help you from your first workload onwards."
+  goodFor={[
+    { icon: 'brain', title: 'Large-scale AI training', text: 'Train across several GPUs or servers, with the NVIDIA AI Enterprise software.' },
+    { icon: 'memory', title: 'Very large models', text: 'Workloads that need more GPU memory than other systems offer, and Blackwell features such as FP4.' },
+    { icon: 'account-tie-voice', title: 'Hosted language models', text: 'Use open, sovereign LLMs running on Spike-1 through an OpenAI-compatible API.' },
+  ]}
+  compareTitle="Spike-1 and Spike-A"
+  compareText="Both are hosted and run at TU/e, but they are separate systems for different users."
+  compare={[
+    { name: 'Spike-1', current: true, tag: 'TU/e', rows: [
+      ['For', 'TU/e researchers and students'],
+      ['Hardware', '4 NVIDIA DGX B200 servers, 32 GPUs'],
+      ['Provided by', 'TU/e Supercomputing Center'],
+      ['Access', 'Apply as a TU/e researcher'],
+    ] },
+    { name: 'Spike-A', tag: 'Companies', rows: [
+      ['For', 'Companies and organisations, mainly in Brabant'],
+      ['Hardware', 'NVIDIA DGX B300 servers'],
+      ['Provided by', 'Supercomputing Brabant, with TU/e'],
+      ['Access', 'Through Supercomputing Brabant'],
+    ], link: { label: 'Supercomputing Brabant', href: 'https://www.supercomputingbrabant.nl' } },
+  ]}
+  steps={[
+    { title: 'Check the fit', text: 'Spike-1 is for work that needs this hardware. Runs fine on one GPU? Start on Umbrella or Snellius.', link: { label: 'About Umbrella', href: '/umbrella/' } },
+    { title: 'Apply', text: 'Fill in the Spike-1 request form in TopDesk. Open to these TU/e departments and institutes:', chips: ['EAISI', 'M&CS', 'EE', 'BME', 'ME', 'ID', 'CE', 'IEIS', 'EHCI'], link: { label: 'Request form', href: apply } },
+    { title: 'Intake and onboarding', text: 'An AI engineer discusses your project with you and helps you run your first containers.', link: { label: 'Contact us', href: contact } },
+  ]}
+  notes={[
+    { title: 'Access is for a fixed period.', text: 'Afterwards your access, data and workloads are deleted, so plan where you keep your results.' },
+    { title: 'No personal or live user data.', text: 'Only anonymised or pseudonymised data, nothing above "high" classification. Ask your data steward.' },
+  ]}
+  docs={{
+    title: 'Everything else is in the Spike documentation',
+    text: 'Building containers, submitting workloads in Run:ai, storage and the hosted LLMs.',
+    link: { label: 'docs.spike.tue.nl', href: 'https://docs.spike.tue.nl' },
+    extra: [{ label: 'Hosted LLMs', href: 'https://docs.spike.tue.nl/llm-hosting/' }, { label: 'LLM announcement', href: '/blog/2026/spike-1-provides-sota-sovereign-llms-access-to-all-tue-researchers/' }],
+  }}
+>
+  <div slot="visual" class="dgx-pair">
     <DgxShowcase chip="b200" label="3D model of a rack holding the four NVIDIA DGX B200 nodes of Spike-1. Drag to rotate." note="NVIDIA B200: two dies working as one GPU, with 208 billion transistors and HBM3e memory. Each node holds 8, with 1,440 GB of GPU memory in total. Simplified drawing.">
       <Fragment slot="title"><p class="font-display text-xl text-white">Spike-1</p></Fragment>
     </DgxShowcase>
@@ -23,9 +65,4 @@ const { Content, headings } = await render(page);
       <Fragment slot="title"><p class="font-display text-xl text-white">Spike-A</p></Fragment>
     </DgxShowcase>
   </div>
-  </div>
-  <div class="container-x md:mt-10 md:grid md:grid-cols-[13rem_1fr] md:gap-12">
-    <Toc items={headings.filter((h) => h.depth === 2)} />
-    <article class="prose-scc mt-3 min-w-0 max-w-3xl md:mt-0"><Content /></article>
-  </div>
-</Portal>
+</PlatformPage>

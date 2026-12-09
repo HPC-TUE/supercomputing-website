@@ -1,26 +1,63 @@
 ---
-import { getEntry, render } from 'astro:content';
-import Portal from '../layouts/Portal.astro';
-import PageHead from '../components/PageHead.astro';
-import Toc from '../components/Toc.astro';
+import PlatformPage from '../components/platform/PlatformPage.astro';
 import UmbrellaGpus from '../components/UmbrellaGpus.astro';
-const page = (await getEntry('pages', 'umbrella'))!;
-const { Content, headings } = await render(page);
+const topdesk = 'https://tue.topdesk.net/tas/public/ssp/content/serviceflow?unid=a745121fa0ab45f2b24aaaf64060760f';
 ---
-<Portal title="Umbrella HPC Cluster" description="Umbrella: TU/e's central HPC cluster for simulations, data analysis and GPU work, open to everyone with a TU/e account.">
-  <PageHead title="Umbrella HPC Cluster" lede="TU/e's central cluster, open to everyone with a TU/e account" />
-  <div class="container-x mt-6 flex flex-wrap gap-3 md:mt-8">
-    <a href="/documentation/" class="btn-primary">Umbrella documentation →</a>
-    <a href="#how-to-get-access" class="btn-ghost">Get an account</a>
-    <a href="https://hpc.tue.nl" target="_blank" rel="noopener" class="btn-ghost">Open OnDemand ↗</a>
-  </div>
-  <div class="container-x mt-8 md:mt-10 md:grid md:grid-cols-[13rem_1fr] md:gap-12">
-    <Toc items={headings.filter((h) => h.depth === 2)} />
-    <article class="prose-scc mt-3 min-w-0 max-w-3xl md:mt-0"><Content /></article>
-  </div>
-  <section class="container-x section">
-    <UmbrellaGpus>
-      <h2 slot="title" class="section-title text-center">GPUs on Umbrella</h2>
-    </UmbrellaGpus>
-  </section>
-</Portal>
+<PlatformPage
+  title="Umbrella HPC Cluster"
+  description="Umbrella: TU/e's central HPC cluster for simulations, data analysis and GPU work, open to everyone with a TU/e account."
+  lede="TU/e's central cluster, open to everyone with a TU/e account"
+  actions={[
+    { label: 'Umbrella documentation', href: '/documentation/' },
+    { label: 'Get an account', href: '#get-started' },
+    { label: 'Open OnDemand', href: 'https://hpc.tue.nl' },
+  ]}
+  stats={[
+    { value: '~120', label: 'GPUs across the cluster' },
+    { value: '1,056', label: 'CPU threads open to everyone' },
+    { value: '9', label: 'departments with their own nodes' },
+    { value: '1', label: 'TU/e account is all you need' },
+  ]}
+  intro="Umbrella brings together CPU and GPU servers bought by TU/e departments, run as one cluster by the Supercomputing Center. Submit batch jobs with Slurm, or work in your browser with Open OnDemand."
+  goodFor={[
+    { icon: 'atom', title: 'Simulations', text: 'Run CPU-heavy models and parameter sweeps as Slurm batch jobs.' },
+    { icon: 'pulse', title: 'Data analysis', text: 'Process large datasets with Python, R, MATLAB and hundreds of other software modules.' },
+    { icon: 'laptop', title: 'Interactive work', text: 'Jupyter, desktops and apps in your browser through Open OnDemand, with GPUs when you need them.' },
+  ]}
+  compareTitle="Umbrella or Spike-1?"
+  compareText="TU/e has two clusters for research. Most projects start on Umbrella and move to Spike-1 when they need much more GPU power."
+  compare={[
+    { name: 'Umbrella', current: true, tag: 'TU/e', rows: [
+      ['What', 'General-purpose cluster with CPU and GPU nodes'],
+      ['Best for', 'Simulations, data analysis, everyday GPU work'],
+      ['How', 'Slurm jobs, software modules, Open OnDemand'],
+      ['Who', 'Everyone with a TU/e account'],
+    ] },
+    { name: 'Spike-1', tag: 'TU/e', rows: [
+      ['What', 'NVIDIA DGX B200 system with 32 GPUs'],
+      ['Best for', 'Large-scale AI training, very large models'],
+      ['How', 'Containers scheduled by Run:ai'],
+      ['Who', 'TU/e researchers, after an application'],
+    ], link: { label: 'About Spike-1', href: '/spike-1/' } },
+  ]}
+  steps={[
+    { title: 'Ask your supervisor', text: 'You need their permission to get an account.' },
+    { title: 'Request an account', text: 'Fill in the form in TopDesk. An administrator sets up your account.', link: { label: 'Request form', href: topdesk } },
+    { title: 'Log in', text: 'Use hpc.tue.nl in your browser, or SSH. The documentation walks you through it.', link: { label: 'Getting started', href: '/documentation/steps/access/' } },
+  ]}
+  notes={[
+    { title: 'Nothing is backed up.', text: 'Keep your own copies of anything important, including your home directory.' },
+    { title: 'Accounts last one year.', text: 'Renew in time: an expired account is removed together with its data.' },
+    { title: 'No high-classified data.', text: 'Ask a data steward if you are unsure.', link: { label: 'Policies', href: '/documentation/policies/' } },
+  ]}
+  docs={{
+    title: 'Everything else is in the Umbrella documentation',
+    text: 'Logging in, submitting jobs, software, storage, data transfer and the full hardware list per department.',
+    link: { label: 'Umbrella documentation', href: '/documentation/' },
+    extra: [{ label: 'Technical specifications', href: '/documentation/specifications/' }, { label: 'Knowledge base', href: '/documentation/kb/' }],
+  }}
+>
+  <UmbrellaGpus slot="visual">
+    <h2 slot="title" class="section-title text-center">GPUs on Umbrella</h2>
+  </UmbrellaGpus>
+</PlatformPage>

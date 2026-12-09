@@ -167,10 +167,6 @@ collections:
     label: Pages
     description: Longer pages written as text.
     files:
-      - name: spike-1
-        label: Spike-1
-        file: src/content/pages/spike-1.md
-        fields: [{ label: Title, name: title, widget: string }, *body]
       - name: hpc-school
         label: HPC School
         file: src/content/pages/hpc-school.md

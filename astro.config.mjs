@@ -8,6 +8,30 @@ import sidebar from './src/data/generated/sidebar.json' with { type: 'json' };
 export default defineConfig({
   site: 'https://supercomputing.tue.nl',
   devToolbar: { enabled: false },
+  // Old addresses from the MkDocs site, so existing links and bookmarks keep working.
+  redirects: {
+    '/umbrella': '/platforms/',
+    '/events': '/blog/',
+    '/documentation/introduction': '/documentation/',
+    '/documentation/departments/MCS': '/documentation/departments/mcs/',
+    '/documentation/departments/MCS/gpu': '/documentation/departments/mcs/gpu/',
+    '/documentation/departments/MCS/hpc': '/documentation/departments/mcs/hpc/',
+    '/documentation/departments/MCS/mastodont': '/documentation/departments/mcs/mastodont/',
+    '/documentation/departments/MCS/virtual_machines': '/documentation/departments/mcs/virtual_machines/',
+    '/documentation/kb/umbrella/1': '/documentation/kb/articles/umbrella/1-resolving-login-issues/',
+    '/documentation/kb/jupyter/4': '/documentation/kb/articles/umbrella/4-jupyterlab-extension/',
+    '/documentation/kb/abaqus/5': '/documentation/kb/articles/umbrella/5-abaqus-licensing/',
+    '/documentation/kb/slurm/6': '/documentation/kb/articles/umbrella/6-memory-requirement/',
+    '/documentation/kb/slurm/7': '/documentation/kb/articles/umbrella/7-job-runtime/',
+    '/documentation/kb/software/8': '/documentation/kb/articles/umbrella/8-how-to-install-software/',
+    '/documentation/kb/software/9': '/documentation/kb/articles/umbrella/9-removal-of-old-modules/',
+    ...Object.fromEntries(['software', 'umbrella', 'slurm', 'account', 'abaqus', 'jupyter']
+      .map((c) => [`/documentation/kb/category/${c}`, '/documentation/kb/'])),
+    ...Object.fromEntries(['2023', '2024', '2025', '2026'].map((y) => [`/blog/archive/${y}`, '/blog/'])),
+    ...Object.fromEntries(['workshop', 'hpc-school', 'umbrella', 'training']
+      .map((c) => [`/blog/category/${c}`, '/blog/'])),
+    ...Object.fromEntries(['2', '3', '4'].map((n) => [`/blog/page/${n}`, '/blog/'])),
+  },
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
     sitemap({ filter: (page) => !/\/(admin|404)\b/.test(page) }),

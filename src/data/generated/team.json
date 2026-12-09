@@ -1,16 +1,9 @@
 [
   {
     "name": "Richard Zoontjens",
-    "role": "Lead",
+    "role": "Strategic Lead",
     "photo": "/assets/images/people/r.j.zoontjens.png",
     "linkedin": "https://www.linkedin.com/in/richardzoontjens/",
-    "group": "Supercomputing Center"
-  },
-  {
-    "name": "Han Verbiesen",
-    "role": "Service Manager",
-    "photo": "/assets/images/people/j.h.m.verbiesen.png",
-    "linkedin": "https://www.linkedin.com/in/han-verbiesen-b637435/",
     "group": "Supercomputing Center"
   },
   {
@@ -46,13 +39,6 @@
     "role": "HPC Application Support Engineer",
     "photo": "/assets/images/people/a.livani.png",
     "linkedin": "https://www.linkedin.com/in/amin-livani-753a07114/",
-    "group": "Supercomputing Center"
-  },
-  {
-    "name": "Hengjian Zhang",
-    "role": "Machine Learning Engineer",
-    "photo": "/assets/images/people/h.zhang.jpg",
-    "linkedin": "https://www.linkedin.com/in/hengjianzhang/",
     "group": "Supercomputing Center"
   },
   {

@@ -10,7 +10,6 @@ export default defineConfig({
   devToolbar: { enabled: false },
   // Old addresses from the MkDocs site, so existing links and bookmarks keep working.
   redirects: {
-    '/umbrella': '/platforms/',
     '/events': '/blog/',
     '/documentation/introduction': '/documentation/',
     '/documentation/departments/MCS': '/documentation/departments/mcs/',

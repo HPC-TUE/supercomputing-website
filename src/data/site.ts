@@ -10,7 +10,7 @@ export { team, media, keynotes, authors, schoolStatus };
 export const nav = [
   { label: 'Platforms', href: '/platforms/', children: [
     { label: 'Overview', href: '/platforms/' },
-    { label: 'Umbrella HPC Cluster', href: '/documentation/' },
+    { label: 'Umbrella HPC Cluster', href: '/umbrella/' },
     { label: 'Spike-1', href: '/spike-1/' },
   ] },
   { label: 'Expertise', href: '/expertise/' },
@@ -37,7 +37,7 @@ export const help = [
 ];
 
 export const tueCards = [
-  { icon: 'server', title: 'Umbrella HPC Cluster', text: 'The TU/e HPC cluster, built from departmental CPU and GPU resources and managed by the Supercomputing Center Infra Team. Access with your TU/e account.', href: '/documentation/', cta: 'Umbrella documentation' },
+  { icon: 'server', title: 'Umbrella HPC Cluster', text: 'The TU/e HPC cluster, built from departmental CPU and GPU resources and managed by the Supercomputing Center Infra Team. Access with your TU/e account.', href: '/umbrella/', cta: 'About Umbrella' },
   { icon: 'chip', title: 'Spike-1', text: 'GPU platform for AI research and hosted large language models, funded by EAISI and TU/e departments.', href: '/spike-1/', cta: 'About Spike-1' },
 ];
 
@@ -55,7 +55,7 @@ export const platforms = [
     summary: 'The TU/e HPC cluster, built from departmental CPU and GPU resources and managed by the Supercomputing Center Infra Team.',
     who: 'TU/e employees and students with a TU/e account. Generic nodes are open to everyone at TU/e; departmental partitions to their own groups.',
     best: 'Batch jobs with Slurm, simulations, data analysis, and interactive work through Open OnDemand.',
-    access: 'Request an account', accessHref: '/documentation/steps/request/', cta: 'Umbrella documentation', href: '/documentation/' },
+    access: 'Request an account', accessHref: '/umbrella/#how-to-get-access', cta: 'About Umbrella', href: '/umbrella/' },
   { name: 'Spike-1', tag: 'TU/e', icon: 'chip',
     summary: 'NVIDIA DGX B200 platform for AI research: 4 nodes with 32 B200 GPUs, 250 TB DDN storage, Run:ai scheduling and hosted large language models.',
     who: 'TU/e researchers and students in the associated departments.',

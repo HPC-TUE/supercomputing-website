@@ -7,8 +7,13 @@ import Toc from '../components/Toc.astro';
 const page = (await getEntry('pages', 'spike-1'))!;
 const { Content, headings } = await render(page);
 ---
-<Portal title="Spike-1" description="Spike-1: TU/e's NVIDIA DGX B200 GPU platform.">
-  <PageHead title="Spike-1 GPU Cluster" />
+<Portal title="Spike-1" description="Spike-1: TU/e's NVIDIA DGX B200 GPU system for large AI workloads, for TU/e researchers and students.">
+  <PageHead title="Spike-1 GPU Cluster" lede="TU/e's NVIDIA DGX B200 system for large AI workloads" />
+  <div class="container-x mt-6 flex flex-wrap gap-3 md:mt-8">
+    <a href="https://docs.spike.tue.nl" target="_blank" rel="noopener" class="btn-primary">Spike documentation ↗</a>
+    <a href="#how-to-apply" class="btn-ghost">How to apply</a>
+    <a href="https://spike.run.ai" target="_blank" rel="noopener" class="btn-ghost">Run:ai ↗</a>
+  </div>
   <div class="container-x mt-6 md:mt-10">
   <div class="dgx-pair">
     <DgxShowcase chip="b200" label="3D model of a rack holding the four NVIDIA DGX B200 nodes of Spike-1. Drag to rotate." note="NVIDIA B200: two dies working as one GPU, with 208 billion transistors and HBM3e memory. Each node holds 8, with 1,440 GB of GPU memory in total. Simplified drawing.">

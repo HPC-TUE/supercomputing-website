@@ -1,6 +1,6 @@
 # Builds the site and publishes it to GitHub Pages.
-# Manual only until launch: add `push: { branches: [main] }` under `on:` to publish
-# every change automatically, including saves from the website editor (/admin/).
+# Runs by hand (Actions -> Deploy website). Add `push: { branches: [main] }` under
+# `on:` to publish every change automatically, including editor saves (/admin/).
 name: Deploy website
 
 on:

@@ -76,8 +76,8 @@ export const platforms = [
 export const quickAccess = [
   { name: 'Umbrella', links: [
     { label: 'Open OnDemand (hpc.tue.nl)', href: 'https://hpc.tue.nl' },
-    { label: 'Documentation', href: '/documentation/' },
-    { label: 'Knowledge Base', href: '/documentation/kb/' },
+    { label: 'Documentation', href: 'https://docs.hpc.tue.nl/' },
+    { label: 'Knowledge Base', href: 'https://docs.hpc.tue.nl/kb/' },
   ] },
   { name: 'Spike-1', links: [
     { label: 'Run:ai (spike.run.ai)', href: 'https://spike.run.ai' },

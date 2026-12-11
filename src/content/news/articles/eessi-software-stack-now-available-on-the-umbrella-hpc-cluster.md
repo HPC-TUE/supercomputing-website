@@ -44,7 +44,7 @@ For a full overview of the software that EESSI provides, see
 
 ## More information
 
-* [EESSI Software Modules](/documentation/software/eessi/) in the Umbrella documentation
-* [Software on Umbrella](/documentation/steps/software/)
+* [EESSI Software Modules](https://docs.hpc.tue.nl/software/eessi/) in the Umbrella documentation
+* [Software on Umbrella](https://docs.hpc.tue.nl/steps/software/)
 
 Questions or requests? Contact us at [supercomputing@tue.nl](mailto:supercomputing@tue.nl).

@@ -16,8 +16,6 @@ authors:
   - a.c.m.bertens
 start: 2025-03-03T09:00
 end: 2025-03-05T17:00
-banner:
-  enabled: true
 ---
 
 TU/e Umbrella HPC Cluster has a scheduled downtime for maintenance from **Monday 3 March 09:00 CET** to **Wednesday 5
@@ -61,7 +59,7 @@ Aside from the downtime, there is no impact expected for the users and jobs star
 
 - This maintenance involves all nodes for all departments being part of the TU/e HPC Umbrella Cluster. Head nodes, login
   nodes, storage nodes, compute nodes and GPU nodes.
-  See [specifications](https://supercomputing.tue.nl/documentation/specifications/).
+  See [specifications](https://docs.hpc.tue.nl/specifications/).
 - During the downtime/maintenance no compute jobs will be running nor can be started or scheduled.
 - All running jobs on Monday 3 March 2025 09:00 will be cancelled.
 - All login nodes will be rebooted killing any processes running and the nodes are unavailable during maintenance

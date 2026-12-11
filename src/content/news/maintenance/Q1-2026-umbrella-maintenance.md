@@ -16,8 +16,6 @@ authors:
   - a.c.m.bertens
 start: 2026-02-16T09:00
 end: 2026-02-18T17:00
-banner:
-  enabled: true
 ---
 
 The TU/e Umbrella HPC Cluster will be undergoing scheduled maintenance, from: **Monday 16 February 2026, 09:00 CET** to

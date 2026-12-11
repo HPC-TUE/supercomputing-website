@@ -7,7 +7,7 @@ export const topics = [
     "items": [
       {
         "label": "Find the right platform",
-        "html": "From your own workstation and departmental systems to the TU/e <a href=\"/documentation/\">Umbrella HPC Cluster</a>, <a href=\"https://www.surf.nl/en/services/snellius-the-national-supercomputer\" target=\"_blank\" rel=\"noopener\">Snellius</a> at SURF, and <a href=\"https://eurohpc-ju.europa.eu/\" target=\"_blank\" rel=\"noopener\">EuroHPC</a> systems such as LUMI and Leonardo. See the <a href=\"/#find-the-right-platform\">HPC staircase</a>."
+        "html": "From your own workstation and departmental systems to the TU/e <a href=\"https://docs.hpc.tue.nl/\">Umbrella HPC Cluster</a>, <a href=\"https://www.surf.nl/en/services/snellius-the-national-supercomputer\" target=\"_blank\" rel=\"noopener\">Snellius</a> at SURF, and <a href=\"https://eurohpc-ju.europa.eu/\" target=\"_blank\" rel=\"noopener\">EuroHPC</a> systems such as LUMI and Leonardo. See the <a href=\"/#find-the-right-platform\">HPC staircase</a>."
       },
       {
         "label": "Learn",
@@ -41,7 +41,7 @@ export const topics = [
     "items": [
       {
         "label": "Software",
-        "html": "Guides for ANSYS (Fluent, Workbench, Lumerical), COMSOL, Abaqus, STAR-CCM+, LAMMPS, CP2K and more on the Umbrella cluster. See <a href=\"/documentation/software/\">available software</a>."
+        "html": "Guides for ANSYS (Fluent, Workbench, Lumerical), COMSOL, Abaqus, STAR-CCM+, LAMMPS, CP2K and more on the Umbrella cluster. See <a href=\"https://docs.hpc.tue.nl/software/\">available software</a>."
       },
       {
         "label": "Training",

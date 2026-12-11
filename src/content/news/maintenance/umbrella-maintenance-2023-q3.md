@@ -70,7 +70,7 @@ the following workflow:
     interface.
 
 More detailed instructions can be found
-[here](/documentation/software/recipes/ansys_lumerical/). If you experience further issues,
+[here](https://docs.hpc.tue.nl/software/recipes/ansys_lumerical/). If you experience further issues,
 or if this workflow doesn't suit your needs, please contact us.
 
 <details>

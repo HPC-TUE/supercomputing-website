@@ -1,8 +1,8 @@
 # TU/e Supercomputing Center website
 
-The new website for the TU/e Supercomputing Center (SCC): the portal (home, platforms, expertise, training, news, contact) and the Umbrella HPC documentation, in one site.
+The new website for the TU/e Supercomputing Center (SCC): the portal (home, platforms, expertise, training, news, contact). The Umbrella HPC documentation is maintained separately at [docs.hpc.tue.nl](https://docs.hpc.tue.nl/); this site links and redirects to it.
 
-**Status: not published yet.** It is meant to replace the current site at `https://supercomputing.tue.nl` (GitHub Pages under `HPC-TUE`). Nothing in this repository publishes anything until someone runs the steps in [Going live](#going-live).
+**Status: live.** The site is published at `https://supercomputing.tue.nl` (GitHub Pages, repository `HPC-TUE/supercomputing-website`). See [Publishing](#publishing) to put changes online.
 
 ---
 
@@ -15,10 +15,10 @@ The new website for the TU/e Supercomputing Center (SCC): the portal (home, plat
   - [With the website editor (no code)](#with-the-website-editor-no-code)
   - [News articles, events and maintenance](#news-articles-events-and-maintenance)
   - [Team members](#team-members)
-  - [Documentation pages](#documentation-pages)
+  - [Documentation links](#documentation-links)
   - [Other content](#other-content)
   - [Images](#images)
-- [Going live](#going-live)
+- [Publishing](#publishing)
 - [Things to know](#things-to-know)
 
 ---
@@ -28,14 +28,12 @@ The new website for the TU/e Supercomputing Center (SCC): the portal (home, plat
 | Part | What it is | Why |
 |---|---|---|
 | [Astro 7](https://docs.astro.build) | Static site generator | Builds plain HTML, CSS and a little JavaScript. No server or database is needed. |
-| [Starlight](https://starlight.astro.build) | Astro's documentation theme | Powers `/documentation/`: sidebar, search, dark/light mode, "previous/next" links. |
-| [Tailwind CSS 4](https://tailwindcss.com) | Styling | Utility classes in the pages. Design tokens and shared styles are in `src/styles/portal.css` (portal) and `src/styles/starlight.css` (docs). |
-| Markdown | Content | News, events, maintenance windows and documentation are `.md` files. |
+| [Tailwind CSS 4](https://tailwindcss.com) | Styling | Utility classes in the pages. Design tokens and shared styles are in `src/styles/portal.css`. |
+| Markdown | Content | News, events and maintenance windows are `.md` files. |
 | [Sveltia CMS](https://sveltiacms.app) | Website editor at `/admin/` | Lets non-technical colleagues edit content in the browser. It saves straight to this GitHub repository. |
-| [Pagefind](https://pagefind.app) | Search | Built in by Starlight; the search index is created during the build. |
-| [Mermaid](https://mermaid.js.org) | Diagrams | ` ```mermaid ` code blocks in the documentation are drawn as diagrams in the browser. |
+| [docs.hpc.tue.nl](https://docs.hpc.tue.nl/) | Umbrella documentation | Maintained in its own repository; the portal links to it and redirects the old `/documentation/...` addresses. |
 | sharp, satori, resvg | Images | Optimise photos and generate the social-media preview image for every news item (`/og/<slug>.png`). |
-| GitHub Actions + GitHub Pages | Hosting | `.github/workflows/deploy.yml` builds the site and publishes it. Currently manual only (see [Going live](#going-live)). |
+| GitHub Actions + GitHub Pages | Hosting | `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages. Publishing is currently started by hand (see [Publishing](#publishing)). |
 
 Fonts are self-hosted (`public/fonts/`). Analytics (`public/consent.js`) only runs on `supercomputing.tue.nl` and only after a visitor accepts.
 
@@ -64,17 +62,16 @@ src/
   content/
     news/articles/             News articles (one .md file each)
     news/events/               Events, HPC Schools, workshops
-    news/maintenance/          Maintenance windows (can show a banner in the docs)
-    docs/documentation/        Umbrella documentation (Starlight)
+    news/maintenance/          Maintenance windows
     pages/                     Long text for the Spike-1 and HPC School pages
   data/
     site.ts                    Menu, homepage text, platforms, partners, contact details
     expertise.ts               Topics on the Expertise page
-    generated/                 Team, media coverage, keynotes, docs sidebar, image list (JSON)
+    generated/                 Team, media coverage, keynotes, docs redirects, image list (JSON)
   pages/                       One file per page/route (.astro)
   components/                  Header, footer, cards and other building blocks
   layouts/Portal.astro         Shared layout for all portal pages
-  styles/                      portal.css and starlight.css
+  styles/                      portal.css
   content.config.ts            Which fields each kind of content has
 scripts/                       One-off tools (see "Things to know")
 deploy/security-headers.conf   Headers, only if served from a TU/e web server
@@ -86,14 +83,14 @@ deploy/security-headers.conf   Headers, only if served from a TU/e web server
 
 Once the site is on GitHub Pages, editors go to **`https://supercomputing.tue.nl/admin/`** and sign in with GitHub. In the editor they can:
 
-- write, edit and delete **news articles**, **events** (including the programme) and **maintenance windows** (including the documentation banner)
+- write, edit and delete **news articles**, **events** (including the programme) and **maintenance windows**
 - change the **team** list on the Contact page
 - edit the text of the **Spike-1** and **HPC School** pages
 - upload **images** by dragging them in
 
-Each save is a commit to `main`. When publishing is switched on, the site updates a few minutes later.
+Each save is a commit to `main`. Run the deploy workflow (see [Publishing](#publishing)) to put the change online.
 
-To use the editor, a person needs a GitHub account with write access to this repository (Settings → Collaborators and teams). Signing in also needs one-time setup; see [Going live](#going-live), step 4.
+To use the editor, a person needs a GitHub account with write access to this repository (Settings → Collaborators and teams). Signing in also needs one-time setup; see [Publishing](#publishing).
 
 **On your own computer:** run `npm run dev`, open `http://localhost:4321/admin/index.html` in Chrome or Edge, click **Work with Local Repository** and pick this project's folder. Changes are saved to the files on disk; commit and push them as usual.
 
@@ -131,7 +128,7 @@ registration: { title: Register, url: https://... }
 
 HPC Schools can also have `speakers`, `sponsors`, `scheme: autumn | spring` and a `schedule` (programme); copy an existing HPC School file as a starting point.
 
-**Maintenance window:** `src/content/news/maintenance/<name>.md`, with `type: maintenance`, `start`, `end`, and `banner: { enabled: true }` to show a warning on the documentation pages around that time.
+**Maintenance window:** `src/content/news/maintenance/<name>.md`, with `type: maintenance`, `start` and `end`.
 
 Every field is listed in `src/content.config.ts`. The build stops with a clear message if a required field is missing.
 
@@ -151,27 +148,16 @@ Edit `src/data/generated/team.json` (or use **Team** in the editor). Each person
 
 `group` is `Supercomputing Center` or `Supercomputing Brabant`. Put a square photo (about 200×200, WebP) in `public/assets/images/people/`. Without a photo the card shows the person's initials. The order in the file is the order on the page.
 
-### Documentation pages
+### Documentation links
 
-The Umbrella documentation is in `src/content/docs/documentation/`. To add a page:
+The Umbrella documentation is maintained at [docs.hpc.tue.nl](https://docs.hpc.tue.nl/), in its own repository. It is deliberately not copied into this site; links in the portal go straight there.
 
-1. Create a `.md` file, for example `src/content/docs/documentation/software/my-tool.md`:
+Old `/documentation/...` addresses are redirected to the matching page on docs.hpc.tue.nl:
 
-   ```md
-   ---
-   title: My tool
-   ---
+- `src/data/generated/docs-redirects.json` maps every former page.
+- `astro.config.mjs` adds the MkDocs-era aliases (for example `/documentation/introduction`).
 
-   Text in Markdown. Starlight asides work:
-
-   :::note
-   Leave a blank line before and after the ::: lines.
-   :::
-   ```
-
-2. Add it to the sidebar in `src/data/generated/sidebar.json` with its address without `.md`, e.g. `{ "label": "My tool", "slug": "documentation/software/my-tool" }`. Pages not listed there exist but are not in the menu.
-
-Diagrams: use a fenced ` ```mermaid ` block. Images for the docs go in `public/` and are linked as `/path/to/image.png`.
+If a documentation page is renamed or removed, update or add an entry there so old bookmarks keep working.
 
 ### Other content
 
@@ -191,25 +177,22 @@ These are edited in code; the files are short and commented.
 - Keep photos under about 1,600 px wide. `node scripts/compress-public.mjs` shrinks large PNG/JPG files in place.
 - `node scripts/optimize-assets.mjs` makes WebP versions used on cards (`src/data/generated/images.json`). New images work without it; they just aren't optimised.
 
-## Going live
+## Publishing
 
-Everything is prepared; these steps switch it on.
+The site is live at `https://supercomputing.tue.nl`. `.github/workflows/deploy.yml` builds it and publishes it to GitHub Pages; Pages is set to **GitHub Actions** with the custom domain `supercomputing.tue.nl` and **Enforce HTTPS**. If the repository is renamed or moved, update `backend.repo` in `public/admin/config.yml`.
 
-1. **Repository.** This repository is `HPC-TUE/supercomputing-website` (private). If its name or owner changes, update `backend.repo` in `public/admin/config.yml`. GitHub Pages on a private repository needs a paid GitHub plan for the organisation; otherwise make the repository public first.
-2. **GitHub Pages.** Settings → Pages → Source: **GitHub Actions**. Custom domain: `supercomputing.tue.nl`, and tick **Enforce HTTPS**. The domain is currently used by the old site's repository under `HPC-TUE`: remove it there first (a domain can belong to one Pages site at a time). DNS already points to GitHub Pages, so it needs no change.
-3. **Publish automatically.** In `.github/workflows/deploy.yml`, add the push trigger so every change (including editor saves) is published:
+The workflow currently runs **by hand**: Actions → Deploy website → Run workflow. That also publishes changes made by others and in the website editor. To publish every change to `main` automatically, including editor saves, add the push trigger:
 
-   ```yaml
-   on:
-     push:
-       branches: [main]
-     workflow_dispatch:
-   ```
+```yaml
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+```
 
-   Until then you can publish by hand: Actions → Deploy website → Run workflow.
-4. **Editor sign-in.** "Sign in with GitHub" needs a small, free sign-in helper, set up once: deploy [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) to Cloudflare Workers, register a GitHub OAuth app whose callback URL is `<worker URL>/callback`, and set `backend.base_url` in `public/admin/config.yml` to the worker URL. Until then, editors can choose "Sign in using access token" with a fine-grained GitHub token (Contents: read and write, this repository only).
-5. **Search engines.** The site tells search engines to stay away until it is built with `PUBLIC_SITE_LIVE=1`. Set that as a repository variable (Settings → Secrets and variables → Actions → Variables → `PUBLIC_SITE_LIVE` = `1`); the workflow passes it to the build. This also opens `robots.txt` and adds the sitemap.
-6. **Check** the old addresses that are linked from elsewhere (news, documentation) still work on the new site.
+The repository variable `PUBLIC_SITE_LIVE=1` is set. Production builds therefore allow search engines in and generate a `robots.txt` with the sitemap. Without it, a build is `noindex` and disallows everything, which is useful for previews.
+
+**Editor sign-in.** "Sign in with GitHub" needs a small, free sign-in helper, set up once: deploy [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth) to Cloudflare Workers, register a GitHub OAuth app whose callback URL is `<worker URL>/callback`, and set `backend.base_url` in `public/admin/config.yml` to the worker URL. Until then, editors can choose "Sign in using access token" with a fine-grained GitHub token (Contents: read and write, this repository only).
 
 ## Things to know
 
@@ -217,4 +200,4 @@ Everything is prepared; these steps switch it on.
 - The editor writes dates without quotes and may reorder fields in a file. That is expected and harmless.
 - The "Publish to LinkedIn" fields in older articles are no longer used.
 - The menu on very short phone screens (iPhone SE, landscape) does not scroll yet, and some footer links are small tap targets.
-- Logos: check that permission to show the NVIDIA and MDCS logos is in place before launch.
+- Logos: check that permission to show the NVIDIA and MDCS logos is in place.

@@ -1,8 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
-import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
 const scheduleItem = z.object({
   title: z.string().optional(),
@@ -40,7 +38,6 @@ const news = defineCollection({
     sponsors: z.array(z.string()).default([]),
     schedule: z.array(scheduleItem.extend({ schedule: z.array(scheduleItem).optional() })).default([]),
     registration: z.object({ title: z.string(), url: z.string() }).optional(),
-    banner: z.object({ enabled: z.boolean(), message: z.string().optional() }).optional(),
     linkedin: z.object({ publish: z.boolean().default(false), summary: z.string().default('') }).optional(),
   }),
 });
@@ -52,8 +49,6 @@ const pages = defineCollection({
 });
 
 export const collections = {
-  docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
-  i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
   news,
   pages,
 };

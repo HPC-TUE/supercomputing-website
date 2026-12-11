@@ -8,7 +8,7 @@ const topdesk = 'https://tue.topdesk.net/tas/public/ssp/content/serviceflow?unid
   description="Umbrella: TU/e's central HPC cluster for simulations, data analysis and GPU work, open to everyone with a TU/e account."
   lede="TU/e's central cluster, open to everyone with a TU/e account"
   actions={[
-    { label: 'Umbrella documentation', href: '/documentation/' },
+    { label: 'Umbrella documentation', href: 'https://docs.hpc.tue.nl/' },
     { label: 'Get an account', href: '#get-started' },
     { label: 'Open OnDemand', href: 'https://hpc.tue.nl' },
   ]}
@@ -43,18 +43,18 @@ const topdesk = 'https://tue.topdesk.net/tas/public/ssp/content/serviceflow?unid
   steps={[
     { title: 'Ask your supervisor', text: 'You need their permission to get an account.' },
     { title: 'Request an account', text: 'Fill in the form in TopDesk. An administrator sets up your account.', link: { label: 'Request form', href: topdesk } },
-    { title: 'Log in', text: 'Use hpc.tue.nl in your browser, or SSH. The documentation walks you through it.', link: { label: 'Getting started', href: '/documentation/steps/access/' } },
+    { title: 'Log in', text: 'Use hpc.tue.nl in your browser, or SSH. The documentation walks you through it.', link: { label: 'Getting started', href: 'https://docs.hpc.tue.nl/steps/access/' } },
   ]}
   notes={[
     { title: 'Nothing is backed up.', text: 'Keep your own copies of anything important, including your home directory.' },
     { title: 'Accounts last one year.', text: 'Renew in time: an expired account is removed together with its data.' },
-    { title: 'No high-classified data.', text: 'Ask a data steward if you are unsure.', link: { label: 'Policies', href: '/documentation/policies/' } },
+    { title: 'No high-classified data.', text: 'Ask a data steward if you are unsure.', link: { label: 'Policies', href: 'https://docs.hpc.tue.nl/policies/' } },
   ]}
   docs={{
     title: 'Everything else is in the Umbrella documentation',
     text: 'Logging in, submitting jobs, software, storage, data transfer and the full hardware list per department.',
-    link: { label: 'Umbrella documentation', href: '/documentation/' },
-    extra: [{ label: 'Technical specifications', href: '/documentation/specifications/' }, { label: 'Knowledge base', href: '/documentation/kb/' }],
+    link: { label: 'Umbrella documentation', href: 'https://docs.hpc.tue.nl/' },
+    extra: [{ label: 'Technical specifications', href: 'https://docs.hpc.tue.nl/specifications/' }, { label: 'Knowledge base', href: 'https://docs.hpc.tue.nl/kb/' }],
   }}
 >
   <UmbrellaGpus slot="visual">

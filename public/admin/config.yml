@@ -117,7 +117,7 @@ collections:
   - name: maintenance
     label: Maintenance
     label_singular: Maintenance window
-    description: Planned downtime. Turn on the banner to warn users on the documentation pages.
+    description: Planned downtime.
     folder: src/content/news/maintenance
     create: true
     slug: '{{slug}}'
@@ -130,13 +130,6 @@ collections:
       - *start
       - *end
       - *summary
-      - label: Banner
-        name: banner
-        widget: object
-        required: false
-        fields:
-          - { label: Show banner on the documentation, name: enabled, widget: boolean, default: true }
-          - { label: Banner text, name: message, widget: string, required: false, hint: Leave empty for the standard text. }
       - *image
       - *categories
       - *slug
